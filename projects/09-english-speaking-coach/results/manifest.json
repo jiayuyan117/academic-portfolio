@@ -1,0 +1,36 @@
+{
+  "generator": "node eval/run_all.js",
+  "node_major": 22,
+  "note": "All files are deterministic: fixed seeds, no timestamps. --check recomputes them and compares bytes.",
+  "inputs": {
+    "src/data/seed_items.json": "d32b3eb42e9099912a5115b99990a9cecedf9c7322e34d3b5e9e63eaa0ad030b",
+    "src/data/expressions.json": "ac73917fca4190a5d178d1e1e7c338e91f7837c2f8af83391d231d311cb16175",
+    "eval/queries.json": "dfd66248c1705b5503c76c035bf3bddb671858f939822538de566faf82efa957",
+    "src/core/scoring.js": "f13f712ca23d5834ecb82d06e2fdee1e5cc9542dd778d3372c31558a2a24de1e",
+    "src/core/retrieval.js": "447ca8ddd9115e0086c43de204209173482bcb491ff717ef3ba5231c1badc8e8",
+    "src/core/scheduler.js": "5ace5dc178973040f0ca3fd38d063242ac405862ab082cf6c4711dac68f0e412",
+    "src/core/coach.js": "2ecf0780bfccbed32a6299571af97fe5f55753786272ac8bdfd7c6b013788bba"
+  },
+  "results": {
+    "retrieval_abstention.csv": "3901401186d8e765d78768db7da7a6f31b9bd8d88e0e796dd518a438e6b700ba",
+    "retrieval_methods.svg": "180ba3c4500c0327124eae7559e6401f22b7586751da138e7371d04b96812bce",
+    "retrieval_metrics.csv": "cad31db145a69448f7651171c0075122f251604420c3ceeb31cd360cab5cdeed",
+    "retrieval_paired.csv": "456b3f48b7755b9276015f5647563cf90d03e1d5c06b65fb1d72e7a1a36bb9d2",
+    "retrieval_per_query.csv": "8684a75a99c0be0c5866f631a712fefd39d83548a2b116216d566ffd5021a8be",
+    "retrieval_summary.json": "f03e311b6f1806a50b35d9310a507e104244f3751a7fcad95f335a6c696c2695",
+    "retrieval_threshold.csv": "94dd5fcf108f2e1bc283d51db730d29fd13b05c8d78c61225d6efeaa5a38e7c4",
+    "retrieval_threshold.svg": "7d8fc03fadf961333a4888856f20ce588d1b1fd8ccc49453bddc5de799ceb3d5",
+    "schedule_findings.json": "29d18584a3b657414bf16095f2bbc94aaf12840e436c4c81549e32a613a0c27e",
+    "schedule_learners.csv": "481af83e29ce093e9752df23c86055f2567c04d01dd53ccdf1531f2ef028bde3",
+    "schedule_paired.csv": "b8ad6500cfce41411b6d8d52f582ac2b4b3e8a1bbe79701e84c53da59df3533a",
+    "schedule_sensitivity.csv": "c94f3c99764e22fb9bb639d06ca0a6a6a1c2cbf69faa0cf82dcd49977566831e",
+    "schedule_simulation.svg": "a696216a3e8a341dfae21c8369b67662217b2a8d59b76e8e40b72304deb8ca49",
+    "schedule_summary.csv": "f65b00f399e9ab5f04d03f5307192ff6380caa005ca36d34813000315f59d1ed",
+    "scoring_cases.csv": "4cef17f0539dd305ec4ab564183b2a6f1e94e0644c53835e2c7234e33e9003c4",
+    "scoring_confidence_sweep.csv": "5743efe6f40f60ee7a2cb4a42d7ab4c363e9232e9ee79ea5b06fe9abdbc256dc",
+    "scoring_findings.json": "130d5e80e89de2945ab069140c8defae0f0803da5e2a26bde6be1b864ce5d29c",
+    "scoring_per_sentence.csv": "1ceb1c5389a48dd8ae766257cbe41b2292fd9f2f2688532ef1f090e1527061bf",
+    "scoring_sensitivity.csv": "99ccd779b3aade970de255a7f10c8b0fef09386cbb593ca6e76d577e3983b4b7",
+    "scoring_sensitivity.svg": "00e7c0d670587d2cb8ed7aa6615f74e346339a9aea8e2b17ddcef3d98e6d2b36"
+  }
+}

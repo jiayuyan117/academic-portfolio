@@ -18,8 +18,8 @@ English version: [README.md](README.md)
 我关注模型在什么条件下能为决策提供有用的信息。项目将污染预警、市场预测和招聘文本
 特征与简单基准比较，并检查支撑这些比较的数据质量。
 
-作品集包含本科课程与自主学习中发展的 8 个项目，涵盖统计与 NLP 研究、交互可视化
-及 Java 工程实践。报告链接到方法、来源和已保存的证据，便于读者核查发现及其局限。
+作品集包含本科课程与自主学习中发展的 9 个项目，涵盖统计与 NLP 研究、交互可视化、
+Java 工程实践及一个离线应用 AI 原型。报告链接到方法、来源和已保存的证据，便于读者核查发现及其局限。
 
 所有预测类结论都在未参与拟合和调参的数据上评分。否证结果和方法纠错与正面发现
 一起呈现。没有拒绝零假设并不证明完全没有差异；观测数据的相关性也不等于干预效果。
@@ -41,7 +41,7 @@ English version: [README.md](README.md)
 | [07 · 时序机器学习](projects/07-market-direction/report.html) | 模型选择包含基准，后续测试区间报告不确定性 | [验证程序](projects/07-market-direction/verify.py) |
 | [02 · 预测检验与识别假设](projects/02-shanghai-hongkong-market-linkages/FIRST_READ.html) | 500 个起点的 Diebold–Mariano 检验；不依赖变量排序的方差分解 | [稳健性结果](projects/02-shanghai-hongkong-market-linkages/results/robustness_summary.json) |
 
-**补充：** 04 需求数据对账与交互图表；01 预测诊断；08 持久化、版本校验分页与 HTTP 测试。
+**补充：** 04 需求数据对账与交互图表；01 预测诊断；08 持久化、版本校验分页与 HTTP 测试；09 离线英语口语教练的检索、评分与复习调度评估。
 
 <details>
 <summary>完整项目目录</summary>
@@ -56,6 +56,7 @@ English version: [README.md](README.md)
 | [06 · Does the Skill Signal Help?](projects/06-nlp-job-postings/README.md) | NLP 评估、否证结果与可复现性 |
 | [07 · When the Baseline Wins](projects/07-market-direction/report.html) | 时序机器学习、包含基准的模型选择与分块置信区间 |
 | [08 · 商品目录](projects/08-product-catalog/PROJECT.html) | 文件持久化、旧版本冲突与 HTTP 边界测试 |
+| [09 · 英语口语教练](projects/09-english-speaking-coach/PROJECT.html) | 离线应用 AI 原型：检索评估、评分敏感性与复习调度模拟 |
 
 </details>
 
@@ -74,7 +75,7 @@ English version: [README.md](README.md)
 ## 补充简报与完整证据
 
 <details>
-<summary>展开全部 8 项简报（建议先读上面的精选入口）</summary>
+<summary>展开全部 9 项简报（建议先读上面的精选入口）</summary>
 
 ### 01 · [股票时间序列预测](projects/01-equity-time-series-forecasting/)
 `statsmodels` · `ARMA/ARIMA` · `固定起点样本外检验` · `每次运行校验 252 个数值`
@@ -179,6 +180,17 @@ GitHub Pages 只能展示静态简报，Java 后端需本地运行。
 详见[运行说明与测试证据](projects/08-product-catalog/README.md)及
 [来源说明](projects/08-product-catalog/PROVENANCE.md)。本项目不使用 workflow。
 
+### 09 · [英语口语教练：离线应用 AI 原型](projects/09-english-speaking-coach/PROJECT.html)
+
+由课程作业「英语口语小助手」扩展：核心逻辑改为可在 Node 中测试的模块，仍构建为单个离线 HTML。
+教练回复为内置规则，不调用大模型。作者构造的 50 条可回答查询上，现行检索 nDCG@5 为 **0.766**，
+BM25 为 **0.747**，配对差 **+0.019 [−0.011, +0.049]**；同义改写查询各方法约 0.30，
+阈值 0.3 下 12 条不可回答查询中有 **4 条**被错误作答。合成转写显示词相似度 0.42 即可及格。
+基于假设遗忘模型、驱动真实备课逻辑的 60 天模拟中，62% 的课时用于“分数最低但未到期”的词。
+49 项测试、单文件构建与结果文件均可逐字节复现；不宣称用户研究或学习效果。
+课程提供的两份短语数据原样保留（未说明转载许可），课程讲义未收录；本次扩展大量借助 AI 工具。
+详见[项目说明](projects/09-english-speaking-coach/README.md)与[来源说明](projects/09-english-speaking-coach/PROVENANCE.md)。
+
 </details>
 
 ## 可复现性
@@ -196,6 +208,7 @@ GitHub Pages 只能展示静态简报，Java 后端需本地运行。
 | 06 招聘文本 NLP | 来源重建、已保存预测校验及小样本训练检查 | `python run.py verify`；`python run.py smoke` |
 | 07 时序机器学习 | 本地完整重跑、7 项时序测试、预测与区间校验；已有独立 CI | `python verify.py`；`python -m unittest discover -s tests -v` |
 | 08 商品目录 | Windows / JDK 21，Java 17 编译目标；13 组测试，无 workflow | `powershell -NoProfile -ExecutionPolicy Bypass -File .\run.ps1 test` |
+| 09 英语口语教练 | Windows / Node.js 22：49 项测试，单文件构建与 21 个结果文件逐字节复现；新增独立 workflow | `node --test "tests/*.test.js"`；`node build.js --check`；`node eval/run_all.js --check` |
 
 项目 01 和 02 交付的是**校验器**而不只是运行脚本：它会核对每个输入文件的 SHA-256
 是否与 `provenance.json` 一致，清空 notebook 所有输出后从零重跑，任何单元格报错
@@ -203,7 +216,7 @@ GitHub Pages 只能展示静态简报，Java 后端需本地运行。
 失败，而不是一个悄悄变了的结论。
 
 表中命令在各项目目录运行。01–05 使用项目依赖声明与根目录 `constraints.txt`，
-文档环境为 CPython 3.12.10。06、07 有各自的 workflow 和复现说明。
+文档环境为 CPython 3.12.10。06、07、09 有各自的 workflow 和复现说明。
 01 的 Linux 优化器结果超出原有容差，因此未声称它能在 Linux 上通过 Windows
 数值基准；参考值和容差均未修改。
 已有证据见 [workflow 运行记录](https://github.com/jiayuyan117/academic-portfolio/actions/workflows/build.yml)。
@@ -245,7 +258,8 @@ Cholesky 与广义方差分解、残差与 ARCH 诊断。
 自主学习深化而成。AI 工具参与编程辅助、文案编辑及双语网页呈现。
 验证范围以各项目链接的证据为准；自动检查不证明独立作者身份，也不代表全部结论均获验证。
 01、02、05 的来源目录保留原始课程材料。07 未转载课程数据或代码，
-采用全新实现和 CC BY 4.0 公开数据；08 未转载教材代码。
+采用全新实现和 CC BY 4.0 公开数据；08 未转载教材代码。09 原样保留课程提供的两份短语数据
+（未说明转载许可），未收录课程讲义；其扩展部分大量借助 AI 工具完成。
 
 决策建议描述证据含义和未来验证步骤，不冒充已做的干预实验。
 估算、假设的成本比、情景与公开统计分开标注；尚未完成的来源核验明确披露。

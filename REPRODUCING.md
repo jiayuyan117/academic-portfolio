@@ -8,7 +8,11 @@ Project 06 has a separate CPython 3.12 environment and task runner. From
 for sample training, and `python run.py data` / `python run.py reproduce` for
 full baseline retraining. Its optional deep models use `requirements-deep.txt`.
 Project 07 has its own `requirements.txt`, CI workflow and `verify.py`; project 08
-uses `run.ps1` with a local JDK. The root runner and aggregate requirements cover 01–05.
+uses `run.ps1` with a local JDK. Project 09 needs only Node.js 22 or newer and has
+its own workflow; from `projects/09-english-speaking-coach` run
+`node --test "tests/*.test.js"`, `node build.js --check` and
+`node eval/run_all.js --check` (about 40 s; it recomputes and byte-compares all
+21 result files). The root runner and aggregate requirements cover 01–05.
 The public reports and charts are committed, so reading them requires no Python
 installation. Rebuilding requires downloading packages once.
 
@@ -112,7 +116,9 @@ python tools/check_browser.py
 
 The browser check blocks all HTTP(S) requests, opens the committed files
 directly, checks that all four interactive charts render, and checks the homepage
-at desktop and mobile widths. Screenshots are written to `.runtime/browser-checks/`
+at desktop and mobile widths. It also opens project 09's brief and offline demo,
+walks through onboarding, a lesson, a conversation and a free-chat tool call, and
+exports a trace. Screenshots are written to `.runtime/browser-checks/`
 and are excluded from Git.
 
 ## Optional Python container
@@ -125,7 +131,7 @@ docker run --rm academic-portfolio
 The Dockerfile fixes the Python patch version and Debian release and installs
 the same dependency constraints. It includes CJK fonts for the Chinese figures.
 It rebuilds Python projects 02–05 inside the Linux container; project 01 requires
-the documented Windows reference environment, and projects 06–08 have their own instructions.
+the documented Windows reference environment, and projects 06–09 have their own instructions.
 Building the image requires network access. Container execution is a supported
 recipe only to the extent recorded in the delivery verification report; do not
 infer a successful Docker run from the presence of this file alone.

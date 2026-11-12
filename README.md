@@ -17,9 +17,10 @@ I study when a model adds enough value to inform a decision. My projects compare
 pollution alerts, market forecasts and job-posting features with simple alternatives,
 and examine the data quality behind those comparisons.
 
-This portfolio brings together eight projects developed through undergraduate
+This portfolio brings together nine projects developed through undergraduate
 coursework and independent study: statistical and NLP research, interactive
-visualisation, and a Java engineering project. Reports link to methods, sources
+visualisation, a Java engineering project and an offline applied-AI prototype.
+Reports link to methods, sources
 and saved evidence so readers can inspect both the findings and their limits.
 
 Every predictive claim is scored on data held out from fitting and tuning.
@@ -47,7 +48,8 @@ Start with one brief below; use the linked predictions and checks for a closer l
 | [02 · Forecast tests and identification](projects/02-shanghai-hongkong-market-linkages/FIRST_READ.html) | 500-origin Diebold–Mariano tests; order-free variance decomposition | [Robustness summary](projects/02-shanghai-hongkong-market-linkages/results/robustness_summary.json) |
 
 **Supplements:** 04 (demand-data reconciliation and interactive charts),
-01 (forecast diagnostics) and 08 (persistence, revision-checked pagination and HTTP tests).
+01 (forecast diagnostics), 08 (persistence, revision-checked pagination and HTTP tests)
+and 09 (an offline speaking coach with tested core logic and retrieval, scoring and scheduling evaluations).
 
 <details>
 <summary>Full project directory</summary>
@@ -62,6 +64,7 @@ Start with one brief below; use the linked predictions and checks for a closer l
 | [06 · Does the Skill Signal Help?](projects/06-nlp-job-postings/README.md) | NLP evaluation, negative findings and reproducibility |
 | [07 · When the Baseline Wins](projects/07-market-direction/report.html) | Purged temporal ML, baseline-inclusive selection and block-bootstrap uncertainty |
 | [08 · Product catalog](projects/08-product-catalog/PROJECT.html) | Persistent records, stale-edit rejection and HTTP boundary tests |
+| [09 · English speaking coach](projects/09-english-speaking-coach/PROJECT.html) | Offline applied-AI prototype: retrieval evaluation, score sensitivity, schedule simulation |
 
 </details>
 
@@ -81,7 +84,7 @@ interventions or measured ROI.
 ## Supporting project briefs and complete evidence
 
 <details>
-<summary>Expand all 8 briefs (start with the selected studies above)</summary>
+<summary>Expand all 9 briefs (start with the selected studies above)</summary>
 
 ### 01 · [Equity Time-Series Forecasting](projects/01-equity-time-series-forecasting/)
 `statsmodels` · `ARMA/ARIMA` · `fixed-origin holdout` · `252 values verified per run`
@@ -215,6 +218,22 @@ No research results or deployed business system are claimed. See
 [setup and evidence](projects/08-product-catalog/README.md)
 and [sources](projects/08-product-catalog/PROVENANCE.md).
 
+### 09 · [English Speaking Coach: An Offline Applied-AI Prototype](projects/09-english-speaking-coach/PROJECT.html)
+`JavaScript` · `node:test` · `sparse-vector retrieval` · `state machine` · `bootstrap intervals`
+
+A course project rebuilt so that its core logic is testable in Node and still
+ships as one offline HTML file. Coach replies are rule-based; no language model
+is called. On 50 author-constructed queries the shipped retrieval reaches
+nDCG@5 **0.766** versus **0.747** for BM25, a paired difference of
+**+0.019 [−0.011, +0.049]**. Every method scores about 0.30 on paraphrased
+queries, and the 0.3 threshold answers **4 of 12** unanswerable queries.
+Synthetic transcripts show the pronunciation score passes at a word similarity
+of 0.42. A 60-day simulation of the real planner, under an assumed forgetting
+model, sends 62% of lesson slots to weak items that are not yet due.
+49 tests, a byte-for-byte build check and reproducible results; no user study
+or learning effect is claimed. See the [README](projects/09-english-speaking-coach/README.md)
+and [sources and AI-assistance statement](projects/09-english-speaking-coach/PROVENANCE.md).
+
 </details>
 
 ## Reproducibility
@@ -233,6 +252,7 @@ training is an explicit local command, not a claim about routine CI.
 | 06 Job-posting NLP | Source reconstruction, saved-prediction verification and sample training checks | `python run.py verify`; `python run.py smoke` |
 | 07 Market direction | Local full rerun, seven temporal tests and prediction-level verification; dedicated CI workflow | `python verify.py`; `python -m unittest discover -s tests -v` |
 | 08 Product catalog | Local Windows / JDK 21, Java 17 compilation target: 13 test groups; no workflow | `powershell -NoProfile -ExecutionPolicy Bypass -File .\run.ps1 test` |
+| 09 Speaking coach | Local Windows / Node.js 22: 49 tests, build and 21 result files reproduced byte for byte; dedicated workflow added | `node --test "tests/*.test.js"`; `node build.js --check`; `node eval/run_all.js --check` |
 
 Projects 01 and 02 ship a verifier rather than a runner. It checks the SHA-256 of
 every input against `provenance.json`, clears all notebook outputs and
@@ -243,7 +263,7 @@ version shows up as a failed build, not as a quietly different conclusion.
 Commands in the table run from the corresponding project directory.
 For projects 01–05, dependency declarations and the root `constraints.txt`
 define the Python environment; CPython 3.12.10 is the documented environment.
-Projects 06 and 07 have dedicated workflows and separate reproduction instructions.
+Projects 06, 07 and 09 have dedicated workflows and separate reproduction instructions.
 Project 01's Linux optimizer output exceeds the original tolerance; that
 platform is not certified against the Windows reference.
 See the [workflow runs](https://github.com/jiayuyan117/academic-portfolio/actions/workflows/build.yml)
@@ -294,6 +314,8 @@ do not establish independent authorship or validate every conclusion.
 Original coursework is retained in the source folders of projects 01, 02 and 05.
 Project 07 does not redistribute course data or code and uses a new implementation
 with CC BY 4.0 data; project 08 does not redistribute textbook code.
+Project 09 includes two course-supplied phrase files unchanged, without a stated
+licence, and no course slides; AI tools were used substantially in its extension.
 
 Decision notes describe implications and proposed next steps, not interventions
 already tested. Estimates, assumed cost ratios and scenarios — including the NEV

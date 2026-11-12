@@ -1,0 +1,13 @@
+id,query,top_similarity,top_text,shared_tokens,answered_at_0_3
+u01,怎么预约看牙医,0.28,How was your weekend?,怎么,0
+u02,银行开户需要什么,0.35,What do you recommend today?,什么,1
+u03,量子力学怎么解释,0.27,How was your weekend?,怎么,0
+u04,航班延误了怎么办,0.27,How was your weekend?,怎么,0
+u05,怎么投诉邻居太吵,0.27,How was your weekend?,怎么,0
+u06,how to apply for a visa,0.41,"Excuse me, how do I get to the station?",how,1
+u07,租房合同怎么谈,0.28,How was your weekend?,怎么,0
+u08,面试时怎么介绍自己,0.26,How was your weekend?,怎么,0
+u09,药店买感冒药,0,"I'd like a latte, please.",,0
+u10,怎么叫出租车去机场,0.4,"Excuse me, how do I get to the station?",怎么|机场,1
+u11,寄快递怎么说,0.29,How's your day going?,怎么,0
+u12,聊聊今天的天气,0.4,Is the fish fresh today?,今天|天的,1

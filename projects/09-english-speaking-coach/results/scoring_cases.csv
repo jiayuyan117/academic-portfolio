@@ -1,0 +1,11 @@
+case,target,heard,confidence,word_similarity,score,passes,missed,note
+Contraction spoken in full,"I'd like a latte, please.",I would like a latte please,0.95,0.7273,79,1,i'd,Correct speech; word-level text match penalises the expansion.
+ASR homophone,Is it far from here?,is it far from hear,0.92,0.8,84,1,here,Acoustically plausible; text cannot separate a homophone from a mispronunciation.
+Digits from ASR,"One cappuccino with extra foam, please.",1 cappuccino with extra foam please,0.9,0.8333,85,1,one,Number formatting changes the token.
+Name spelled differently,I have a reservation under Zhang.,I have a reservation under jang,0.7,0.8333,79,1,zhang,Proper nouns are fragile under ASR.
+Hyphen normalised,Could I have a late check-out?,could I have a late check out,0.9,1,97,1,,Punctuation removal makes both sides 'check out'.
+"Perfect text, zero confidence",Take it easy.,take it easy,0,1,70,1,,"Text alone contributes 70 points, above the pass mark of 60."
+Nothing recognised,Take it easy.,,1,0,30,0,take|it|easy,Confidence alone contributes at most 30 points.
+Words reversed,Take it easy.,easy it take,1,0.3333,53,0,it|easy,Order matters through the longest matching blocks.
+Fillers,Could we sit outside?,um could we uh sit outside,0.85,0.8,82,1,,Insertions lower similarity even when every target word is present.
+Course acceptance example,I would like a latte please,I want like a lot please,0.6,0.6667,65,1,would|latte,Expected range in the course brief: 60-70.

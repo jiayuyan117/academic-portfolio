@@ -1,0 +1,7 @@
+comparison,metric,mean_diff,p2_5,p97_5
+"Short [1,1,2,3,5] minus Course",attempts,80.78,6.55,169.3
+"Short [1,1,2,3,5] minus Course",mean_retention_end,0.3397,0.0476,0.59
+"Short [1,1,2,3,5] minus Course",items_introduced,-2.11,-5,0
+"Long [2,6,14,30,60] minus Course",attempts,-27.45,-62.05,10
+"Long [2,6,14,30,60] minus Course",mean_retention_end,-0.0861,-0.213,0.0321
+"Long [2,6,14,30,60] minus Course",items_introduced,0,0,0

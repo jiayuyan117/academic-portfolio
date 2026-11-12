@@ -44,7 +44,7 @@ def main() -> None:
         assert page.locator("#project-06").is_visible()
         page.locator("#project-archive").evaluate("(el) => el.open = false")
         page.locator("#project-archive > summary").click()
-        expected = [f"{number:02d}" for number in range(1, 9)]
+        expected = [f"{number:02d}" for number in range(1, 10)]
         assert page.locator("section.card").count() == len(expected)
         assert page.locator("section.card h3 .num").all_text_contents() == expected
         assert page.locator(".project-index a").evaluate_all(
@@ -154,6 +154,67 @@ def main() -> None:
             for image in page.locator("img").all():
                 assert image.evaluate("(img) => img.complete && img.naturalWidth > 0")
         assert not errors, errors
+        coach = ROOT / "projects/09-english-speaking-coach"
+        page.goto((coach / "PROJECT.html").as_uri())
+        assert page.title() == "09 · English Speaking Coach — Jiayu Yan"
+        assert page.locator("figure img").count() == 4
+        page.wait_for_function(
+            "() => [...document.querySelectorAll('figure img')].every(img => img.complete && img.naturalWidth > 0)"
+        )
+        for width in (1280, 375, 320):
+            page.set_viewport_size({"width": width, "height": 900})
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"Coach brief overflows at {width}px"
+            page.screenshot(path=str(OUTPUT / f"coach-brief-{width}.png"), full_page=True)
+        page.set_viewport_size({"width": 1280, "height": 900})
+        page.goto((coach / "app/english-coach.html").as_uri())
+        page.on("dialog", lambda dialog: dialog.accept())
+        assert page.title() == "英语口语小助手 · 离线演示"
+        assert page.locator("#storage-note").is_hidden()
+        page.click("[data-tour=setup]")
+        page.click("#start-setting")
+        page.locator(".choice-group button", has_text="不确定").click()
+        for answer in ("She goes to school every day.", "would like", "will stay"):
+            page.locator(".choice-group button", has_text=answer).first.click()
+        page.locator(".choice-group button", has_text="cafe").click()
+        page.locator(".sim-row button").first.click()
+        page.wait_for_selector(".word-card .word-progress")
+        assert page.locator("#train-title").inner_text() == "学新词"
+        for index in range(5):
+            page.locator(".sim-row button").nth(1 if index == 1 else 0).click()
+            page.wait_for_timeout(250)
+        assert page.locator("#train-title").inner_text() == "对话练习"
+        for _ in range(3):
+            page.locator(".chips button").first.click()
+            page.click("#send")
+            page.wait_for_timeout(250)
+        assert page.locator("#train-title").inner_text() == "今日总结"
+        assert "对话评分" in page.locator(".summary-card").inner_text()
+        page.click("[data-tour=resume]")
+        page.click("#resume-training")
+        page.wait_for_selector(".word-card .word-progress")
+        assert page.locator(".word-progress").inner_text().startswith("第 3 /")
+        page.click("[data-tour=free]")
+        page.wait_for_selector(".msg.assistant")
+        page.wait_for_function("() => !busy")
+        page.fill("#input", "咖啡店点单怎么说")
+        page.click("#send")
+        page.wait_for_selector(".retrieval-card .rv-hit")
+        head = page.locator(".tool-card .tool-head").first
+        assert head.get_attribute("aria-expanded") == "false"
+        head.click()
+        assert head.get_attribute("aria-expanded") == "true"
+        assert "ms" in page.locator(".tool-card .tool-ms").first.inner_text()
+        page.wait_for_selector(".trace-panel")
+        with page.expect_download() as download:
+            page.click("#export-trace")
+        assert download.value.suggested_filename.startswith("english-coach-trace-")
+        for width in (1280, 375, 320):
+            page.set_viewport_size({"width": width, "height": 800})
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"Coach demo overflows at {width}px"
+            page.screenshot(path=str(OUTPUT / f"coach-demo-{width}.png"))
+        assert not errors, errors
+        print("Project 09: brief figures and the offline demo route, resume, tools and trace export passed")
+        page.set_viewport_size({"width": 1280, "height": 900})
         assert not blocked, f"Research brief requested the network: {blocked}"
         page.set_viewport_size({"width": 1280, "height": 900})
         paths = sorted(CHARTS.glob("*.html"))
@@ -213,7 +274,7 @@ def main() -> None:
             print(f"Live homepage: three viewport widths, images, order and {len(links)} same-site links passed.")
             live.close()
         browser.close()
-    print("Homepage, briefs 03–05, NLP and market reports, route controls and four offline charts passed.")
+    print("Homepage, briefs 03–05, NLP, market and coach reports, the coach demo, route controls and four offline charts passed.")
 
 
 if __name__ == "__main__":

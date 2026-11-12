@@ -1,0 +1,11 @@
+perturbation,n_sentences,mean_c1,min_c1,max_c1,pass_rate_c1,mean_c08,min_c08,max_c08,pass_rate_c08,mean_c06,min_c06,max_c06,pass_rate_c06
+exact,60,100,100,100,1,94,94,94,1,88,88,88,1
+drop 1 word (middle),60,93.12,86,96,1,87.12,80,90,1,81.12,74,84,1
+drop 2 words,59,84.93,77,91,1,78.63,71,85,1,72.63,65,79,1
+drop half (keep first half),60,79.4,77,86,1,73.1,71,80,1,67.1,65,74,1
+swap adjacent pair,60,87.33,77,92,1,81.23,71,86,1,75.23,65,80,1
+reverse word order,60,43.78,38,72,0.0333,37.78,32,66,0.0167,31.78,26,60,0.0167
+homophone (1 word),34,87.71,77,92,1,81.65,71,86,1,75.65,65,80,1
+contraction expanded,13,82.15,77,89,1,76.15,71,83,1,70.15,65,77,1
+filler inserted (uh),60,94.45,90,96,1,88.45,84,90,1,82.45,78,84,1
+empty transcript,60,30,30,30,0,24,24,24,0,18,18,18,0

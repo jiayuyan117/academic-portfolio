@@ -1,0 +1,16 @@
+{
+  "name": "english-speaking-coach",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline English speaking coach prototype: tested core logic, single-file browser demo and reproducible evaluations.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "build": "node build.js",
+    "eval": "node eval/run_all.js",
+    "verify": "node --test \"tests/*.test.js\" && node build.js --check && node eval/run_all.js --check"
+  }
+}

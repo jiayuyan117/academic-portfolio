@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 422" width="760" height="422" role="img" aria-labelledby="t">
+<title id="t">Score sensitivity to transcript edits</title>
+<style>text{font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;fill:#14252c}.s{font-size:12px}.m{font-size:13px}.h{font-size:15px;font-weight:700}.mut{fill:#586c74}</style>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="28" class="h">Pronunciation score under synthetic transcript edits (60 sentences)</text>
+<text x="20" y="46" class="s mut">Bar: min–max across sentences · dot: mean · confidence 1.0 (filled) and 0.6 (open)</text>
+<line x1="230" y1="58" x2="230" y2="366" stroke="#d2ddd9" stroke-width="1"/>
+<text x="230" y="382" class="s mut" text-anchor="middle">0</text>
+<line x1="312" y1="58" x2="312" y2="366" stroke="#d2ddd9" stroke-width="1"/>
+<text x="312" y="382" class="s mut" text-anchor="middle">20</text>
+<line x1="394" y1="58" x2="394" y2="366" stroke="#d2ddd9" stroke-width="1"/>
+<text x="394" y="382" class="s mut" text-anchor="middle">40</text>
+<line x1="476" y1="58" x2="476" y2="366" stroke="#b5532f" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="476" y="382" class="s mut" text-anchor="middle">60</text>
+<line x1="558" y1="58" x2="558" y2="366" stroke="#d2ddd9" stroke-width="1"/>
+<text x="558" y="382" class="s mut" text-anchor="middle">80</text>
+<line x1="640" y1="58" x2="640" y2="366" stroke="#d2ddd9" stroke-width="1"/>
+<text x="640" y="382" class="s mut" text-anchor="middle">100</text>
+<text x="480" y="54" class="s">pass mark 60</text>
+<text x="652" y="54" class="s mut">pass rate (c=1)</text>
+<text x="220" y="82" class="s" text-anchor="end">exact (n=60)</text>
+<rect x="640" y="74" width="2" height="8" fill="#146964" opacity="0.35"/>
+<circle cx="640" cy="78" r="4.5" fill="#146964"/>
+<circle cx="590.8" cy="78" r="4.5" fill="#ffffff" stroke="#b5532f" stroke-width="2"/>
+<text x="652" y="82" class="s">100%</text>
+<text x="220" y="112" class="s" text-anchor="end">drop 1 word (middle) (n=60)</text>
+<rect x="582.6" y="104" width="41" height="8" fill="#146964" opacity="0.35"/>
+<circle cx="611.8" cy="108" r="4.5" fill="#146964"/>
+<circle cx="562.6" cy="108" r="4.5" fill="#ffffff" stroke="#b5532f" stroke-width="2"/>
+<text x="652" y="112" class="s">100%</text>
+<text x="220" y="142" class="s" text-anchor="end">drop 2 words (n=59)</text>
+<rect x="545.7" y="134" width="57.4" height="8" fill="#146964" opacity="0.35"/>
+<circle cx="578.2" cy="138" r="4.5" fill="#146964"/>
+<circle cx="527.8" cy="138" r="4.5" fill="#ffffff" stroke="#b5532f" stroke-width="2"/>
+<text x="652" y="142" class="s">100%</text>
+<text x="220" y="172" class="s" text-anchor="end">drop half (keep first half) (n=60)</text>
+<rect x="545.7" y="164" width="36.9" height="8" fill="#146964" opacity="0.35"/>
+<circle cx="555.5" cy="168" r="4.5" fill="#146964"/>
+<circle cx="505.1" cy="168" r="4.5" fill="#ffffff" stroke="#b5532f" stroke-width="2"/>
+<text x="652" y="172" class="s">100%</text>
+<text x="220" y="202" class="s" text-anchor="end">swap adjacent pair (n=60)</text>
+<rect x="545.7" y="194" width="61.5" height="8" fill="#146964" opacity="0.35"/>
+<circle cx="588.1" cy="198" r="4.5" fill="#146964"/>
+<circle cx="538.4" cy="198" r="4.5" fill="#ffffff" stroke="#b5532f" stroke-width="2"/>
+<text x="652" y="202" class="s">100%</text>
+<text x="220" y="232" class="s" text-anchor="end">reverse word order (n=60)</text>
+<rect x="385.8" y="224" width="139.4" height="8" fill="#146964" opacity="0.35"/>
+<circle cx="409.5" cy="228" r="4.5" fill="#146964"/>
+<circle cx="360.3" cy="228" r="4.5" fill="#ffffff" stroke="#b5532f" stroke-width="2"/>
+<text x="652" y="232" class="s">3%</text>
+<text x="220" y="262" class="s" text-anchor="end">homophone (1 word) (n=34)</text>
+<rect x="545.7" y="254" width="61.5" height="8" fill="#146964" opacity="0.35"/>
+<circle cx="589.6" cy="258" r="4.5" fill="#146964"/>
+<circle cx="540.2" cy="258" r="4.5" fill="#ffffff" stroke="#b5532f" stroke-width="2"/>
+<text x="652" y="262" class="s">100%</text>
+<text x="220" y="292" class="s" text-anchor="end">contraction expanded (n=13)</text>
+<rect x="545.7" y="284" width="49.2" height="8" fill="#146964" opacity="0.35"/>
+<circle cx="566.8" cy="288" r="4.5" fill="#146964"/>
+<circle cx="517.6" cy="288" r="4.5" fill="#ffffff" stroke="#b5532f" stroke-width="2"/>
+<text x="652" y="292" class="s">100%</text>
+<text x="220" y="322" class="s" text-anchor="end">filler inserted (uh) (n=60)</text>
+<rect x="599" y="314" width="24.6" height="8" fill="#146964" opacity="0.35"/>
+<circle cx="617.2" cy="318" r="4.5" fill="#146964"/>
+<circle cx="568" cy="318" r="4.5" fill="#ffffff" stroke="#b5532f" stroke-width="2"/>
+<text x="652" y="322" class="s">100%</text>
+<text x="220" y="352" class="s" text-anchor="end">empty transcript (n=60)</text>
+<rect x="353" y="344" width="2" height="8" fill="#146964" opacity="0.35"/>
+<circle cx="353" cy="348" r="4.5" fill="#146964"/>
+<circle cx="303.8" cy="348" r="4.5" fill="#ffffff" stroke="#b5532f" stroke-width="2"/>
+<text x="652" y="352" class="s">0%</text>
+<text x="435" y="408" class="s mut" text-anchor="middle">score</text>
+</svg>

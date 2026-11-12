@@ -1,0 +1,72 @@
+
+/* ===== 演示版追加样式 ===== */
+html, body { height: 100%; }
+body { height: 100vh; overflow: hidden; }
+.demo-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 7px 12px; background: #24433a; color: #fff; font-size: 13px; flex: none; }
+.demo-bar button { background: #2f6f5e; color: #fff; border-color: #4b8c7a; padding: 4px 9px; font-size: 13px; }
+.demo-bar button:hover { background: #3b8571; }
+.db-title { font-weight: bold; font-size: 15px; margin-right: 8px; }
+.db-title em { font-style: normal; background: #c9a13b; color: #2b2b2b; border-radius: 10px; padding: 1px 8px; font-size: 12px; margin-left: 6px; }
+.db-label { opacity: .8; }
+.db-sp { flex: 1; }
+#app { flex: 1; min-height: 0; overflow: hidden; position: relative; }
+#home { height: 100%; min-height: 0; overflow-y: auto; }
+#training { height: 100%; }
+.train-inner { height: 100%; }
+#node-panel { max-height: 48vh; overflow-y: auto; }
+.demo-note { flex: none; font-size: 12px; color: #7a7566; text-align: center; padding: 4px 10px; background: #ece8dc; border-top: 1px solid #e3ded2; }
+#vocab-view { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: #f4f1ea; display: none; flex-direction: column; z-index: 5; }
+#vocab-view.show { display: flex; }
+.vocab-page { flex: 1; min-height: 0; }
+.sim-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; font-size: 12px; color: #8a8576; }
+.sim-row button { padding: 3px 9px; font-size: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 16px 0; background: #fff; border-top: 1px solid #e3ded2; font-size: 12px; color: #8a8576; align-items: center; }
+.chips button { font-size: 12px; padding: 3px 9px; border-radius: 12px; background: #eef5f2; border-color: #bcd6cc; }
+.msg.score-ok { border-left: 4px solid #2f6f5e; }
+.msg.score-low { border-left: 4px solid #d98a3d; }
+.toast { position: fixed; left: 50%; bottom: 46px; transform: translateX(-50%); background: rgba(40, 40, 40, .9); color: #fff; padding: 8px 16px; border-radius: 18px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 9; max-width: 90vw; }
+.toast.show { opacity: 1; }
+.home-note.warn { color: #b5532f; }
+.tour-hint { margin-top: 14px; padding: 10px 14px; border: 1px dashed #c9c2b0; border-radius: 8px; font-size: 13px; color: #6b6759; background: #faf8f2; }
+.home-card .badge { display: inline-block; font-size: 12px; background: #eef5f2; color: #2f6f5e; border-radius: 10px; padding: 1px 9px; margin-right: 6px; }
+@media (max-width: 700px) {
+  .db-label { display: none; }
+  .vocab-item { grid-template-columns: 1fr 1fr; }
+  .msg, .tool-card, .trace-panel, .retrieval-card, .memory-card { max-width: 94%; }
+  .home-main { margin: 18px auto; }
+  .home-actions button { padding: 10px 18px; }
+}
+
+/* ===== Portfolio version: accessibility and small-screen fixes ===== */
+body { height: 100dvh; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 20; background: #fff; color: #24433a; padding: 8px 12px; border-radius: 6px; }
+.skip:focus { top: 8px; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #c9a13b; outline-offset: 2px; }
+#app:focus { outline: none; }
+.storage-note { flex: none; margin: 0; padding: 6px 12px; background: #f3e4dc; color: #8a3b1c; font-size: 13px; }
+.tool-head { width: 100%; border: 0; border-radius: 6px; background: transparent; font: inherit; color: inherit; text-align: left; }
+.tool-head:hover { background: #e3e1d8; }
+.trace-export { margin: 6px 9px 8px; font-size: 12px; padding: 3px 9px; }
+.msg, .rv-text, .word-example, .node-prompt { overflow-wrap: anywhere; }
+.read-row input, .bar input { min-width: 0; }
+@media (max-width: 480px) {
+  .demo-bar { gap: 4px; padding: 6px 8px; }
+  .demo-bar button { padding: 4px 7px; font-size: 12px; }
+  .db-sp { display: none; }
+  .top { gap: 6px; padding: 8px 10px; }
+  .top h1 { font-size: 15px; white-space: nowrap; }
+  .top button { padding: 4px 8px; font-size: 13px; white-space: nowrap; }
+  .free-only { display: flex; gap: 4px; }
+  .home-card { padding: 16px; }
+  .home-actions { flex-wrap: wrap; }
+  .rv-hit { grid-template-columns: 1fr; }
+  .vocab-item { grid-template-columns: 1fr; gap: 2px; }
+  .bar { flex-wrap: wrap; padding: 8px; }
+  .bar input { flex-basis: 100%; order: -1; }
+  #startDay { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tool-card.running .tool-icon { animation: none; }
+  .toast { transition: none; }
+}
+

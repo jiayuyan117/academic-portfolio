@@ -1,0 +1,37 @@
+subset,comparison,metric,n_queries,mean_diff,lo,hi,wins,ties,losses
+all,Shipped: cosine + expansion + topic minus BM25,ndcg5,50,0.0187,-0.0109,0.0491,7,41,2
+all,Shipped: cosine + expansion + topic minus BM25,mrr,50,0.0152,-0.0078,0.0467,2,46,2
+all,Shipped: cosine + expansion + topic minus BM25 + expansion,ndcg5,50,0.0044,-0.0179,0.0273,4,44,2
+all,Shipped: cosine + expansion + topic minus BM25 + expansion,mrr,50,0.0052,-0.0115,0.0285,1,47,2
+all,Shipped: cosine + expansion + topic minus Cosine (no expansion),ndcg5,50,0.0134,-0.0103,0.037,5,44,1
+all,Shipped: cosine + expansion + topic minus Cosine (no expansion),mrr,50,0.01,-0.02,0.04,2,47,1
+lexical,Shipped: cosine + expansion + topic minus BM25,ndcg5,30,0.0468,0.0128,0.0874,6,24,0
+lexical,Shipped: cosine + expansion + topic minus BM25,mrr,30,0.0333,0,0.0833,2,28,0
+lexical,Shipped: cosine + expansion + topic minus BM25 + expansion,ndcg5,30,0.0231,0,0.0557,3,27,0
+lexical,Shipped: cosine + expansion + topic minus BM25 + expansion,mrr,30,0.0167,0,0.05,1,29,0
+lexical,Shipped: cosine + expansion + topic minus Cosine (no expansion),ndcg5,30,0.0347,0.0058,0.0691,5,25,0
+lexical,Shipped: cosine + expansion + topic minus Cosine (no expansion),mrr,30,0.0333,0,0.0833,2,28,0
+paraphrase,Shipped: cosine + expansion + topic minus BM25,ndcg5,14,-0.0276,-0.0829,0,0,13,1
+paraphrase,Shipped: cosine + expansion + topic minus BM25,mrr,14,-0.0054,-0.0161,0,0,13,1
+paraphrase,Shipped: cosine + expansion + topic minus BM25 + expansion,ndcg5,14,-0.0276,-0.0829,0,0,13,1
+paraphrase,Shipped: cosine + expansion + topic minus BM25 + expansion,mrr,14,-0.0054,-0.0161,0,0,13,1
+paraphrase,Shipped: cosine + expansion + topic minus Cosine (no expansion),ndcg5,14,-0.0264,-0.0791,0,0,13,1
+paraphrase,Shipped: cosine + expansion + topic minus Cosine (no expansion),mrr,14,-0.0357,-0.1071,0,0,13,1
+english,Shipped: cosine + expansion + topic minus BM25,ndcg5,6,-0.0137,-0.0655,0.0242,1,4,1
+english,Shipped: cosine + expansion + topic minus BM25,mrr,6,-0.0278,-0.0833,0,0,5,1
+english,Shipped: cosine + expansion + topic minus BM25 + expansion,ndcg5,6,-0.0137,-0.0655,0.0242,1,4,1
+english,Shipped: cosine + expansion + topic minus BM25 + expansion,mrr,6,-0.0278,-0.0833,0,0,5,1
+english,Shipped: cosine + expansion + topic minus Cosine (no expansion),ndcg5,6,0,0,0,0,6,0
+english,Shipped: cosine + expansion + topic minus Cosine (no expansion),mrr,6,0,0,0,0,6,0
+expansion triggered,Shipped: cosine + expansion + topic minus BM25,ndcg5,10,0.1036,0.0348,0.1855,5,5,0
+expansion triggered,Shipped: cosine + expansion + topic minus BM25,mrr,10,0.05,0,0.15,1,9,0
+expansion triggered,Shipped: cosine + expansion + topic minus BM25 + expansion,ndcg5,10,0.0323,0,0.0764,2,8,0
+expansion triggered,Shipped: cosine + expansion + topic minus BM25 + expansion,mrr,10,0,0,0,0,10,0
+expansion triggered,Shipped: cosine + expansion + topic minus Cosine (no expansion),ndcg5,10,0.104,0.0341,0.1918,5,5,0
+expansion triggered,Shipped: cosine + expansion + topic minus Cosine (no expansion),mrr,10,0.1,0,0.25,2,8,0
+no expansion trigger,Shipped: cosine + expansion + topic minus BM25,ndcg5,40,-0.0025,-0.0299,0.0252,2,36,2
+no expansion trigger,Shipped: cosine + expansion + topic minus BM25,mrr,40,0.0065,-0.014,0.0356,1,37,2
+no expansion trigger,Shipped: cosine + expansion + topic minus BM25 + expansion,ndcg5,40,-0.0025,-0.0323,0.0246,2,36,2
+no expansion trigger,Shipped: cosine + expansion + topic minus BM25 + expansion,mrr,40,0.0065,-0.014,0.0356,1,37,2
+no expansion trigger,Shipped: cosine + expansion + topic minus Cosine (no expansion),ndcg5,40,-0.0092,-0.0277,0,0,39,1
+no expansion trigger,Shipped: cosine + expansion + topic minus Cosine (no expansion),mrr,40,-0.0125,-0.0375,0,0,39,1

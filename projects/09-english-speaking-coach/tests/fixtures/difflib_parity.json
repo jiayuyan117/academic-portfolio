@@ -1,0 +1,735 @@
+{
+  "generator": "tests/make_difflib_fixture.py",
+  "cases": [
+    {
+      "target": "I would like a latte please",
+      "heard": "I want like a lot please",
+      "ratio": 0.6666666666666666,
+      "missed": [
+        "would",
+        "latte"
+      ]
+    },
+    {
+      "target": "I'd like a latte, please.",
+      "heard": "i'd like a latte please",
+      "ratio": 1.0,
+      "missed": []
+    },
+    {
+      "target": "I'd like a latte, please.",
+      "heard": "I would like a latte please",
+      "ratio": 0.7272727272727273,
+      "missed": [
+        "i'd"
+      ]
+    },
+    {
+      "target": "Could we have the bill, please?",
+      "heard": "",
+      "ratio": 0.0,
+      "missed": [
+        "could",
+        "we",
+        "have",
+        "the",
+        "bill",
+        "please"
+      ]
+    },
+    {
+      "target": "a b a b a",
+      "heard": "b a b a b",
+      "ratio": 0.8,
+      "missed": [
+        "a"
+      ]
+    },
+    {
+      "target": "the cat the dog the cat",
+      "heard": "the dog the cat the dog",
+      "ratio": 0.6666666666666666,
+      "missed": [
+        "the",
+        "cat"
+      ]
+    },
+    {
+      "target": "one two three four five",
+      "heard": "five four three two one",
+      "ratio": 0.2,
+      "missed": [
+        "two",
+        "three",
+        "four",
+        "five"
+      ]
+    },
+    {
+      "target": "to be or not to be",
+      "heard": "two bee or knot two be",
+      "ratio": 0.16666666666666666,
+      "missed": [
+        "to",
+        "or",
+        "not",
+        "to",
+        "be"
+      ]
+    },
+    {
+      "target": "I'd like a latte, please.",
+      "heard": "I'd like a latte, please.",
+      "ratio": 1.0,
+      "missed": []
+    },
+    {
+      "target": "I'd like a latte, please.",
+      "heard": "like a latte, please.",
+      "ratio": 0.8888888888888888,
+      "missed": [
+        "i'd"
+      ]
+    },
+    {
+      "target": "I'd like a latte, please.",
+      "heard": "I'd like a latte,",
+      "ratio": 0.8888888888888888,
+      "missed": [
+        "please"
+      ]
+    },
+    {
+      "target": "I'd like a latte, please.",
+      "heard": "please. latte, a like I'd",
+      "ratio": 0.2,
+      "missed": [
+        "like",
+        "a",
+        "latte",
+        "please"
+      ]
+    },
+    {
+      "target": "I'd like a latte, please.",
+      "heard": "I'd a latte, please.",
+      "ratio": 0.8888888888888888,
+      "missed": [
+        "like"
+      ]
+    },
+    {
+      "target": "I'd like a latte, please.",
+      "heard": "like I'd a latte, please.",
+      "ratio": 0.8,
+      "missed": [
+        "like"
+      ]
+    },
+    {
+      "target": "I'd like a latte, please.",
+      "heard": "I'd like a latte, please. please.",
+      "ratio": 0.9090909090909091,
+      "missed": []
+    },
+    {
+      "target": "I'd like a latte, please.",
+      "heard": "uh like uh latte, uh",
+      "ratio": 0.4,
+      "missed": [
+        "i'd",
+        "a",
+        "please"
+      ]
+    },
+    {
+      "target": "Could I have a receipt, please?",
+      "heard": "Could I have a receipt, please?",
+      "ratio": 1.0,
+      "missed": []
+    },
+    {
+      "target": "Could I have a receipt, please?",
+      "heard": "I have a receipt, please?",
+      "ratio": 0.9090909090909091,
+      "missed": [
+        "could"
+      ]
+    },
+    {
+      "target": "Could I have a receipt, please?",
+      "heard": "Could I have a receipt,",
+      "ratio": 0.9090909090909091,
+      "missed": [
+        "please"
+      ]
+    },
+    {
+      "target": "Could I have a receipt, please?",
+      "heard": "please? receipt, a have I Could",
+      "ratio": 0.16666666666666666,
+      "missed": [
+        "i",
+        "have",
+        "a",
+        "receipt",
+        "please"
+      ]
+    },
+    {
+      "target": "Could I have a receipt, please?",
+      "heard": "Could have a receipt, please?",
+      "ratio": 0.9090909090909091,
+      "missed": [
+        "i"
+      ]
+    },
+    {
+      "target": "Could I have a receipt, please?",
+      "heard": "I Could have a receipt, please?",
+      "ratio": 0.8333333333333334,
+      "missed": [
+        "i"
+      ]
+    },
+    {
+      "target": "Could I have a receipt, please?",
+      "heard": "Could I have a receipt, please? please?",
+      "ratio": 0.9230769230769231,
+      "missed": []
+    },
+    {
+      "target": "Could I have a receipt, please?",
+      "heard": "uh I uh a uh please?",
+      "ratio": 0.5,
+      "missed": [
+        "could",
+        "have",
+        "receipt"
+      ]
+    },
+    {
+      "target": "I would like a small coffee, please.",
+      "heard": "I would like a small coffee, please.",
+      "ratio": 1.0,
+      "missed": []
+    },
+    {
+      "target": "I would like a small coffee, please.",
+      "heard": "would like a small coffee, please.",
+      "ratio": 0.9230769230769231,
+      "missed": [
+        "i"
+      ]
+    },
+    {
+      "target": "I would like a small coffee, please.",
+      "heard": "I would like a small coffee,",
+      "ratio": 0.9230769230769231,
+      "missed": [
+        "please"
+      ]
+    },
+    {
+      "target": "I would like a small coffee, please.",
+      "heard": "please. coffee, small a like would I",
+      "ratio": 0.14285714285714285,
+      "missed": [
+        "would",
+        "like",
+        "a",
+        "small",
+        "coffee",
+        "please"
+      ]
+    },
+    {
+      "target": "I would like a small coffee, please.",
+      "heard": "I like a small coffee, please.",
+      "ratio": 0.9230769230769231,
+      "missed": [
+        "would"
+      ]
+    },
+    {
+      "target": "I would like a small coffee, please.",
+      "heard": "would I like a small coffee, please.",
+      "ratio": 0.8571428571428571,
+      "missed": [
+        "would"
+      ]
+    },
+    {
+      "target": "I would like a small coffee, please.",
+      "heard": "I would like a small coffee, please. please.",
+      "ratio": 0.9333333333333333,
+      "missed": []
+    },
+    {
+      "target": "I would like a small coffee, please.",
+      "heard": "uh would uh a uh coffee, uh",
+      "ratio": 0.42857142857142855,
+      "missed": [
+        "i",
+        "like",
+        "small",
+        "please"
+      ]
+    },
+    {
+      "target": "Anything else for you today?",
+      "heard": "Anything else for you today?",
+      "ratio": 1.0,
+      "missed": []
+    },
+    {
+      "target": "Anything else for you today?",
+      "heard": "else for you today?",
+      "ratio": 0.8888888888888888,
+      "missed": [
+        "anything"
+      ]
+    },
+    {
+      "target": "Anything else for you today?",
+      "heard": "Anything else for you",
+      "ratio": 0.8888888888888888,
+      "missed": [
+        "today"
+      ]
+    },
+    {
+      "target": "Anything else for you today?",
+      "heard": "today? you for else Anything",
+      "ratio": 0.2,
+      "missed": [
+        "else",
+        "for",
+        "you",
+        "today"
+      ]
+    },
+    {
+      "target": "Anything else for you today?",
+      "heard": "Anything for you today?",
+      "ratio": 0.8888888888888888,
+      "missed": [
+        "else"
+      ]
+    },
+    {
+      "target": "Anything else for you today?",
+      "heard": "else Anything for you today?",
+      "ratio": 0.8,
+      "missed": [
+        "else"
+      ]
+    },
+    {
+      "target": "Anything else for you today?",
+      "heard": "Anything else for you today? today?",
+      "ratio": 0.9090909090909091,
+      "missed": []
+    },
+    {
+      "target": "Anything else for you today?",
+      "heard": "uh else uh you uh",
+      "ratio": 0.4,
+      "missed": [
+        "anything",
+        "for",
+        "today"
+      ]
+    },
+    {
+      "target": "Do you have any dessert specials?",
+      "heard": "Do you have any dessert specials?",
+      "ratio": 1.0,
+      "missed": []
+    },
+    {
+      "target": "Do you have any dessert specials?",
+      "heard": "you have any dessert specials?",
+      "ratio": 0.9090909090909091,
+      "missed": [
+        "do"
+      ]
+    },
+    {
+      "target": "Do you have any dessert specials?",
+      "heard": "Do you have any dessert",
+      "ratio": 0.9090909090909091,
+      "missed": [
+        "specials"
+      ]
+    },
+    {
+      "target": "Do you have any dessert specials?",
+      "heard": "specials? dessert any have you Do",
+      "ratio": 0.16666666666666666,
+      "missed": [
+        "you",
+        "have",
+        "any",
+        "dessert",
+        "specials"
+      ]
+    },
+    {
+      "target": "Do you have any dessert specials?",
+      "heard": "Do have any dessert specials?",
+      "ratio": 0.9090909090909091,
+      "missed": [
+        "you"
+      ]
+    },
+    {
+      "target": "Do you have any dessert specials?",
+      "heard": "you Do have any dessert specials?",
+      "ratio": 0.8333333333333334,
+      "missed": [
+        "you"
+      ]
+    },
+    {
+      "target": "Do you have any dessert specials?",
+      "heard": "Do you have any dessert specials? specials?",
+      "ratio": 0.9230769230769231,
+      "missed": []
+    },
+    {
+      "target": "Do you have any dessert specials?",
+      "heard": "uh you uh any uh specials?",
+      "ratio": 0.5,
+      "missed": [
+        "do",
+        "have",
+        "dessert"
+      ]
+    },
+    {
+      "target": "Could we have separate checks, please?",
+      "heard": "Could we have separate checks, please?",
+      "ratio": 1.0,
+      "missed": []
+    },
+    {
+      "target": "Could we have separate checks, please?",
+      "heard": "we have separate checks, please?",
+      "ratio": 0.9090909090909091,
+      "missed": [
+        "could"
+      ]
+    },
+    {
+      "target": "Could we have separate checks, please?",
+      "heard": "Could we have separate checks,",
+      "ratio": 0.9090909090909091,
+      "missed": [
+        "please"
+      ]
+    },
+    {
+      "target": "Could we have separate checks, please?",
+      "heard": "please? checks, separate have we Could",
+      "ratio": 0.16666666666666666,
+      "missed": [
+        "we",
+        "have",
+        "separate",
+        "checks",
+        "please"
+      ]
+    },
+    {
+      "target": "Could we have separate checks, please?",
+      "heard": "Could have separate checks, please?",
+      "ratio": 0.9090909090909091,
+      "missed": [
+        "we"
+      ]
+    },
+    {
+      "target": "Could we have separate checks, please?",
+      "heard": "we Could have separate checks, please?",
+      "ratio": 0.8333333333333334,
+      "missed": [
+        "we"
+      ]
+    },
+    {
+      "target": "Could we have separate checks, please?",
+      "heard": "Could we have separate checks, please? please?",
+      "ratio": 0.9230769230769231,
+      "missed": []
+    },
+    {
+      "target": "Could we have separate checks, please?",
+      "heard": "uh we uh separate uh please?",
+      "ratio": 0.5,
+      "missed": [
+        "could",
+        "have",
+        "checks"
+      ]
+    },
+    {
+      "target": "Where is the fitting room?",
+      "heard": "Where is the fitting room?",
+      "ratio": 1.0,
+      "missed": []
+    },
+    {
+      "target": "Where is the fitting room?",
+      "heard": "is the fitting room?",
+      "ratio": 0.8888888888888888,
+      "missed": [
+        "where"
+      ]
+    },
+    {
+      "target": "Where is the fitting room?",
+      "heard": "Where is the fitting",
+      "ratio": 0.8888888888888888,
+      "missed": [
+        "room"
+      ]
+    },
+    {
+      "target": "Where is the fitting room?",
+      "heard": "room? fitting the is Where",
+      "ratio": 0.2,
+      "missed": [
+        "is",
+        "the",
+        "fitting",
+        "room"
+      ]
+    },
+    {
+      "target": "Where is the fitting room?",
+      "heard": "Where the fitting room?",
+      "ratio": 0.8888888888888888,
+      "missed": [
+        "is"
+      ]
+    },
+    {
+      "target": "Where is the fitting room?",
+      "heard": "is Where the fitting room?",
+      "ratio": 0.8,
+      "missed": [
+        "is"
+      ]
+    },
+    {
+      "target": "Where is the fitting room?",
+      "heard": "Where is the fitting room? room?",
+      "ratio": 0.9090909090909091,
+      "missed": []
+    },
+    {
+      "target": "Where is the fitting room?",
+      "heard": "uh is uh fitting uh",
+      "ratio": 0.4,
+      "missed": [
+        "where",
+        "the",
+        "room"
+      ]
+    },
+    {
+      "target": "May I see your passport?",
+      "heard": "May I see your passport?",
+      "ratio": 1.0,
+      "missed": []
+    },
+    {
+      "target": "May I see your passport?",
+      "heard": "I see your passport?",
+      "ratio": 0.8888888888888888,
+      "missed": [
+        "may"
+      ]
+    },
+    {
+      "target": "May I see your passport?",
+      "heard": "May I see your",
+      "ratio": 0.8888888888888888,
+      "missed": [
+        "passport"
+      ]
+    },
+    {
+      "target": "May I see your passport?",
+      "heard": "passport? your see I May",
+      "ratio": 0.2,
+      "missed": [
+        "i",
+        "see",
+        "your",
+        "passport"
+      ]
+    },
+    {
+      "target": "May I see your passport?",
+      "heard": "May see your passport?",
+      "ratio": 0.8888888888888888,
+      "missed": [
+        "i"
+      ]
+    },
+    {
+      "target": "May I see your passport?",
+      "heard": "I May see your passport?",
+      "ratio": 0.8,
+      "missed": [
+        "i"
+      ]
+    },
+    {
+      "target": "May I see your passport?",
+      "heard": "May I see your passport? passport?",
+      "ratio": 0.9090909090909091,
+      "missed": []
+    },
+    {
+      "target": "May I see your passport?",
+      "heard": "uh I uh your uh",
+      "ratio": 0.4,
+      "missed": [
+        "may",
+        "see",
+        "passport"
+      ]
+    },
+    {
+      "target": "I'd like a round-trip ticket.",
+      "heard": "I'd like a round-trip ticket.",
+      "ratio": 1.0,
+      "missed": []
+    },
+    {
+      "target": "I'd like a round-trip ticket.",
+      "heard": "like a round-trip ticket.",
+      "ratio": 0.9090909090909091,
+      "missed": [
+        "i'd"
+      ]
+    },
+    {
+      "target": "I'd like a round-trip ticket.",
+      "heard": "I'd like a round-trip",
+      "ratio": 0.9090909090909091,
+      "missed": [
+        "ticket"
+      ]
+    },
+    {
+      "target": "I'd like a round-trip ticket.",
+      "heard": "ticket. round-trip a like I'd",
+      "ratio": 0.3333333333333333,
+      "missed": [
+        "i'd",
+        "like",
+        "a",
+        "ticket"
+      ]
+    },
+    {
+      "target": "I'd like a round-trip ticket.",
+      "heard": "I'd a round-trip ticket.",
+      "ratio": 0.9090909090909091,
+      "missed": [
+        "like"
+      ]
+    },
+    {
+      "target": "I'd like a round-trip ticket.",
+      "heard": "like I'd a round-trip ticket.",
+      "ratio": 0.8333333333333334,
+      "missed": [
+        "like"
+      ]
+    },
+    {
+      "target": "I'd like a round-trip ticket.",
+      "heard": "I'd like a round-trip ticket. ticket.",
+      "ratio": 0.9230769230769231,
+      "missed": []
+    },
+    {
+      "target": "I'd like a round-trip ticket.",
+      "heard": "uh like uh round-trip uh",
+      "ratio": 0.5,
+      "missed": [
+        "i'd",
+        "a",
+        "ticket"
+      ]
+    },
+    {
+      "target": "So, what do you do?",
+      "heard": "So, what do you do?",
+      "ratio": 1.0,
+      "missed": []
+    },
+    {
+      "target": "So, what do you do?",
+      "heard": "what do you do?",
+      "ratio": 0.8888888888888888,
+      "missed": [
+        "so"
+      ]
+    },
+    {
+      "target": "So, what do you do?",
+      "heard": "So, what do you",
+      "ratio": 0.8888888888888888,
+      "missed": [
+        "do"
+      ]
+    },
+    {
+      "target": "So, what do you do?",
+      "heard": "do? you do what So,",
+      "ratio": 0.6,
+      "missed": [
+        "so",
+        "what"
+      ]
+    },
+    {
+      "target": "So, what do you do?",
+      "heard": "So, do you do?",
+      "ratio": 0.8888888888888888,
+      "missed": [
+        "what"
+      ]
+    },
+    {
+      "target": "So, what do you do?",
+      "heard": "what So, do you do?",
+      "ratio": 0.8,
+      "missed": [
+        "what"
+      ]
+    },
+    {
+      "target": "So, what do you do?",
+      "heard": "So, what do you do? do?",
+      "ratio": 0.9090909090909091,
+      "missed": []
+    },
+    {
+      "target": "So, what do you do?",
+      "heard": "uh what uh you uh",
+      "ratio": 0.4,
+      "missed": [
+        "so",
+        "do",
+        "do"
+      ]
+    }
+  ]
+}

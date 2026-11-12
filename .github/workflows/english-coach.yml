@@ -1,0 +1,29 @@
+name: English speaking coach
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'projects/09-english-speaking-coach/**'
+      - '.github/workflows/english-coach.yml'
+  pull_request:
+    paths:
+      - 'projects/09-english-speaking-coach/**'
+      - '.github/workflows/english-coach.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: projects/09-english-speaking-coach
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test "tests/*.test.js"
+      - run: node build.js --check
+      - run: node eval/run_all.js --check

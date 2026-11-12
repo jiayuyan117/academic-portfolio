@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>闫佳玉 — 数据分析作品集</title>
-<meta name="description" content="闫佳玉的商业分析与数据科学申请作品集：从研究问题、样本外评估到决策边界，阅读四项精选研究及八个项目的可核验证据。">
+<meta name="description" content="闫佳玉的商业分析与数据科学申请作品集：从研究问题、样本外评估到决策边界，阅读四项精选研究及九个项目的可核验证据。">
 <meta name="author" content="Jiayu Yan / 闫佳玉">
 <meta name="theme-color" content="#f6f5f0">
 <meta property="og:type" content="website">
@@ -78,7 +78,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 36px;font-size:14px}
     <p class="eyebrow">商业分析 · 数据科学 · 学术申请作品集</p>
     <h1>用数据理解问题，<br><span>用证据支持决策。</span></h1>
     <p>广东工业大学 · 大数据管理与应用本科<br>申请方向：商业分析 / 数据科学硕士</p>
-    <p class="intro">我关注模型在什么条件下能为决策提供有用的信息。这八个项目由本科课程与自主学习深化而成，围绕预测评估、数据质量与工程实现展开：与简单基准比较，保留否证结果，并明确从研究结论到实际应用之间仍需验证的环节。</p>
+    <p class="intro">我关注模型在什么条件下能为决策提供有用的信息。这九个项目由本科课程与自主学习深化而成，围绕预测评估、数据质量与工程实现展开：与简单基准比较，保留否证结果，并明确从研究结论到实际应用之间仍需验证的环节。</p>
     <div class="actions"><a class="button primary" href="#selected-studies">开始阅读</a><a class="button" href="https://github.com/jiayuyan117/academic-portfolio">代码与复现材料</a></div>
     <p class="muted">本页提供中文研究导读；下方研究简报主要为英文，数据和代码沿用同一份项目证据。</p>
   </div>
@@ -123,7 +123,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 36px;font-size:14px}
     </div>
   </section>
   <section id="projects" aria-labelledby="projects-title">
-    <h2 id="projects-title">全部八个项目</h2>
+    <h2 id="projects-title">全部九个项目</h2>
     <details id="project-archive">
       <summary>展开项目目录与补充研究</summary>
       <ol class="directory">
@@ -135,6 +135,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 36px;font-size:14px}
         <li id="project-06"><a href="projects/06-nlp-job-postings/report.html">06 · 招聘文本中的技能信号</a><p>20 类岗位的文本、词典与融合对照；保存预测，分别核验分类指标与抽取表现。</p></li>
         <li id="project-07"><a href="projects/07-market-direction/report.html">07 · 市场方向与简单基准</a><p>使用 UCI 公开数据重新实现课程研究问题；严格时序划分、包含基准的选择及分块不确定性分析。</p></li>
         <li id="project-08"><a href="projects/08-product-catalog/PROJECT.html">08 · 商品目录：可核验的数据修改</a><p>Java 工程实践：整数分金额、原子文件快照、旧版本冲突和分页校验。已有本地 13 组测试记录；静态网页不运行后端，后端需本地 JDK，不宣称已部署业务系统。</p></li>
+        <li id="project-09"><a href="projects/09-english-speaking-coach/PROJECT.html">09 · 离线英语口语教练（应用 AI 原型）</a><p>由课程作业扩展：规则式教练、发音评分、训练状态图、间隔复习与稀疏向量检索均在浏览器本地运行，不调用大模型。49 项 Node 测试；作者构造的查询集上与 BM25 的 nDCG@5 差 +0.019（95% CI [−0.011, +0.049]），同义改写查询各方法约 0.30；复习模拟基于假设模型，不代表学习效果。</p></li>
       </ol>
     </details>
   </section>
@@ -143,7 +144,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 36px;font-size:14px}
     <ul class="evidence">
       <li>01–02 保留输入哈希、数值参考及验证记录，共 586 个参考数值；01 的严格数值基准限定于已记录的 Windows 环境。</li>
       <li>03–05 提供数据审计、图表与对应检查；06 保留来源重建与预测级校验，常规 CI 不等于全量模型重训。</li>
-      <li>07 提供时序测试与预测、区间校验；08 的本地测试记录与研究项目的 CI 覆盖范围分别说明。</li>
+      <li>07 提供时序测试与预测、区间校验；08 的本地测试记录与研究项目的 CI 覆盖范围分别说明；09 的测试、单文件构建与评估结果可逐字节复现。</li>
     </ul>
     <p><a href="index.html#evidence-matrix">英文验证矩阵</a> · <a href="REPRODUCING.md">复现环境与限制</a> · <a href="https://github.com/jiayuyan117/academic-portfolio/actions">GitHub Actions 运行记录</a></p>
     <p class="muted">已保存结果、历史 CI 记录和当前环境重跑是不同层次的证据。请结合各项目的验证范围阅读，不将统计关联当作因果效果。</p>
@@ -151,7 +152,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 36px;font-size:14px}
   <section id="integrity" aria-labelledby="integrity-title">
     <h2 id="integrity-title">作者、来源与 AI 辅助</h2>
     <p>作者：<strong>闫佳玉 / Jiayu Yan</strong>。作品由本科课程与自主学习深化而成。AI 工具参与编程辅助、文案编辑及双语网页呈现。验证范围以各项目链接的证据为准；自动检查不证明独立作者身份，也不代表全部结论均获验证。</p>
-    <p>01、02、05 的来源目录保留原始课程材料。07 未转载课程数据或代码，采用全新实现和 CC BY 4.0 公开数据；08 未转载教材代码。第三方数据遵循各自许可，详见项目来源说明。</p>
+    <p>01、02、05 的来源目录保留原始课程材料。07 未转载课程数据或代码，采用全新实现和 CC BY 4.0 公开数据；08 未转载教材代码。09 原样保留课程提供的两份短语数据（未说明转载许可），未收录课程讲义与 PPT。第三方数据遵循各自许可，详见项目来源说明。</p>
     <p>决策建议描述证据含义和未来验证步骤；估算、假设的成本比与情景均不冒充实测收益。尚未完成的来源核验保留披露。</p>
   </section>
 </main>
@@ -159,7 +160,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 36px;font-size:14px}
 <script>
 function revealProject() {
   const id = location.hash.slice(1);
-  if (/^project-0[1-8]$/.test(id)) {
+  if (/^project-0[1-9]$/.test(id)) {
     document.getElementById('project-archive').open = true;
     document.getElementById(id).scrollIntoView();
   }

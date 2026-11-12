@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jiayu Yan — Data Analytics Portfolio</title>
-<meta name="description" content="Jiayu Yan's eight-project portfolio for Business Analytics and Data Science: decision analytics, market sizing, NLP, forecasting and data quality.">
+<meta name="description" content="Jiayu Yan's nine-project portfolio for Business Analytics and Data Science: decision analytics, market sizing, NLP, forecasting, data quality and an offline applied-AI prototype.">
 <meta name="author" content="Jiayu Yan">
 <meta name="theme-color" content="#f6f5f0">
 <meta property="og:type" content="website">
@@ -489,7 +489,7 @@ main.wrap{padding-top:48px}
       <a class="btn" href="index.zh-CN.html" lang="zh-CN" hreflang="zh-CN">中文网页</a>
     </div>
     <div class="verification-strip" aria-label="Portfolio verification summary">
-      <span><strong>8 projects</strong>Research, visualisation and software engineering</span>
+      <span><strong>9 projects</strong>Research, visualisation, engineering and an applied-AI prototype</span>
       <span><strong>586 reference values</strong>Checked in the two econometrics projects</span>
       <span><strong>Held-out evaluation</strong>Predictive models compared with simple baselines</span>
     </div>
@@ -505,14 +505,15 @@ main.wrap{padding-top:48px}
         → <a href="#project-07">07 · Temporal ML</a>
         → <a href="#project-02">02 · Forecast tests &amp; identification</a>
         → <a href="#project-05">05 · Missing data &amp; alerts</a>.</p>
-      <p><strong>Engineering supplement:</strong> <a href="#project-08">08 · Product catalog</a>.</p>
+      <p><strong>Engineering supplement:</strong> <a href="#project-08">08 · Product catalog</a>
+        → <a href="#project-09">09 · Offline speaking coach</a>.</p>
       <p>Follow a route for depth, or start with any selected study below.</p>
       <div class="route-bar" role="group" aria-label="Highlight reading track">
         <span class="route-label">Interactive track highlight:</span>
-        <button type="button" class="route-btn active" onclick="filterTrack('all', this)">All 8 Projects</button>
+        <button type="button" class="route-btn active" onclick="filterTrack('all', this)">All 9 Projects</button>
         <button type="button" class="route-btn" onclick="filterTrack('ba', this)">Business Analytics (05 · 03 · 06 · 04)</button>
         <button type="button" class="route-btn" onclick="filterTrack('ds', this)">Data Science (06 · 07 · 02 · 05)</button>
-        <button type="button" class="route-btn" onclick="filterTrack('eng', this)">Engineering (08)</button>
+        <button type="button" class="route-btn" onclick="filterTrack('eng', this)">Engineering (08 · 09)</button>
       </div>
       </nav>
     </details>
@@ -536,9 +537,11 @@ main.wrap{padding-top:48px}
     <a href="projects/04-bike-sharing-interactive-visualization/FIRST_READ.html">04 · Demand-data reconciliation</a>
     adds interactive visualisation, and
     <a href="projects/08-product-catalog/PROJECT.html">08 · Persistence and revision-checked pagination</a>
-    provides engineering evidence.</p>
+    provides engineering evidence.
+    <a href="projects/09-english-speaking-coach/PROJECT.html">09 · Offline speaking coach</a>
+    evaluates retrieval, scoring and review scheduling in a tested applied-AI prototype.</p>
   <details id="project-archive">
-  <summary>Complete project directory and evidence briefs (8 projects)</summary>
+  <summary>Complete project directory and evidence briefs (9 projects)</summary>
   <nav aria-label="Project index">
     <ul class="project-index">
       <li><a href="#project-01">01 · Equity forecasting</a></li>
@@ -549,6 +552,7 @@ main.wrap{padding-top:48px}
       <li><a href="#project-06">06 · Job-posting NLP</a></li>
       <li><a href="#project-07">07 · Market direction</a></li>
       <li><a href="#project-08">08 · Product catalog</a></li>
+      <li><a href="#project-09">09 · Speaking coach</a></li>
     </ul>
   </nav>
 
@@ -624,6 +628,13 @@ main.wrap{padding-top:48px}
             <td>Local Java HTTP · atomic snapshots · optimistic versions</td>
             <td>Stale edits rejected; failed writes do not publish memory</td>
             <td>13 local test groups · real HTTP · revision-checked pagination · no workflow</td>
+          </tr>
+          <tr>
+            <td><a href="#project-09"><strong>09 · Speaking coach</strong></a></td>
+            <td>42 expressions · 60 lesson items · 62 constructed queries · synthetic transcripts</td>
+            <td>Sparse cosine vs BM25/keyword · difflib-parity scoring · state machine with fake clock</td>
+            <td>ΔnDCG@5 vs BM25 +0.019 [−0.011, +0.049]; 4/12 unanswerable queries answered at threshold 0.3</td>
+            <td>49 Node tests · byte-for-byte build and results check · SHA-256 manifest</td>
           </tr>
         </tbody>
       </table>
@@ -852,6 +863,33 @@ main.wrap{padding-top:48px}
     </p>
   </section>
 
+  <section class="card has-figure" id="project-09" data-tracks="eng">
+    <div class="card-body">
+
+    <h3><span class="num">09</span>English Speaking Coach: An Offline Applied-AI Prototype</h3>
+    <p class="stack">JavaScript · node:test · sparse-vector retrieval · state machine · bootstrap intervals</p>
+    <span class="tag">Applied AI · rule-based, no language model</span>
+    <p class="find">On 50 author-constructed queries the shipped retrieval reaches nDCG@5
+      <b>0.766</b> against <b>0.747</b> for BM25; the paired difference
+      <b>+0.019 [−0.011, +0.049]</b> does not separate them. Every method scores about
+      0.30 on paraphrased queries, and the 0.3 threshold answers <b>4 of 12</b> questions it should decline.</p>
+    <p>A course project rebuilt as tested modules: pronunciation scoring checked against
+      Python <code>difflib</code>, a training state machine with a back edge and 24-hour
+      resume, spaced review and an exportable JSON trace. A score-sensitivity study shows
+      that a word similarity of 0.42 passes; a 60-day simulation with an assumed forgetting
+      model shows that 62% of lesson slots go to weak items that are not yet due.</p>
+    <p class="decision"><strong>Scope.</strong> Coach replies are templates; there is no
+      backend, deployment or user study. The simulation describes planner mechanics, not
+      learning gains. Course-supplied phrase data is included without a stated licence.</p>
+    </div>
+    <figure class="research-image"><a href="projects/09-english-speaking-coach/PROJECT.html"><img loading="lazy" src="projects/09-english-speaking-coach/results/retrieval_methods.svg" alt="nDCG at 5 and Hit at 3 for five retrieval methods with overlapping bootstrap intervals" width="760" height="428"></a><figcaption>50 constructed queries · overlapping intervals; paraphrases remain unsolved.</figcaption></figure>
+    <p class="cardlinks">
+      <a href="projects/09-english-speaking-coach/PROJECT.html">Project brief</a>
+      <a href="projects/09-english-speaking-coach/app/english-coach.html">Offline demo</a>
+      <a href="https://github.com/jiayuyan117/academic-portfolio/tree/main/projects/09-english-speaking-coach">Code &amp; tests</a>
+    </p>
+  </section>
+
   </details>
   <footer id="integrity">
     <p><strong>Author: Jiayu Yan / 闫佳玉.</strong> All projects in this portfolio
@@ -860,7 +898,8 @@ main.wrap{padding-top:48px}
       presentation. Verification scope is documented in each project's linked evidence;
       automated checks do not establish independent authorship or validate every conclusion.
       Original coursework is retained in the source folders of projects 01, 02 and 05.
-      Project 07 does not redistribute course data or code; project 08 does not redistribute textbook code.</p>
+      Project 07 does not redistribute course data or code; project 08 does not redistribute textbook code.
+      Project 09 includes two course-supplied phrase files without a stated licence and no course slides.</p>
     <p>Decision notes describe implications and proposed next steps,
       not interventions already tested. Estimates and scenarios are distinguished
       from published statistics.</p>

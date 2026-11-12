@@ -67,6 +67,32 @@ def findings(folder: Path) -> dict:
 
 def check_project(number: str) -> None:
     """Check artifacts and recorded invariants for a selected Python project."""
+    if number == "09":
+        folder = ROOT / "projects/09-english-speaking-coach"
+        manifest = json.loads((folder / "results/manifest.json").read_text(encoding="utf-8"))
+        for group, base in (("inputs", folder), ("results", folder / "results")):
+            for name, expected in manifest[group].items():
+                target = (base / name).resolve()
+                if not target.is_relative_to(folder.resolve()):
+                    raise AssertionError("Coach manifest escapes project")
+                if hashlib.sha256(target.read_bytes()).hexdigest() != expected:
+                    raise AssertionError(f"Coach artifact mismatch: {group}/{name}")
+        produced = {p.name for p in (folder / "results").iterdir()} - {"manifest.json"}
+        assert produced == set(manifest["results"]), produced ^ set(manifest["results"])
+        count_files(folder / "results", "*.svg", 4)
+        summary = json.loads((folder / "results/retrieval_summary.json").read_text(encoding="utf-8"))
+        assert summary["counts"]["all"] == 50 and summary["app_threshold"]["threshold"] == 0.3, summary
+        schedule = json.loads((folder / "results/schedule_findings.json").read_text(encoding="utf-8"))
+        assert schedule["status"].startswith("simulation under an assumed"), schedule["status"]
+        for name in ("PROJECT.html", "app/english-coach.html"):
+            page = Page(folder / name)
+            for link in page.links + page.resources:
+                check_local_link(page, link)
+        demo = Page(folder / "app/english-coach.html")
+        external = [r for r in demo.resources if urlsplit(r).scheme or r.startswith("//")]
+        assert not external, f"Offline demo loads network resources: {external}"
+        print("Project 09: result manifest, input hashes, brief links and offline demo passed")
+        return
     if number == "07":
         folder = ROOT / "projects/07-market-direction"
         count_files(folder / "results", "*.csv", 6)
@@ -166,30 +192,30 @@ def check_project(number: str) -> None:
 def main() -> None:
     """Check dependency encoding, selected artifacts, and homepage local links."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--project", choices=[*PROJECTS, "06", "07"])
+    parser.add_argument("--project", choices=[*PROJECTS, "06", "07", "09"])
     args = parser.parse_args()
     for path in [ROOT / "requirements.txt", *sorted((ROOT / "projects").glob("*/requirements.txt"))]:
         data = path.read_bytes()
         if data.startswith(b"\xef\xbb\xbf"):
             raise AssertionError(f"{path}: UTF-8 BOM is not permitted")
         data.decode("utf-8")
-    for number in [args.project] if args.project else [*PROJECTS, "06", "07"]:
+    for number in [args.project] if args.project else [*PROJECTS, "06", "07", "09"]:
         check_project(number)
     if not args.project:
         page = Page(ROOT / "index.html")
-        expected = {f"project-{n:02}" for n in range(1, 9)}
+        expected = {f"project-{n:02}" for n in range(1, 10)}
         actual = {value for value in page.ids if re.fullmatch(r"project-\d+", value)}
         assert actual == expected, (actual, expected)
         for link in page.links + page.resources:
             check_local_link(page, link)
-        print("Homepage: eight project anchors and all local links checked")
+        print("Homepage: nine project anchors and all local links checked")
         chinese = Page(ROOT / "index.zh-CN.html")
         actual = {value for value in chinese.ids if re.fullmatch(r"project-\d+", value)}
         assert actual == expected, (actual, expected)
         assert "index.zh-CN.html" in page.links and "index.html" in chinese.links
         for link in chinese.links + chinese.resources:
             check_local_link(chinese, link)
-        print("Chinese homepage: eight anchors, language switch and all local links checked")
+        print("Chinese homepage: nine anchors, language switch and all local links checked")
         for name in ("README.md", "README.zh-CN.md"):
             text = (ROOT / name).read_text(encoding="utf-8")
             for value in re.findall(r"\[[^\]]+\]\(([^)\s]+)\)", text):

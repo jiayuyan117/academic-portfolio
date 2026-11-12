@@ -1,0 +1,64 @@
+{
+  "sentences": 60,
+  "pass_score": 60,
+  "formula": "round(100 * (0.7 * word_similarity + 0.3 * confidence))",
+  "exact_text_score_range_over_confidence": [
+    70,
+    100
+  ],
+  "exact_text_always_passes": true,
+  "empty_transcript_max_score": 30,
+  "drop_1_word_pass_rate": {
+    "c1": 1,
+    "c08": 1,
+    "c06": 1
+  },
+  "homophone_sentences": 34,
+  "homophone_mean_score_c1": 87.71,
+  "contraction_sentences": 13,
+  "contraction_mean_score_c1": 82.15,
+  "single_drop_penalty_by_length": [
+    {
+      "n_words": 3,
+      "sentences": 1,
+      "mean_penalty": 14
+    },
+    {
+      "n_words": 4,
+      "sentences": 6,
+      "mean_penalty": 10
+    },
+    {
+      "n_words": 5,
+      "sentences": 18,
+      "mean_penalty": 8
+    },
+    {
+      "n_words": 6,
+      "sentences": 21,
+      "mean_penalty": 6
+    },
+    {
+      "n_words": 7,
+      "sentences": 6,
+      "mean_penalty": 5
+    },
+    {
+      "n_words": 8,
+      "sentences": 7,
+      "mean_penalty": 5
+    },
+    {
+      "n_words": 9,
+      "sentences": 1,
+      "mean_penalty": 4
+    }
+  ],
+  "min_word_similarity_to_pass": {
+    "confidence_1": 0.4214,
+    "confidence_0.8": 0.5071,
+    "confidence_0.6": 0.5929,
+    "confidence_0": 0.85
+  },
+  "note": "Synthetic transcripts. Scores measure text agreement with the target and reported ASR confidence, not pronunciation quality judged by listeners."
+}

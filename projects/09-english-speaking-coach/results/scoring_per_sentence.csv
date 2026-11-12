@@ -1,0 +1,527 @@
+perturbation,target,heard,n_words,word_similarity,score_c1,missed
+exact,"I'd like a latte, please.",i'd like a latte please,5,1,100,
+exact,"One cappuccino with extra foam, please.",one cappuccino with extra foam please,6,1,100,
+exact,"A double espresso, please.",a double espresso please,4,1,100,
+exact,I'll have an iced americano.,i'll have an iced americano,5,1,100,
+exact,"Could I see the menu, please?",could i see the menu please,6,1,100,
+exact,Are you ready to order?,are you ready to order,5,1,100,
+exact,"Could I have a receipt, please?",could i have a receipt please,6,1,100,
+exact,Could I get a straw for this?,could i get a straw for this,7,1,100,
+exact,Can I have a few napkins?,can i have a few napkins,6,1,100,
+exact,"No sugar, thank you.",no sugar thank you,4,1,100,
+exact,Do you offer free refills?,do you offer free refills,5,1,100,
+exact,Can I have my latte with skim milk?,can i have my latte with skim milk,8,1,100,
+exact,"I would like a small coffee, please.",i would like a small coffee please,7,1,100,
+exact,Can I get that to go?,can i get that to go,6,1,100,
+exact,"For here, please.",for here please,3,1,100,
+exact,Could you leave room for milk?,could you leave room for milk,6,1,100,
+exact,Can I get an extra shot in that?,can i get an extra shot in that,8,1,100,
+exact,"Just a splash of milk, please.",just a splash of milk please,6,1,100,
+exact,Anything else for you today?,anything else for you today,5,1,100,
+exact,"Here you go, enjoy your coffee.",here you go enjoy your coffee,6,1,100,
+exact,How much is it for a large latte?,how much is it for a large latte,8,1,100,
+exact,"Can I get a blueberry muffin, too?",can i get a blueberry muffin too,7,1,100,
+exact,I have a reservation under Yan.,i have a reservation under yan,6,1,100,
+exact,We'll start with an appetizer.,we'll start with an appetizer,5,1,100,
+exact,Do you have any dessert specials?,do you have any dessert specials,6,1,100,
+exact,The waiter brought us the menu.,the waiter brought us the menu,6,1,100,
+exact,I'm allergic to peanuts.,i'm allergic to peanuts,4,1,100,
+exact,"A table for two, please.",a table for two please,5,1,100,
+exact,I'll have the grilled chicken.,i'll have the grilled chicken,5,1,100,
+exact,I'd like my steak medium rare.,i'd like my steak medium rare,6,1,100,
+exact,"Could we have separate checks, please?",could we have separate checks please,6,1,100,
+exact,Is service included in the bill?,is service included in the bill,6,1,100,
+exact,Is there a discount on this jacket?,is there a discount on this jacket,7,1,100,
+exact,Do you have this in a larger size?,do you have this in a larger size,8,1,100,
+exact,"I'd like a refund, please.",i'd like a refund please,5,1,100,
+exact,Do you accept cash?,do you accept cash,4,1,100,
+exact,Where is the fitting room?,where is the fitting room,5,1,100,
+exact,"I'm just looking, thanks.",i'm just looking thanks,4,1,100,
+exact,Do you have this in blue?,do you have this in blue,6,1,100,
+exact,Can I try this on?,can i try this on,5,1,100,
+exact,Can I pay by card?,can i pay by card,5,1,100,
+exact,Is this shirt on sale?,is this shirt on sale,5,1,100,
+exact,May I see your passport?,may i see your passport,5,1,100,
+exact,I have two pieces of luggage.,i have two pieces of luggage,6,1,100,
+exact,Which gate does the flight leave from?,which gate does the flight leave from,7,1,100,
+exact,Our flight has been delayed.,our flight has been delayed,5,1,100,
+exact,Here is my boarding pass.,here is my boarding pass,5,1,100,
+exact,"One one-way ticket to Boston, please.",one one way ticket to boston please,7,1,100,
+exact,I'd like a round-trip ticket.,i'd like a round trip ticket,6,1,100,
+exact,How do I get to the train station?,how do i get to the train station,8,1,100,
+exact,"I'd like to check in, please.",i'd like to check in please,6,1,100,
+exact,I'd like to book a room for two nights.,i'd like to book a room for two nights,9,1,100,
+exact,"Nice to meet you, I'm Yan.",nice to meet you i'm yan,6,1,100,
+exact,"Hey, how's it going?",hey how's it going,4,1,100,
+exact,"So, what do you do?",so what do you do,5,1,100,
+exact,What are you doing this weekend?,what are you doing this weekend,6,1,100,
+exact,My hobby is playing the guitar.,my hobby is playing the guitar,6,1,100,
+exact,Long time no see! How have you been?,long time no see how have you been,8,1,100,
+exact,"Not bad, thanks. And you?",not bad thanks and you,5,1,100,
+exact,It was great talking. Let's keep in touch.,it was great talking let's keep in touch,8,1,100,
+drop 1 word (middle),"I'd like a latte, please.",i'd like latte please,5,0.8889,92,a
+drop 1 word (middle),"One cappuccino with extra foam, please.",one cappuccino with foam please,6,0.9091,94,extra
+drop 1 word (middle),"A double espresso, please.",a double please,4,0.8571,90,espresso
+drop 1 word (middle),I'll have an iced americano.,i'll have iced americano,5,0.8889,92,an
+drop 1 word (middle),"Could I see the menu, please?",could i see menu please,6,0.9091,94,the
+drop 1 word (middle),Are you ready to order?,are you to order,5,0.8889,92,ready
+drop 1 word (middle),"Could I have a receipt, please?",could i have receipt please,6,0.9091,94,a
+drop 1 word (middle),Could I get a straw for this?,could i get straw for this,7,0.9231,95,a
+drop 1 word (middle),Can I have a few napkins?,can i have few napkins,6,0.9091,94,a
+drop 1 word (middle),"No sugar, thank you.",no sugar you,4,0.8571,90,thank
+drop 1 word (middle),Do you offer free refills?,do you free refills,5,0.8889,92,offer
+drop 1 word (middle),Can I have my latte with skim milk?,can i have my with skim milk,8,0.9333,95,latte
+drop 1 word (middle),"I would like a small coffee, please.",i would like small coffee please,7,0.9231,95,a
+drop 1 word (middle),Can I get that to go?,can i get to go,6,0.9091,94,that
+drop 1 word (middle),"For here, please.",for please,3,0.8,86,here
+drop 1 word (middle),Could you leave room for milk?,could you leave for milk,6,0.9091,94,room
+drop 1 word (middle),Can I get an extra shot in that?,can i get an shot in that,8,0.9333,95,extra
+drop 1 word (middle),"Just a splash of milk, please.",just a splash milk please,6,0.9091,94,of
+drop 1 word (middle),Anything else for you today?,anything else you today,5,0.8889,92,for
+drop 1 word (middle),"Here you go, enjoy your coffee.",here you go your coffee,6,0.9091,94,enjoy
+drop 1 word (middle),How much is it for a large latte?,how much is it a large latte,8,0.9333,95,for
+drop 1 word (middle),"Can I get a blueberry muffin, too?",can i get blueberry muffin too,7,0.9231,95,a
+drop 1 word (middle),I have a reservation under Yan.,i have a under yan,6,0.9091,94,reservation
+drop 1 word (middle),We'll start with an appetizer.,we'll start an appetizer,5,0.8889,92,with
+drop 1 word (middle),Do you have any dessert specials?,do you have dessert specials,6,0.9091,94,any
+drop 1 word (middle),The waiter brought us the menu.,the waiter brought the menu,6,0.9091,94,us
+drop 1 word (middle),I'm allergic to peanuts.,i'm allergic peanuts,4,0.8571,90,to
+drop 1 word (middle),"A table for two, please.",a table two please,5,0.8889,92,for
+drop 1 word (middle),I'll have the grilled chicken.,i'll have grilled chicken,5,0.8889,92,the
+drop 1 word (middle),I'd like my steak medium rare.,i'd like my medium rare,6,0.9091,94,steak
+drop 1 word (middle),"Could we have separate checks, please?",could we have checks please,6,0.9091,94,separate
+drop 1 word (middle),Is service included in the bill?,is service included the bill,6,0.9091,94,in
+drop 1 word (middle),Is there a discount on this jacket?,is there a on this jacket,7,0.9231,95,discount
+drop 1 word (middle),Do you have this in a larger size?,do you have this a larger size,8,0.9333,95,in
+drop 1 word (middle),"I'd like a refund, please.",i'd like refund please,5,0.8889,92,a
+drop 1 word (middle),Do you accept cash?,do you cash,4,0.8571,90,accept
+drop 1 word (middle),Where is the fitting room?,where is fitting room,5,0.8889,92,the
+drop 1 word (middle),"I'm just looking, thanks.",i'm just thanks,4,0.8571,90,looking
+drop 1 word (middle),Do you have this in blue?,do you have in blue,6,0.9091,94,this
+drop 1 word (middle),Can I try this on?,can i this on,5,0.8889,92,try
+drop 1 word (middle),Can I pay by card?,can i by card,5,0.8889,92,pay
+drop 1 word (middle),Is this shirt on sale?,is this on sale,5,0.8889,92,shirt
+drop 1 word (middle),May I see your passport?,may i your passport,5,0.8889,92,see
+drop 1 word (middle),I have two pieces of luggage.,i have two of luggage,6,0.9091,94,pieces
+drop 1 word (middle),Which gate does the flight leave from?,which gate does flight leave from,7,0.9231,95,the
+drop 1 word (middle),Our flight has been delayed.,our flight been delayed,5,0.8889,92,has
+drop 1 word (middle),Here is my boarding pass.,here is boarding pass,5,0.8889,92,my
+drop 1 word (middle),"One one-way ticket to Boston, please.",one one way to boston please,7,0.9231,95,ticket
+drop 1 word (middle),I'd like a round-trip ticket.,i'd like a trip ticket,6,0.9091,94,round
+drop 1 word (middle),How do I get to the train station?,how do i get the train station,8,0.9333,95,to
+drop 1 word (middle),"I'd like to check in, please.",i'd like to in please,6,0.9091,94,check
+drop 1 word (middle),I'd like to book a room for two nights.,i'd like to book room for two nights,9,0.9412,96,a
+drop 1 word (middle),"Nice to meet you, I'm Yan.",nice to meet i'm yan,6,0.9091,94,you
+drop 1 word (middle),"Hey, how's it going?",hey how's going,4,0.8571,90,it
+drop 1 word (middle),"So, what do you do?",so what you do,5,0.8889,92,do
+drop 1 word (middle),What are you doing this weekend?,what are you this weekend,6,0.9091,94,doing
+drop 1 word (middle),My hobby is playing the guitar.,my hobby is the guitar,6,0.9091,94,playing
+drop 1 word (middle),Long time no see! How have you been?,long time no see have you been,8,0.9333,95,how
+drop 1 word (middle),"Not bad, thanks. And you?",not bad and you,5,0.8889,92,thanks
+drop 1 word (middle),It was great talking. Let's keep in touch.,it was great talking keep in touch,8,0.9333,95,let's
+drop 2 words,"I'd like a latte, please.",i'd a please,5,0.75,83,like|latte
+drop 2 words,"One cappuccino with extra foam, please.",one with extra please,6,0.8,86,cappuccino|foam
+drop 2 words,"A double espresso, please.",a please,4,0.6667,77,double|espresso
+drop 2 words,I'll have an iced americano.,i'll an americano,5,0.75,83,have|iced
+drop 2 words,"Could I see the menu, please?",could see the please,6,0.8,86,i|menu
+drop 2 words,Are you ready to order?,are ready order,5,0.75,83,you|to
+drop 2 words,"Could I have a receipt, please?",could have a please,6,0.8,86,i|receipt
+drop 2 words,Could I get a straw for this?,could get a straw this,7,0.8333,88,i|for
+drop 2 words,Can I have a few napkins?,can have a napkins,6,0.8,86,i|few
+drop 2 words,"No sugar, thank you.",no you,4,0.6667,77,sugar|thank
+drop 2 words,Do you offer free refills?,do offer refills,5,0.75,83,you|free
+drop 2 words,Can I have my latte with skim milk?,can have my latte with milk,8,0.8571,90,i|skim
+drop 2 words,"I would like a small coffee, please.",i like a small please,7,0.8333,88,would|coffee
+drop 2 words,Can I get that to go?,can get that go,6,0.8,86,i|to
+drop 2 words,Could you leave room for milk?,could leave room milk,6,0.8,86,you|for
+drop 2 words,Can I get an extra shot in that?,can get an extra shot that,8,0.8571,90,i|in
+drop 2 words,"Just a splash of milk, please.",just splash of please,6,0.8,86,a|milk
+drop 2 words,Anything else for you today?,anything for today,5,0.75,83,else|you
+drop 2 words,"Here you go, enjoy your coffee.",here go enjoy coffee,6,0.8,86,you|your
+drop 2 words,How much is it for a large latte?,how is it for a latte,8,0.8571,90,much|large
+drop 2 words,"Can I get a blueberry muffin, too?",can get a blueberry too,7,0.8333,88,i|muffin
+drop 2 words,I have a reservation under Yan.,i a reservation yan,6,0.8,86,have|under
+drop 2 words,We'll start with an appetizer.,we'll with appetizer,5,0.75,83,start|an
+drop 2 words,Do you have any dessert specials?,do have any specials,6,0.8,86,you|dessert
+drop 2 words,The waiter brought us the menu.,the brought us menu,6,0.8,86,waiter|the
+drop 2 words,I'm allergic to peanuts.,i'm peanuts,4,0.6667,77,allergic|to
+drop 2 words,"A table for two, please.",a for please,5,0.75,83,table|two
+drop 2 words,I'll have the grilled chicken.,i'll the chicken,5,0.75,83,have|grilled
+drop 2 words,I'd like my steak medium rare.,i'd my steak rare,6,0.8,86,like|medium
+drop 2 words,"Could we have separate checks, please?",could have separate please,6,0.8,86,we|checks
+drop 2 words,Is service included in the bill?,is included in bill,6,0.8,86,service|the
+drop 2 words,Is there a discount on this jacket?,is a discount on jacket,7,0.8333,88,there|this
+drop 2 words,Do you have this in a larger size?,do have this in a size,8,0.8571,90,you|larger
+drop 2 words,"I'd like a refund, please.",i'd a please,5,0.75,83,like|refund
+drop 2 words,Do you accept cash?,do cash,4,0.6667,77,you|accept
+drop 2 words,Where is the fitting room?,where the room,5,0.75,83,is|fitting
+drop 2 words,"I'm just looking, thanks.",i'm thanks,4,0.6667,77,just|looking
+drop 2 words,Do you have this in blue?,do have this blue,6,0.8,86,you|in
+drop 2 words,Can I try this on?,can try on,5,0.75,83,i|this
+drop 2 words,Can I pay by card?,can pay card,5,0.75,83,i|by
+drop 2 words,Is this shirt on sale?,is shirt sale,5,0.75,83,this|on
+drop 2 words,May I see your passport?,may see passport,5,0.75,83,i|your
+drop 2 words,I have two pieces of luggage.,i two pieces luggage,6,0.8,86,have|of
+drop 2 words,Which gate does the flight leave from?,which does the flight from,7,0.8333,88,gate|leave
+drop 2 words,Our flight has been delayed.,our has delayed,5,0.75,83,flight|been
+drop 2 words,Here is my boarding pass.,here my pass,5,0.75,83,is|boarding
+drop 2 words,"One one-way ticket to Boston, please.",one way ticket to please,7,0.8333,88,one|boston
+drop 2 words,I'd like a round-trip ticket.,i'd a round ticket,6,0.8,86,like|trip
+drop 2 words,How do I get to the train station?,how i get to the station,8,0.8571,90,do|train
+drop 2 words,"I'd like to check in, please.",i'd to check please,6,0.8,86,like|in
+drop 2 words,I'd like to book a room for two nights.,i'd to book a room for nights,9,0.875,91,like|two
+drop 2 words,"Nice to meet you, I'm Yan.",nice meet you yan,6,0.8,86,to|i'm
+drop 2 words,"Hey, how's it going?",hey going,4,0.6667,77,how's|it
+drop 2 words,"So, what do you do?",so do do,5,0.75,83,what|you
+drop 2 words,What are you doing this weekend?,what you doing weekend,6,0.8,86,are|this
+drop 2 words,My hobby is playing the guitar.,my is playing guitar,6,0.8,86,hobby|the
+drop 2 words,Long time no see! How have you been?,long no see how have been,8,0.8571,90,time|you
+drop 2 words,"Not bad, thanks. And you?",not thanks you,5,0.75,83,bad|and
+drop 2 words,It was great talking. Let's keep in touch.,it great talking let's keep touch,8,0.8571,90,was|in
+drop half (keep first half),"I'd like a latte, please.",i'd like a,5,0.75,83,latte|please
+drop half (keep first half),"One cappuccino with extra foam, please.",one cappuccino with,6,0.6667,77,extra|foam|please
+drop half (keep first half),"A double espresso, please.",a double,4,0.6667,77,espresso|please
+drop half (keep first half),I'll have an iced americano.,i'll have an,5,0.75,83,iced|americano
+drop half (keep first half),"Could I see the menu, please?",could i see,6,0.6667,77,the|menu|please
+drop half (keep first half),Are you ready to order?,are you ready,5,0.75,83,to|order
+drop half (keep first half),"Could I have a receipt, please?",could i have,6,0.6667,77,a|receipt|please
+drop half (keep first half),Could I get a straw for this?,could i get a,7,0.7273,81,straw|for|this
+drop half (keep first half),Can I have a few napkins?,can i have,6,0.6667,77,a|few|napkins
+drop half (keep first half),"No sugar, thank you.",no sugar,4,0.6667,77,thank|you
+drop half (keep first half),Do you offer free refills?,do you offer,5,0.75,83,free|refills
+drop half (keep first half),Can I have my latte with skim milk?,can i have my,8,0.6667,77,latte|with|skim|milk
+drop half (keep first half),"I would like a small coffee, please.",i would like a,7,0.7273,81,small|coffee|please
+drop half (keep first half),Can I get that to go?,can i get,6,0.6667,77,that|to|go
+drop half (keep first half),"For here, please.",for here,3,0.8,86,please
+drop half (keep first half),Could you leave room for milk?,could you leave,6,0.6667,77,room|for|milk
+drop half (keep first half),Can I get an extra shot in that?,can i get an,8,0.6667,77,extra|shot|in|that
+drop half (keep first half),"Just a splash of milk, please.",just a splash,6,0.6667,77,of|milk|please
+drop half (keep first half),Anything else for you today?,anything else for,5,0.75,83,you|today
+drop half (keep first half),"Here you go, enjoy your coffee.",here you go,6,0.6667,77,enjoy|your|coffee
+drop half (keep first half),How much is it for a large latte?,how much is it,8,0.6667,77,for|a|large|latte
+drop half (keep first half),"Can I get a blueberry muffin, too?",can i get a,7,0.7273,81,blueberry|muffin|too
+drop half (keep first half),I have a reservation under Yan.,i have a,6,0.6667,77,reservation|under|yan
+drop half (keep first half),We'll start with an appetizer.,we'll start with,5,0.75,83,an|appetizer
+drop half (keep first half),Do you have any dessert specials?,do you have,6,0.6667,77,any|dessert|specials
+drop half (keep first half),The waiter brought us the menu.,the waiter brought,6,0.6667,77,us|the|menu
+drop half (keep first half),I'm allergic to peanuts.,i'm allergic,4,0.6667,77,to|peanuts
+drop half (keep first half),"A table for two, please.",a table for,5,0.75,83,two|please
+drop half (keep first half),I'll have the grilled chicken.,i'll have the,5,0.75,83,grilled|chicken
+drop half (keep first half),I'd like my steak medium rare.,i'd like my,6,0.6667,77,steak|medium|rare
+drop half (keep first half),"Could we have separate checks, please?",could we have,6,0.6667,77,separate|checks|please
+drop half (keep first half),Is service included in the bill?,is service included,6,0.6667,77,in|the|bill
+drop half (keep first half),Is there a discount on this jacket?,is there a discount,7,0.7273,81,on|this|jacket
+drop half (keep first half),Do you have this in a larger size?,do you have this,8,0.6667,77,in|a|larger|size
+drop half (keep first half),"I'd like a refund, please.",i'd like a,5,0.75,83,refund|please
+drop half (keep first half),Do you accept cash?,do you,4,0.6667,77,accept|cash
+drop half (keep first half),Where is the fitting room?,where is the,5,0.75,83,fitting|room
+drop half (keep first half),"I'm just looking, thanks.",i'm just,4,0.6667,77,looking|thanks
+drop half (keep first half),Do you have this in blue?,do you have,6,0.6667,77,this|in|blue
+drop half (keep first half),Can I try this on?,can i try,5,0.75,83,this|on
+drop half (keep first half),Can I pay by card?,can i pay,5,0.75,83,by|card
+drop half (keep first half),Is this shirt on sale?,is this shirt,5,0.75,83,on|sale
+drop half (keep first half),May I see your passport?,may i see,5,0.75,83,your|passport
+drop half (keep first half),I have two pieces of luggage.,i have two,6,0.6667,77,pieces|of|luggage
+drop half (keep first half),Which gate does the flight leave from?,which gate does the,7,0.7273,81,flight|leave|from
+drop half (keep first half),Our flight has been delayed.,our flight has,5,0.75,83,been|delayed
+drop half (keep first half),Here is my boarding pass.,here is my,5,0.75,83,boarding|pass
+drop half (keep first half),"One one-way ticket to Boston, please.",one one way ticket,7,0.7273,81,to|boston|please
+drop half (keep first half),I'd like a round-trip ticket.,i'd like a,6,0.6667,77,round|trip|ticket
+drop half (keep first half),How do I get to the train station?,how do i get,8,0.6667,77,to|the|train|station
+drop half (keep first half),"I'd like to check in, please.",i'd like to,6,0.6667,77,check|in|please
+drop half (keep first half),I'd like to book a room for two nights.,i'd like to book a,9,0.7143,80,room|for|two|nights
+drop half (keep first half),"Nice to meet you, I'm Yan.",nice to meet,6,0.6667,77,you|i'm|yan
+drop half (keep first half),"Hey, how's it going?",hey how's,4,0.6667,77,it|going
+drop half (keep first half),"So, what do you do?",so what do,5,0.75,83,you|do
+drop half (keep first half),What are you doing this weekend?,what are you,6,0.6667,77,doing|this|weekend
+drop half (keep first half),My hobby is playing the guitar.,my hobby is,6,0.6667,77,playing|the|guitar
+drop half (keep first half),Long time no see! How have you been?,long time no see,8,0.6667,77,how|have|you|been
+drop half (keep first half),"Not bad, thanks. And you?",not bad thanks,5,0.75,83,and|you
+drop half (keep first half),It was great talking. Let's keep in touch.,it was great talking,8,0.6667,77,let's|keep|in|touch
+swap adjacent pair,"I'd like a latte, please.",i'd a like latte please,5,0.8,86,a
+swap adjacent pair,"One cappuccino with extra foam, please.",one cappuccino extra with foam please,6,0.8333,88,extra
+swap adjacent pair,"A double espresso, please.",a espresso double please,4,0.75,83,espresso
+swap adjacent pair,I'll have an iced americano.,i'll an have iced americano,5,0.8,86,an
+swap adjacent pair,"Could I see the menu, please?",could i the see menu please,6,0.8333,88,the
+swap adjacent pair,Are you ready to order?,are ready you to order,5,0.8,86,ready
+swap adjacent pair,"Could I have a receipt, please?",could i a have receipt please,6,0.8333,88,a
+swap adjacent pair,Could I get a straw for this?,could i a get straw for this,7,0.8571,90,a
+swap adjacent pair,Can I have a few napkins?,can i a have few napkins,6,0.8333,88,a
+swap adjacent pair,"No sugar, thank you.",no thank sugar you,4,0.75,83,thank
+swap adjacent pair,Do you offer free refills?,do offer you free refills,5,0.8,86,offer
+swap adjacent pair,Can I have my latte with skim milk?,can i have latte my with skim milk,8,0.875,91,latte
+swap adjacent pair,"I would like a small coffee, please.",i would a like small coffee please,7,0.8571,90,a
+swap adjacent pair,Can I get that to go?,can i that get to go,6,0.8333,88,that
+swap adjacent pair,"For here, please.",here for please,3,0.6667,77,here
+swap adjacent pair,Could you leave room for milk?,could you room leave for milk,6,0.8333,88,room
+swap adjacent pair,Can I get an extra shot in that?,can i get extra an shot in that,8,0.875,91,extra
+swap adjacent pair,"Just a splash of milk, please.",just a of splash milk please,6,0.8333,88,of
+swap adjacent pair,Anything else for you today?,anything for else you today,5,0.8,86,for
+swap adjacent pair,"Here you go, enjoy your coffee.",here you enjoy go your coffee,6,0.8333,88,enjoy
+swap adjacent pair,How much is it for a large latte?,how much is for it a large latte,8,0.875,91,for
+swap adjacent pair,"Can I get a blueberry muffin, too?",can i a get blueberry muffin too,7,0.8571,90,a
+swap adjacent pair,I have a reservation under Yan.,i have reservation a under yan,6,0.8333,88,reservation
+swap adjacent pair,We'll start with an appetizer.,we'll with start an appetizer,5,0.8,86,with
+swap adjacent pair,Do you have any dessert specials?,do you any have dessert specials,6,0.8333,88,any
+swap adjacent pair,The waiter brought us the menu.,the waiter us brought the menu,6,0.8333,88,us
+swap adjacent pair,I'm allergic to peanuts.,i'm to allergic peanuts,4,0.75,83,to
+swap adjacent pair,"A table for two, please.",a for table two please,5,0.8,86,for
+swap adjacent pair,I'll have the grilled chicken.,i'll the have grilled chicken,5,0.8,86,the
+swap adjacent pair,I'd like my steak medium rare.,i'd like steak my medium rare,6,0.8333,88,steak
+swap adjacent pair,"Could we have separate checks, please?",could we separate have checks please,6,0.8333,88,separate
+swap adjacent pair,Is service included in the bill?,is service in included the bill,6,0.8333,88,in
+swap adjacent pair,Is there a discount on this jacket?,is there discount a on this jacket,7,0.8571,90,discount
+swap adjacent pair,Do you have this in a larger size?,do you have in this a larger size,8,0.875,91,in
+swap adjacent pair,"I'd like a refund, please.",i'd a like refund please,5,0.8,86,a
+swap adjacent pair,Do you accept cash?,do accept you cash,4,0.75,83,accept
+swap adjacent pair,Where is the fitting room?,where the is fitting room,5,0.8,86,the
+swap adjacent pair,"I'm just looking, thanks.",i'm looking just thanks,4,0.75,83,looking
+swap adjacent pair,Do you have this in blue?,do you this have in blue,6,0.8333,88,this
+swap adjacent pair,Can I try this on?,can try i this on,5,0.8,86,try
+swap adjacent pair,Can I pay by card?,can pay i by card,5,0.8,86,pay
+swap adjacent pair,Is this shirt on sale?,is shirt this on sale,5,0.8,86,shirt
+swap adjacent pair,May I see your passport?,may see i your passport,5,0.8,86,see
+swap adjacent pair,I have two pieces of luggage.,i have pieces two of luggage,6,0.8333,88,pieces
+swap adjacent pair,Which gate does the flight leave from?,which gate the does flight leave from,7,0.8571,90,the
+swap adjacent pair,Our flight has been delayed.,our has flight been delayed,5,0.8,86,has
+swap adjacent pair,Here is my boarding pass.,here my is boarding pass,5,0.8,86,my
+swap adjacent pair,"One one-way ticket to Boston, please.",one one ticket way to boston please,7,0.8571,90,ticket
+swap adjacent pair,I'd like a round-trip ticket.,i'd like round a trip ticket,6,0.8333,88,round
+swap adjacent pair,How do I get to the train station?,how do i to get the train station,8,0.875,91,to
+swap adjacent pair,"I'd like to check in, please.",i'd like check to in please,6,0.8333,88,check
+swap adjacent pair,I'd like to book a room for two nights.,i'd like to a book room for two nights,9,0.8889,92,a
+swap adjacent pair,"Nice to meet you, I'm Yan.",nice to you meet i'm yan,6,0.8333,88,you
+swap adjacent pair,"Hey, how's it going?",hey it how's going,4,0.75,83,it
+swap adjacent pair,"So, what do you do?",so do what you do,5,0.8,86,do
+swap adjacent pair,What are you doing this weekend?,what are doing you this weekend,6,0.8333,88,doing
+swap adjacent pair,My hobby is playing the guitar.,my hobby playing is the guitar,6,0.8333,88,playing
+swap adjacent pair,Long time no see! How have you been?,long time no how see have you been,8,0.875,91,how
+swap adjacent pair,"Not bad, thanks. And you?",not thanks bad and you,5,0.8,86,thanks
+swap adjacent pair,It was great talking. Let's keep in touch.,it was great let's talking keep in touch,8,0.875,91,let's
+reverse word order,"I'd like a latte, please.",please latte a like i'd,5,0.2,44,like|a|latte|please
+reverse word order,"One cappuccino with extra foam, please.",please foam extra with cappuccino one,6,0.1667,42,cappuccino|with|extra|foam|please
+reverse word order,"A double espresso, please.",please espresso double a,4,0.25,48,double|espresso|please
+reverse word order,I'll have an iced americano.,americano iced an have i'll,5,0.2,44,have|an|iced|americano
+reverse word order,"Could I see the menu, please?",please menu the see i could,6,0.1667,42,i|see|the|menu|please
+reverse word order,Are you ready to order?,order to ready you are,5,0.2,44,you|ready|to|order
+reverse word order,"Could I have a receipt, please?",please receipt a have i could,6,0.1667,42,i|have|a|receipt|please
+reverse word order,Could I get a straw for this?,this for straw a get i could,7,0.1429,40,i|get|a|straw|for|this
+reverse word order,Can I have a few napkins?,napkins few a have i can,6,0.1667,42,i|have|a|few|napkins
+reverse word order,"No sugar, thank you.",you thank sugar no,4,0.25,48,sugar|thank|you
+reverse word order,Do you offer free refills?,refills free offer you do,5,0.2,44,you|offer|free|refills
+reverse word order,Can I have my latte with skim milk?,milk skim with latte my have i can,8,0.125,39,i|have|my|latte|with|skim|milk
+reverse word order,"I would like a small coffee, please.",please coffee small a like would i,7,0.1429,40,would|like|a|small|coffee|please
+reverse word order,Can I get that to go?,go to that get i can,6,0.1667,42,i|get|that|to|go
+reverse word order,"For here, please.",please here for,3,0.3333,53,here|please
+reverse word order,Could you leave room for milk?,milk for room leave you could,6,0.1667,42,you|leave|room|for|milk
+reverse word order,Can I get an extra shot in that?,that in shot extra an get i can,8,0.125,39,i|get|an|extra|shot|in|that
+reverse word order,"Just a splash of milk, please.",please milk of splash a just,6,0.1667,42,a|splash|of|milk|please
+reverse word order,Anything else for you today?,today you for else anything,5,0.2,44,else|for|you|today
+reverse word order,"Here you go, enjoy your coffee.",coffee your enjoy go you here,6,0.1667,42,you|go|enjoy|your|coffee
+reverse word order,How much is it for a large latte?,latte large a for it is much how,8,0.125,39,much|is|it|for|a|large|latte
+reverse word order,"Can I get a blueberry muffin, too?",too muffin blueberry a get i can,7,0.1429,40,i|get|a|blueberry|muffin|too
+reverse word order,I have a reservation under Yan.,yan under reservation a have i,6,0.1667,42,have|a|reservation|under|yan
+reverse word order,We'll start with an appetizer.,appetizer an with start we'll,5,0.2,44,start|with|an|appetizer
+reverse word order,Do you have any dessert specials?,specials dessert any have you do,6,0.1667,42,you|have|any|dessert|specials
+reverse word order,The waiter brought us the menu.,menu the us brought waiter the,6,0.5,65,brought|us|menu
+reverse word order,I'm allergic to peanuts.,peanuts to allergic i'm,4,0.25,48,allergic|to|peanuts
+reverse word order,"A table for two, please.",please two for table a,5,0.2,44,table|for|two|please
+reverse word order,I'll have the grilled chicken.,chicken grilled the have i'll,5,0.2,44,have|the|grilled|chicken
+reverse word order,I'd like my steak medium rare.,rare medium steak my like i'd,6,0.1667,42,like|my|steak|medium|rare
+reverse word order,"Could we have separate checks, please?",please checks separate have we could,6,0.1667,42,we|have|separate|checks|please
+reverse word order,Is service included in the bill?,bill the in included service is,6,0.1667,42,service|included|in|the|bill
+reverse word order,Is there a discount on this jacket?,jacket this on discount a there is,7,0.1429,40,there|a|discount|on|this|jacket
+reverse word order,Do you have this in a larger size?,size larger a in this have you do,8,0.125,39,you|have|this|in|a|larger|size
+reverse word order,"I'd like a refund, please.",please refund a like i'd,5,0.2,44,like|a|refund|please
+reverse word order,Do you accept cash?,cash accept you do,4,0.25,48,you|accept|cash
+reverse word order,Where is the fitting room?,room fitting the is where,5,0.2,44,is|the|fitting|room
+reverse word order,"I'm just looking, thanks.",thanks looking just i'm,4,0.25,48,just|looking|thanks
+reverse word order,Do you have this in blue?,blue in this have you do,6,0.1667,42,you|have|this|in|blue
+reverse word order,Can I try this on?,on this try i can,5,0.2,44,i|try|this|on
+reverse word order,Can I pay by card?,card by pay i can,5,0.2,44,i|pay|by|card
+reverse word order,Is this shirt on sale?,sale on shirt this is,5,0.2,44,this|shirt|on|sale
+reverse word order,May I see your passport?,passport your see i may,5,0.2,44,i|see|your|passport
+reverse word order,I have two pieces of luggage.,luggage of pieces two have i,6,0.1667,42,have|two|pieces|of|luggage
+reverse word order,Which gate does the flight leave from?,from leave flight the does gate which,7,0.1429,40,gate|does|the|flight|leave|from
+reverse word order,Our flight has been delayed.,delayed been has flight our,5,0.2,44,flight|has|been|delayed
+reverse word order,Here is my boarding pass.,pass boarding my is here,5,0.2,44,is|my|boarding|pass
+reverse word order,"One one-way ticket to Boston, please.",please boston to ticket way one one,7,0.2857,50,way|ticket|to|boston|please
+reverse word order,I'd like a round-trip ticket.,ticket trip round a like i'd,6,0.1667,42,like|a|round|trip|ticket
+reverse word order,How do I get to the train station?,station train the to get i do how,8,0.125,39,do|i|get|to|the|train|station
+reverse word order,"I'd like to check in, please.",please in check to like i'd,6,0.1667,42,like|to|check|in|please
+reverse word order,I'd like to book a room for two nights.,nights two for room a book to like i'd,9,0.1111,38,like|to|book|a|room|for|two|nights
+reverse word order,"Nice to meet you, I'm Yan.",yan i'm you meet to nice,6,0.1667,42,to|meet|you|i'm|yan
+reverse word order,"Hey, how's it going?",going it how's hey,4,0.25,48,how's|it|going
+reverse word order,"So, what do you do?",do you do what so,5,0.6,72,so|what
+reverse word order,What are you doing this weekend?,weekend this doing you are what,6,0.1667,42,are|you|doing|this|weekend
+reverse word order,My hobby is playing the guitar.,guitar the playing is hobby my,6,0.1667,42,hobby|is|playing|the|guitar
+reverse word order,Long time no see! How have you been?,been you have how see no time long,8,0.125,39,time|no|see|how|have|you|been
+reverse word order,"Not bad, thanks. And you?",you and thanks bad not,5,0.2,44,bad|thanks|and|you
+reverse word order,It was great talking. Let's keep in touch.,touch in keep let's talking great was it,8,0.125,39,was|great|talking|let's|keep|in|touch
+homophone (1 word),"One cappuccino with extra foam, please.",won cappuccino with extra foam please,6,0.8333,88,one
+homophone (1 word),"Could I see the menu, please?",could eye see the menu please,6,0.8333,88,i
+homophone (1 word),Are you ready to order?,are you ready two order,5,0.8,86,to
+homophone (1 word),"Could I have a receipt, please?",could eye have a receipt please,6,0.8333,88,i
+homophone (1 word),Could I get a straw for this?,could eye get a straw for this,7,0.8571,90,i
+homophone (1 word),Can I have a few napkins?,can eye have a few napkins,6,0.8333,88,i
+homophone (1 word),"No sugar, thank you.",know sugar thank you,4,0.75,83,no
+homophone (1 word),Can I have my latte with skim milk?,can eye have my latte with skim milk,8,0.875,91,i
+homophone (1 word),"I would like a small coffee, please.",eye would like a small coffee please,7,0.8571,90,i
+homophone (1 word),Can I get that to go?,can eye get that to go,6,0.8333,88,i
+homophone (1 word),"For here, please.",four here please,3,0.6667,77,for
+homophone (1 word),Could you leave room for milk?,could you leave room four milk,6,0.8333,88,for
+homophone (1 word),Can I get an extra shot in that?,can eye get an extra shot in that,8,0.875,91,i
+homophone (1 word),Anything else for you today?,anything else four you today,5,0.8,86,for
+homophone (1 word),"Here you go, enjoy your coffee.",hear you go enjoy your coffee,6,0.8333,88,here
+homophone (1 word),How much is it for a large latte?,how much is it four a large latte,8,0.875,91,for
+homophone (1 word),"Can I get a blueberry muffin, too?",can eye get a blueberry muffin too,7,0.8571,90,i
+homophone (1 word),I have a reservation under Yan.,eye have a reservation under yan,6,0.8333,88,i
+homophone (1 word),I'm allergic to peanuts.,i'm allergic two peanuts,4,0.75,83,to
+homophone (1 word),"A table for two, please.",a table four two please,5,0.8,86,for
+homophone (1 word),Is there a discount on this jacket?,is their a discount on this jacket,7,0.8571,90,there
+homophone (1 word),Can I try this on?,can eye try this on,5,0.8,86,i
+homophone (1 word),Can I pay by card?,can eye pay by card,5,0.8,86,i
+homophone (1 word),Is this shirt on sale?,is this shirt on sail,5,0.8,86,sale
+homophone (1 word),May I see your passport?,may eye see your passport,5,0.8,86,i
+homophone (1 word),I have two pieces of luggage.,eye have two pieces of luggage,6,0.8333,88,i
+homophone (1 word),Our flight has been delayed.,hour flight has been delayed,5,0.8,86,our
+homophone (1 word),Here is my boarding pass.,hear is my boarding pass,5,0.8,86,here
+homophone (1 word),"One one-way ticket to Boston, please.",won one way ticket to boston please,7,0.8571,90,one
+homophone (1 word),How do I get to the train station?,how do eye get to the train station,8,0.875,91,i
+homophone (1 word),"I'd like to check in, please.",i'd like two check in please,6,0.8333,88,to
+homophone (1 word),I'd like to book a room for two nights.,i'd like two book a room for two nights,9,0.8889,92,to
+homophone (1 word),"Nice to meet you, I'm Yan.",nice two meet you i'm yan,6,0.8333,88,to
+homophone (1 word),Long time no see! How have you been?,long time know see how have you been,8,0.875,91,no
+contraction expanded,"I'd like a latte, please.",i would like a latte please,5,0.7273,81,i'd
+contraction expanded,I'll have an iced americano.,i will have an iced americano,5,0.7273,81,i'll
+contraction expanded,I'm allergic to peanuts.,i am allergic to peanuts,4,0.6667,77,i'm
+contraction expanded,I'll have the grilled chicken.,i will have the grilled chicken,5,0.7273,81,i'll
+contraction expanded,I'd like my steak medium rare.,i would like my steak medium rare,6,0.7692,84,i'd
+contraction expanded,"I'd like a refund, please.",i would like a refund please,5,0.7273,81,i'd
+contraction expanded,"I'm just looking, thanks.",i am just looking thanks,4,0.6667,77,i'm
+contraction expanded,I'd like a round-trip ticket.,i would like a round trip ticket,6,0.7692,84,i'd
+contraction expanded,"I'd like to check in, please.",i would like to check in please,6,0.7692,84,i'd
+contraction expanded,I'd like to book a room for two nights.,i would like to book a room for two nights,9,0.8421,89,i'd
+contraction expanded,"Nice to meet you, I'm Yan.",nice to meet you i am yan,6,0.7692,84,i'm
+contraction expanded,"Hey, how's it going?",hey how is it going,4,0.6667,77,how's
+contraction expanded,It was great talking. Let's keep in touch.,it was great talking let us keep in touch,8,0.8235,88,let's
+filler inserted (uh),"I'd like a latte, please.",i'd uh like a latte please,5,0.9091,94,
+filler inserted (uh),"One cappuccino with extra foam, please.",one uh cappuccino with extra foam please,6,0.9231,95,
+filler inserted (uh),"A double espresso, please.",a uh double espresso please,4,0.8889,92,
+filler inserted (uh),I'll have an iced americano.,i'll uh have an iced americano,5,0.9091,94,
+filler inserted (uh),"Could I see the menu, please?",could uh i see the menu please,6,0.9231,95,
+filler inserted (uh),Are you ready to order?,are uh you ready to order,5,0.9091,94,
+filler inserted (uh),"Could I have a receipt, please?",could uh i have a receipt please,6,0.9231,95,
+filler inserted (uh),Could I get a straw for this?,could uh i get a straw for this,7,0.9333,95,
+filler inserted (uh),Can I have a few napkins?,can uh i have a few napkins,6,0.9231,95,
+filler inserted (uh),"No sugar, thank you.",no uh sugar thank you,4,0.8889,92,
+filler inserted (uh),Do you offer free refills?,do uh you offer free refills,5,0.9091,94,
+filler inserted (uh),Can I have my latte with skim milk?,can uh i have my latte with skim milk,8,0.9412,96,
+filler inserted (uh),"I would like a small coffee, please.",i uh would like a small coffee please,7,0.9333,95,
+filler inserted (uh),Can I get that to go?,can uh i get that to go,6,0.9231,95,
+filler inserted (uh),"For here, please.",for uh here please,3,0.8571,90,
+filler inserted (uh),Could you leave room for milk?,could uh you leave room for milk,6,0.9231,95,
+filler inserted (uh),Can I get an extra shot in that?,can uh i get an extra shot in that,8,0.9412,96,
+filler inserted (uh),"Just a splash of milk, please.",just uh a splash of milk please,6,0.9231,95,
+filler inserted (uh),Anything else for you today?,anything uh else for you today,5,0.9091,94,
+filler inserted (uh),"Here you go, enjoy your coffee.",here uh you go enjoy your coffee,6,0.9231,95,
+filler inserted (uh),How much is it for a large latte?,how uh much is it for a large latte,8,0.9412,96,
+filler inserted (uh),"Can I get a blueberry muffin, too?",can uh i get a blueberry muffin too,7,0.9333,95,
+filler inserted (uh),I have a reservation under Yan.,i uh have a reservation under yan,6,0.9231,95,
+filler inserted (uh),We'll start with an appetizer.,we'll uh start with an appetizer,5,0.9091,94,
+filler inserted (uh),Do you have any dessert specials?,do uh you have any dessert specials,6,0.9231,95,
+filler inserted (uh),The waiter brought us the menu.,the uh waiter brought us the menu,6,0.9231,95,
+filler inserted (uh),I'm allergic to peanuts.,i'm uh allergic to peanuts,4,0.8889,92,
+filler inserted (uh),"A table for two, please.",a uh table for two please,5,0.9091,94,
+filler inserted (uh),I'll have the grilled chicken.,i'll uh have the grilled chicken,5,0.9091,94,
+filler inserted (uh),I'd like my steak medium rare.,i'd uh like my steak medium rare,6,0.9231,95,
+filler inserted (uh),"Could we have separate checks, please?",could uh we have separate checks please,6,0.9231,95,
+filler inserted (uh),Is service included in the bill?,is uh service included in the bill,6,0.9231,95,
+filler inserted (uh),Is there a discount on this jacket?,is uh there a discount on this jacket,7,0.9333,95,
+filler inserted (uh),Do you have this in a larger size?,do uh you have this in a larger size,8,0.9412,96,
+filler inserted (uh),"I'd like a refund, please.",i'd uh like a refund please,5,0.9091,94,
+filler inserted (uh),Do you accept cash?,do uh you accept cash,4,0.8889,92,
+filler inserted (uh),Where is the fitting room?,where uh is the fitting room,5,0.9091,94,
+filler inserted (uh),"I'm just looking, thanks.",i'm uh just looking thanks,4,0.8889,92,
+filler inserted (uh),Do you have this in blue?,do uh you have this in blue,6,0.9231,95,
+filler inserted (uh),Can I try this on?,can uh i try this on,5,0.9091,94,
+filler inserted (uh),Can I pay by card?,can uh i pay by card,5,0.9091,94,
+filler inserted (uh),Is this shirt on sale?,is uh this shirt on sale,5,0.9091,94,
+filler inserted (uh),May I see your passport?,may uh i see your passport,5,0.9091,94,
+filler inserted (uh),I have two pieces of luggage.,i uh have two pieces of luggage,6,0.9231,95,
+filler inserted (uh),Which gate does the flight leave from?,which uh gate does the flight leave from,7,0.9333,95,
+filler inserted (uh),Our flight has been delayed.,our uh flight has been delayed,5,0.9091,94,
+filler inserted (uh),Here is my boarding pass.,here uh is my boarding pass,5,0.9091,94,
+filler inserted (uh),"One one-way ticket to Boston, please.",one uh one way ticket to boston please,7,0.9333,95,
+filler inserted (uh),I'd like a round-trip ticket.,i'd uh like a round trip ticket,6,0.9231,95,
+filler inserted (uh),How do I get to the train station?,how uh do i get to the train station,8,0.9412,96,
+filler inserted (uh),"I'd like to check in, please.",i'd uh like to check in please,6,0.9231,95,
+filler inserted (uh),I'd like to book a room for two nights.,i'd uh like to book a room for two nights,9,0.9474,96,
+filler inserted (uh),"Nice to meet you, I'm Yan.",nice uh to meet you i'm yan,6,0.9231,95,
+filler inserted (uh),"Hey, how's it going?",hey uh how's it going,4,0.8889,92,
+filler inserted (uh),"So, what do you do?",so uh what do you do,5,0.9091,94,
+filler inserted (uh),What are you doing this weekend?,what uh are you doing this weekend,6,0.9231,95,
+filler inserted (uh),My hobby is playing the guitar.,my uh hobby is playing the guitar,6,0.9231,95,
+filler inserted (uh),Long time no see! How have you been?,long uh time no see how have you been,8,0.9412,96,
+filler inserted (uh),"Not bad, thanks. And you?",not uh bad thanks and you,5,0.9091,94,
+filler inserted (uh),It was great talking. Let's keep in touch.,it uh was great talking let's keep in touch,8,0.9412,96,
+empty transcript,"I'd like a latte, please.",,5,0,30,i'd|like|a|latte|please
+empty transcript,"One cappuccino with extra foam, please.",,6,0,30,one|cappuccino|with|extra|foam|please
+empty transcript,"A double espresso, please.",,4,0,30,a|double|espresso|please
+empty transcript,I'll have an iced americano.,,5,0,30,i'll|have|an|iced|americano
+empty transcript,"Could I see the menu, please?",,6,0,30,could|i|see|the|menu|please
+empty transcript,Are you ready to order?,,5,0,30,are|you|ready|to|order
+empty transcript,"Could I have a receipt, please?",,6,0,30,could|i|have|a|receipt|please
+empty transcript,Could I get a straw for this?,,7,0,30,could|i|get|a|straw|for|this
+empty transcript,Can I have a few napkins?,,6,0,30,can|i|have|a|few|napkins
+empty transcript,"No sugar, thank you.",,4,0,30,no|sugar|thank|you
+empty transcript,Do you offer free refills?,,5,0,30,do|you|offer|free|refills
+empty transcript,Can I have my latte with skim milk?,,8,0,30,can|i|have|my|latte|with|skim|milk
+empty transcript,"I would like a small coffee, please.",,7,0,30,i|would|like|a|small|coffee|please
+empty transcript,Can I get that to go?,,6,0,30,can|i|get|that|to|go
+empty transcript,"For here, please.",,3,0,30,for|here|please
+empty transcript,Could you leave room for milk?,,6,0,30,could|you|leave|room|for|milk
+empty transcript,Can I get an extra shot in that?,,8,0,30,can|i|get|an|extra|shot|in|that
+empty transcript,"Just a splash of milk, please.",,6,0,30,just|a|splash|of|milk|please
+empty transcript,Anything else for you today?,,5,0,30,anything|else|for|you|today
+empty transcript,"Here you go, enjoy your coffee.",,6,0,30,here|you|go|enjoy|your|coffee
+empty transcript,How much is it for a large latte?,,8,0,30,how|much|is|it|for|a|large|latte
+empty transcript,"Can I get a blueberry muffin, too?",,7,0,30,can|i|get|a|blueberry|muffin|too
+empty transcript,I have a reservation under Yan.,,6,0,30,i|have|a|reservation|under|yan
+empty transcript,We'll start with an appetizer.,,5,0,30,we'll|start|with|an|appetizer
+empty transcript,Do you have any dessert specials?,,6,0,30,do|you|have|any|dessert|specials
+empty transcript,The waiter brought us the menu.,,6,0,30,the|waiter|brought|us|the|menu
+empty transcript,I'm allergic to peanuts.,,4,0,30,i'm|allergic|to|peanuts
+empty transcript,"A table for two, please.",,5,0,30,a|table|for|two|please
+empty transcript,I'll have the grilled chicken.,,5,0,30,i'll|have|the|grilled|chicken
+empty transcript,I'd like my steak medium rare.,,6,0,30,i'd|like|my|steak|medium|rare
+empty transcript,"Could we have separate checks, please?",,6,0,30,could|we|have|separate|checks|please
+empty transcript,Is service included in the bill?,,6,0,30,is|service|included|in|the|bill
+empty transcript,Is there a discount on this jacket?,,7,0,30,is|there|a|discount|on|this|jacket
+empty transcript,Do you have this in a larger size?,,8,0,30,do|you|have|this|in|a|larger|size
+empty transcript,"I'd like a refund, please.",,5,0,30,i'd|like|a|refund|please
+empty transcript,Do you accept cash?,,4,0,30,do|you|accept|cash
+empty transcript,Where is the fitting room?,,5,0,30,where|is|the|fitting|room
+empty transcript,"I'm just looking, thanks.",,4,0,30,i'm|just|looking|thanks
+empty transcript,Do you have this in blue?,,6,0,30,do|you|have|this|in|blue
+empty transcript,Can I try this on?,,5,0,30,can|i|try|this|on
+empty transcript,Can I pay by card?,,5,0,30,can|i|pay|by|card
+empty transcript,Is this shirt on sale?,,5,0,30,is|this|shirt|on|sale
+empty transcript,May I see your passport?,,5,0,30,may|i|see|your|passport
+empty transcript,I have two pieces of luggage.,,6,0,30,i|have|two|pieces|of|luggage
+empty transcript,Which gate does the flight leave from?,,7,0,30,which|gate|does|the|flight|leave|from
+empty transcript,Our flight has been delayed.,,5,0,30,our|flight|has|been|delayed
+empty transcript,Here is my boarding pass.,,5,0,30,here|is|my|boarding|pass
+empty transcript,"One one-way ticket to Boston, please.",,7,0,30,one|one|way|ticket|to|boston|please
+empty transcript,I'd like a round-trip ticket.,,6,0,30,i'd|like|a|round|trip|ticket
+empty transcript,How do I get to the train station?,,8,0,30,how|do|i|get|to|the|train|station
+empty transcript,"I'd like to check in, please.",,6,0,30,i'd|like|to|check|in|please
+empty transcript,I'd like to book a room for two nights.,,9,0,30,i'd|like|to|book|a|room|for|two|nights
+empty transcript,"Nice to meet you, I'm Yan.",,6,0,30,nice|to|meet|you|i'm|yan
+empty transcript,"Hey, how's it going?",,4,0,30,hey|how's|it|going
+empty transcript,"So, what do you do?",,5,0,30,so|what|do|you|do
+empty transcript,What are you doing this weekend?,,6,0,30,what|are|you|doing|this|weekend
+empty transcript,My hobby is playing the guitar.,,6,0,30,my|hobby|is|playing|the|guitar
+empty transcript,Long time no see! How have you been?,,8,0,30,long|time|no|see|how|have|you|been
+empty transcript,"Not bad, thanks. And you?",,5,0,30,not|bad|thanks|and|you
+empty transcript,It was great talking. Let's keep in touch.,,8,0,30,it|was|great|talking|let's|keep|in|touch
