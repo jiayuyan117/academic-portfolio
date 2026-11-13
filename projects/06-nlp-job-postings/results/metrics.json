@@ -168,5 +168,75 @@
       ],
       "status": "Not rerun: external CSV and archived exclusion index not supplied"
     }
+  },
+  "deep_analysis": {
+    "paired_tests": {
+      "text_vs_fusion": {
+        "delta_accuracy": -0.005095108695652217,
+        "delta_macro_f1": -0.0058500103172073326,
+        "mcnemar_holm_p": 0.28147844170582353,
+        "employer_sign_flip_holm_p": 0.2967703229677032
+      },
+      "text_vs_lexicon": {
+        "delta_accuracy": -0.20991847826086962,
+        "delta_macro_f1": -0.24031536791855845,
+        "mcnemar_holm_p": 3.1815476249691415e-104,
+        "employer_sign_flip_holm_p": 0.0005999400059994001
+      },
+      "text_vs_fair_tfidf": {
+        "delta_accuracy": -0.011209239130434812,
+        "delta_macro_f1": -0.013462550008668583,
+        "mcnemar_holm_p": 0.02287460653945122,
+        "employer_sign_flip_holm_p": 0.025197480251974803
+      },
+      "fair_tfidf_vs_minilm": {
+        "delta_accuracy": -0.06555706521739124,
+        "delta_macro_f1": -0.05668031260456219,
+        "mcnemar_holm_p": 5.375206446303962e-15,
+        "employer_sign_flip_holm_p": 0.0005999400059994001
+      },
+      "fair_tfidf_vs_cnn": {
+        "delta_accuracy": -0.21501358695652173,
+        "delta_macro_f1": -0.3592456511396945,
+        "mcnemar_holm_p": 9.399508365461736e-98,
+        "employer_sign_flip_holm_p": 0.0005999400059994001
+      },
+      "minilm_vs_cnn": {
+        "delta_accuracy": -0.1494565217391305,
+        "delta_macro_f1": -0.3025653385351323,
+        "mcnemar_holm_p": 3.1175173788324407e-43,
+        "employer_sign_flip_holm_p": 0.0005999400059994001
+      }
+    },
+    "per_class_intervals_excluding_zero": 0,
+    "temperature": 0.23119227112890747,
+    "test_ece_before_after": [
+      0.5720186351769321,
+      0.06405020549260665
+    ],
+    "selective_routing_90": {
+      "target_accuracy": 0.9,
+      "threshold_from_validation": 0.7973067244931756,
+      "validation_coverage": 0.5923984272608126,
+      "test_coverage": 0.5849184782608695,
+      "test_accuracy_accepted": 0.8844367015098722,
+      "test_accuracy_deferred": 0.5785597381342062
+    },
+    "grouped_cv_delta_mean_sd": [
+      -0.013605596077096105,
+      0.005482946817725611
+    ],
+    "robustness_delta_macro_f1": {
+      "uppercase": 0.0,
+      "extra_whitespace": 0.0,
+      "first_256_words": -0.000450397313721429,
+      "first_128_words": -0.0588379359747786,
+      "first_64_words": -0.16290780510075242,
+      "drop_10_pct": 0.0038466533383153534,
+      "drop_30_pct": -0.018586339928364892,
+      "remove_employer_name": -0.004528335809044104,
+      "remove_lexicon_phrases": -0.04654047430889796
+    },
+    "evidence": "Post hoc exploratory analyses; see results/analysis/*.json"
   }
 }

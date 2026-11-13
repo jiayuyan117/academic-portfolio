@@ -8,6 +8,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from verify import deep_analysis_summary
+
 
 
 def load(path: Path):
@@ -57,6 +59,7 @@ def main():
                            "delta": -0.0277, "ci95": [-0.0358, -0.0191],
                            "status": "Not rerun: external CSV and archived exclusion index not supplied"},
         },
+        "deep_analysis": deep_analysis_summary(),
     }
     save(RESULTS / "metrics.json", summary)
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11,
