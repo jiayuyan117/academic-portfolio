@@ -22,8 +22,9 @@
   const RESUMABLE = ["learn_words", "conversation"];
   const EXPIRED_MESSAGE = "上次的训练隔得有点久，我们今天重新安排";
   const MAX_HOPS = 50;
+  // scoring / retrieval / planner select the engine version; "v1" reproduces the course behaviour.
   const DEFAULTS = { intervals: scheduler.INTERVALS, passScore: scheduler.PASS_SCORE, wordsPerLesson: 5,
-    convTurns: 3, sessionTtlMs: 24 * 3600 * 1000 };
+    convTurns: 3, sessionTtlMs: 24 * 3600 * 1000, scoring: "v2", retrieval: "v2", planner: "v2", topicRollover: true };
   const CONV_Q = {
     cafe: ["What would you like to drink today?", "Do you prefer it hot or iced?", "Anything else with your order?"],
     restaurant: ["What would you like to eat tonight?", "Do you have any allergies?", "How would you like to pay?"],
@@ -47,6 +48,8 @@
     const rng = opts.rng || Math.random;
     const trace = opts.trace || null;
     const schedCfg = { intervals: cfg.intervals, passScore: cfg.passScore };
+    const score = scoring.SCORERS[cfg.scoring] || scoring.pronounceScoreV2;
+    const engines = { scoring: cfg.scoring, retrieval: cfg.retrieval, planner: cfg.planner };
 
     function saveDB() { save(db); }
     // Reset in place so that every holder of the db reference sees the change.
@@ -54,7 +57,7 @@
 
     // ----- tools (same names and arguments as the course backend) -----
     const tools = {
-      pronounce_score: (target, heard, confidence) => scoring.pronounceScore(target, heard, confidence),
+      pronounce_score: (target, heard, confidence) => score(target, heard, confidence),
       query_word(word) {
         const w = String(word || "").toLowerCase();
         if (!w) return [];
@@ -63,7 +66,8 @@
       },
       pick_practice_item: (topic) => scheduler.pickPracticeItem(db, items, topic, rng),
       query_my_history: (days) => scheduler.queryHistory(db, items, days, today()),
-      find_expressions: (query, topic) => JSON.stringify(retrieval.findExpressions(expressions, query, topic, 6)),
+      find_expressions: (query, topic) => JSON.stringify(cfg.retrieval === "v1" ? retrieval.findExpressions(expressions, query, topic, 6)
+        : retrieval.findExpressionsV2(expressions, query, topic, 6)),
       recall_conversations(query, k) {
         const hits = retrieval.searchConversations(db.convs, query, k || 3);
         return JSON.stringify(hits.length ? { found: true, hits } : { found: false, message: "没有找到相关的表达。" });
@@ -121,7 +125,7 @@
         const item = state.trial_item;
         const ui = consume(state, ui0);
         if (ui == null) return wait("试一课：请跟读这句话：" + item.example, [], "speak", { card: { text: item.text, example: item.example } });
-        const res = scoring.pronounceScore(item.example, ui);
+        const res = score(item.example, ui);
         state.trial_score = scoreOf(res);
         if (!db.user) { db.user = { level: state.level, topics: [state.topic], created: today() }; saveDB(); }
         return { say: "试课得分 " + state.trial_score + "。设置完成，进入每日训练！",
@@ -135,17 +139,23 @@
         if (state.lesson_plan) return {};
         const level = (db.user && db.user.level) || state.level || "KET";
         const topic = state.topic || (db.user && db.user.topics && db.user.topics[0]) || "cafe";
-        const ctx = memoryContext();
-        let ids = [];
-        ["due_today", "weakest"].forEach((n) => ctx[n].forEach((it) => { if (ids.indexOf(it.item_id) < 0) ids.push(it.item_id); }));
-        ids = ids.slice(0, cfg.wordsPerLesson);
         const maxd = LEVEL_MAX[level] || 2;
-        const fresh = items.filter((it) => it.topic === topic && it.example && ids.indexOf(it.item_id) < 0 && !db.progress[it.item_id])
-          .sort((a, b) => (a.difficulty > maxd) - (b.difficulty > maxd) || a.item_id - b.item_id);
-        fresh.slice(0, cfg.wordsPerLesson - ids.length).forEach((it) => ids.push(it.item_id));
+        let ids = [], reasons;
+        if (cfg.planner === "v1") {
+          const ctx = memoryContext();
+          ["due_today", "weakest"].forEach((n) => ctx[n].forEach((it) => { if (ids.indexOf(it.item_id) < 0) ids.push(it.item_id); }));
+          ids = ids.slice(0, cfg.wordsPerLesson);
+          const fresh = items.filter((it) => it.topic === topic && it.example && ids.indexOf(it.item_id) < 0 && !db.progress[it.item_id])
+            .sort((a, b) => (a.difficulty > maxd) - (b.difficulty > maxd) || a.item_id - b.item_id);
+          fresh.slice(0, cfg.wordsPerLesson - ids.length).forEach((it) => ids.push(it.item_id));
+          reasons = { due: ctx.due_today.map((r) => r.item_id), weakest: ctx.weakest.map((r) => r.item_id) };
+        } else {
+          const p = scheduler.planLessonV2(db, items, today(), { topic, maxDifficulty: maxd, n: cfg.wordsPerLesson,
+            intervals: cfg.intervals, rollover: !!cfg.topicRollover });
+          ids = p.ids; reasons = p.reasons;
+        }
         const exprs = retrieval.searchExpressions(expressions, topic, topic, 3).map((e) => ({ text: e.text, meaning: e.meaning, source: e.source }));
-        state.lesson_plan = { topic, level, words: lessonWords(ids), expressions: exprs,
-          reasons: { due: ctx.due_today.map((r) => r.item_id), weakest: ctx.weakest.map((r) => r.item_id) } };
+        state.lesson_plan = { topic, level, planner: cfg.planner, words: lessonWords(ids), expressions: exprs, reasons };
         persist(state);
         return { say: "今天的课备好了：话题 " + topic + "，级别 " + level + "。要练的词：" + state.lesson_plan.words.map((w) => w.text).join("、") + "。" };
       },
@@ -155,7 +165,7 @@
         const ui = consume(state, ui0);
         if (ui != null && idx < words.length) {
           const w = words[idx];
-          const res = scoring.pronounceScore(w.example, ui);
+          const res = score(w.example, ui);
           const missed = typeof res === "object" ? res.missed : [];
           state.word_scores.push({ item_id: w.item_id, score: scoreOf(res), missed });
           idx++;
@@ -296,7 +306,7 @@
       return { nodes: Object.keys(NODES), edges: EDGES.map((e) => ({ src: e.src, dst: e.dst, condition: e.label || "always" })) };
     }
 
-    return { db, items, expressions, config: cfg, tools, saveDB, resetDB, today, recordPractice, memoryContext,
+    return { db, items, expressions, config: cfg, engines, tools, saveDB, resetDB, today, recordPractice, memoryContext,
       runGraph, startSession, sessionResume, graphSpec, coachReply, newState };
   }
 

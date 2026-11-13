@@ -89,3 +89,22 @@ test("history counts practice within the window and sorts by frequency", () => {
   assert.deepEqual(h.words.map((w) => [w.text, w.times, w.best_score]), [[ITEMS[1].text, 2, 90], [ITEMS[0].text, 1, 65]]);
   assert.equal(T.queryHistory(db, ITEMS, "junk", "2026-11-12").days, 7);
 });
+
+// ---------- v2 planner ----------
+test("v2 priority: overdue and weak items first; not-due items rank below every due item", () => {
+  const db = { progress: {
+    1: { times: 1, last_score: 80, stage: 1, next_review: "2026-11-09" },   // 3 days over a 3-day interval
+    2: { times: 1, last_score: 40, stage: 0, next_review: "2026-11-12" },   // due today, weak
+    3: { times: 1, last_score: 20, stage: 2, next_review: "2026-11-13" },   // very weak, due tomorrow
+    4: { times: 1, last_score: 95, stage: 3, next_review: "2026-11-27" },
+  }, log: [] };
+  const rows = T.priorityRows(db, ITEMS, "2026-11-12");
+  assert.deepEqual(rows.map((r) => r.item_id), [1, 2, 3, 4]);
+  assert.deepEqual(rows.map((r) => r.priority), [2.2, 1.6, 0.6571, -0.95]);
+  const plan = T.planLessonV2(db, ITEMS, "2026-11-12", { topic: "cafe", n: 5 });
+  assert.deepEqual(plan.reasons.due, [1, 2]);
+  assert.equal(plan.reasons.fresh.length, 3);
+  assert.deepEqual(plan.reasons.early, []);
+  const tight = T.planLessonV2(db, ITEMS, "2026-11-12", { topic: "nonexistent", n: 4 });
+  assert.deepEqual(tight.ids, [1, 2, 3, 4], "with nothing new to learn, not-due items fill the lesson by priority");
+});

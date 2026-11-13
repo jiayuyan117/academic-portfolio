@@ -162,8 +162,8 @@ test("the hop limit stops a configuration that would loop forever", () => {
   assert.throws(() => coach.startSession(), /超过 50 跳/);
 });
 
-test("plan prefers due and weakest items, then fresh items within the level", () => {
-  const { coach } = returningUser();
+test("v1 plan prefers due and weakest items, then fresh items within the level", () => {
+  const { coach } = returningUser({ config: { planner: "v1" } });
   coach.db.progress = { 30: { times: 1, last_score: 40, stage: 0, next_review: "2026-11-12" },
     31: { times: 1, last_score: 90, stage: 2, next_review: "2026-11-30" } };
   coach.startSession();
@@ -171,6 +171,55 @@ test("plan prefers due and weakest items, then fresh items within the level", ()
   assert.deepEqual(plan.words.slice(0, 2).map((w) => w.item_id), [30, 31]);
   assert.deepEqual(plan.reasons.due, [30]);
   assert.equal(plan.words.length, 5);
+});
+
+test("v2 plan takes due items by priority, then fresh items, and leaves a strong not-due item out", () => {
+  const { coach } = returningUser();
+  coach.db.progress = { 30: { times: 1, last_score: 40, stage: 0, next_review: "2026-11-12" },
+    31: { times: 1, last_score: 90, stage: 2, next_review: "2026-11-30" },
+    32: { times: 2, last_score: 70, stage: 1, next_review: "2026-11-09" } };
+  coach.startSession();
+  const plan = coach.db.session.state.lesson_plan;
+  assert.equal(plan.planner, "v2");
+  // 32: 1 + min(1, 3/3) + 0.3 = 2.3; 30: 1 + 0 + 0.6 = 1.6
+  assert.deepEqual(plan.reasons.due, [32, 30]);
+  assert.deepEqual(plan.words.slice(0, 2).map((w) => w.item_id), [32, 30]);
+  assert.equal(plan.words.length, 5);
+  assert.ok(!plan.words.some((w) => w.item_id === 31));
+  assert.deepEqual(plan.reasons.early, []);
+  for (const id of plan.reasons.fresh) assert.equal(coach.items[id - 1].topic, "cafe");
+});
+
+test("v2 plan rolls over to other topics once the chosen topic is used up, then fills with early reviews", () => {
+  const { coach } = returningUser();
+  coach.items.filter((it) => it.topic === "cafe").forEach((it, i) => {
+    coach.db.progress[it.item_id] = { times: 1, last_score: 50 + i, stage: 1, next_review: "2026-11-20" };
+  });
+  coach.startSession();
+  const plan = coach.db.session.state.lesson_plan;
+  assert.equal(plan.words.length, 5);
+  assert.ok(plan.words.every((w) => coach.items[w.item_id - 1].topic !== "cafe"));
+  const { coach: c2 } = returningUser({ config: { topicRollover: false } });
+  c2.items.filter((it) => it.topic === "cafe").forEach((it, i) => {
+    c2.db.progress[it.item_id] = { times: 1, last_score: 50 + i, stage: 1, next_review: "2026-11-20" };
+  });
+  c2.startSession();
+  const p2 = c2.db.session.state.lesson_plan;
+  assert.equal(p2.words.length, 5);
+  assert.deepEqual(p2.reasons.early, p2.words.map((w) => w.item_id));
+  assert.equal(p2.reasons.early[0], c2.items.find((it) => it.topic === "cafe").item_id, "weakest early review first");
+});
+
+test("engine switch: v2 by default, v1 reproduces the course score and retrieval", () => {
+  const v2 = returningUser().coach, v1 = returningUser({ config: { scoring: "v1", retrieval: "v1", planner: "v1" } }).coach;
+  assert.deepEqual(v2.engines, { scoring: "v2", retrieval: "v2", planner: "v2" });
+  const a = v2.tools.pronounce_score("I'd like a latte, please.", "I would like a latte please", 0.95);
+  const b = v1.tools.pronounce_score("I'd like a latte, please.", "I would like a latte please", 0.95);
+  assert.equal(b.score, 79);
+  assert.equal(a.score, 98);
+  assert.equal(a.breakdown.v1_score, 79);
+  assert.equal(JSON.parse(v2.tools.find_expressions("怎么预约看牙医")).found, false);
+  assert.equal(JSON.parse(v1.tools.find_expressions("怎么叫出租车去机场")).found, true, "v1 false answer kept for comparison");
 });
 
 test("graph specification exposes the back edge and the trace records transitions", () => {

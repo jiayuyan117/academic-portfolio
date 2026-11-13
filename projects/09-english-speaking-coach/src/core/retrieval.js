@@ -112,7 +112,126 @@
     return hits.slice(0, k || 3);
   }
 
+  // ===================== v2 =====================
+  // Changes against v1, each aimed at a failure found in the first evaluation:
+  //  1. function words (怎么, 什么, 请问, the, how, ...) are removed before tokenising, so question
+  //     wording alone no longer links a query to small-talk glosses such as 周末过得怎么样;
+  //  2. Chinese content characters are added as low-weight unigrams next to the bigrams;
+  //  3. English words are lower-cased, stop-listed and lightly stemmed (cards -> card);
+  //  4. a concept table, written from the development queries only, maps paraphrases to corpus words;
+  //  5. ranking fuses BM25 and cosine by reciprocal rank (RRF); abstention uses the v2 cosine,
+  //     with the threshold chosen on the development set (eval/queries.json).
+  // UNIGRAM_WEIGHT, RRF_K and SIM_THRESHOLD were chosen on the development set only (eval/retrieval_eval.js
+  // re-derives the threshold and fails if it differs); the held-out set was not used for any choice.
+  const V2 = { UNIGRAM_WEIGHT: 0.3, RRF_K: 10, SIM_THRESHOLD: 0.41, BM25_K1: 1.2, BM25_B: 0.75 };
+  const ZH_FUNCTION = ["怎么说", "怎么讲", "怎么样", "怎么办", "怎么", "怎样", "如何", "什么", "请问", "一下", "可以",
+    "能不能", "是不是", "有没有", "我们", "你们", "我想", "想要", "一点"];
+  const ZH_FUNCTION_CHARS = /[的了吗呢吧啊呀我你他她]/g;
+  const EN_STOP = new Set(("a an the to for of in on at with and or is are was be do does did you your i me my we our us " +
+    "can could would will may might please how what where which when who this that it there here have has get got " +
+    "just some any want need say ask about").split(" "));
+  // Concept table (v2). Triggers come from the development paraphrases and English queries; expansions use corpus words.
+  const CONCEPTS = [
+    [["外卖", "外带"], "打包 带走 to go"], [["建议"], "推荐 recommend"], [["乳糖"], "不含乳制品 dairy free 燕麦奶"],
+    [["无线网"], "Wi-Fi 密码 password"], [["不吃肉", "吃素"], "素食 选择 vegetarian"], [["露天"], "坐外面 outside"],
+    [["太贵", "买不起"], "超预算 预算 budget"], [["信用卡"], "刷卡 card"], [["决定要"], "我买了 决定买下"],
+    [["合影"], "拍张照 photo"], [["晚点离开"], "延迟退房 late check out"], [["上班"], "工作 职业 living"],
+    [["很久", "碰面"], "好久不见 重逢"], [["放松"], "放轻松 别紧张 easy"],
+    [["checkout"], "check out"], [["credit"], "card"], [["order"], "点单"], [["dinner"], "restaurant"],
+  ];
+
+  function stemEn(w) { return w.length > 3 && /s$/.test(w) && !/ss$/.test(w) ? w.slice(0, -1) : w; }
+  function tokensV2(s, opts) {
+    const o = opts || {};
+    const uni = o.unigramWeight != null ? o.unigramWeight : V2.UNIGRAM_WEIGHT;
+    let t = String(s == null ? "" : s).toLowerCase();
+    for (const f of ZH_FUNCTION) t = t.split(f).join(" ");
+    t = t.replace(ZH_FUNCTION_CHARS, " ");
+    const out = {};
+    const add = (k, w) => { out[k] = (out[k] || 0) + w; };
+    (t.match(/[\u4e00-\u9fff]+/g) || []).forEach((run) => {
+      for (let i = 0; i < run.length - 1; i++) add(run.slice(i, i + 2), 1);
+      if (run.length === 1 || uni > 0) for (const ch of run) add(ch, run.length === 1 ? Math.max(uni, 0.5) : uni);
+    });
+    (t.match(/[a-z']+/g) || []).forEach((w) => {
+      w = w.replace(/^'+|'+$/g, "");
+      if (w.length < 2 || EN_STOP.has(w)) return;
+      add(stemEn(w), 1);
+    });
+    return out;
+  }
+  function conceptTriggers(q) {
+    const s = String(q == null ? "" : q).toLowerCase();
+    return CONCEPTS.filter(([trig]) => trig.some((t) => s.indexOf(t) >= 0)).map(([trig]) => trig[0]);
+  }
+  function expandQueryV2(q, opts) {
+    const o = opts || {};
+    let out = expandQuery(q);
+    if (o.concepts !== false) {
+      const s = String(q == null ? "" : q).toLowerCase();
+      for (const [trig, add] of CONCEPTS) if (trig.some((t) => s.indexOf(t) >= 0)) out += " " + add;
+    }
+    return out;
+  }
+  // Per-corpus index for v2 (document vectors, lengths and document frequencies), cached by array and options.
+  const v2Cache = typeof WeakMap === "function" ? new WeakMap() : null;
+  function indexV2(expressions, opts) {
+    const key = JSON.stringify({ u: (opts && opts.unigramWeight) });
+    let byKey = v2Cache && v2Cache.get(expressions);
+    if (byKey && byKey[key] && byKey[key].N === expressions.length) return byKey[key];
+    const docs = expressions.map((e) => tokensV2(expressionDocument(e), opts));
+    const lens = docs.map((d) => Object.values(d).reduce((a, b) => a + b, 0));
+    const df = {};
+    docs.forEach((d) => Object.keys(d).forEach((t) => { df[t] = (df[t] || 0) + 1; }));
+    const idx = { docs, lens, avgLen: lens.reduce((a, b) => a + b, 0) / Math.max(1, docs.length), df, N: docs.length };
+    if (v2Cache) { byKey = byKey || {}; byKey[key] = idx; v2Cache.set(expressions, byKey); }
+    return idx;
+  }
+  function bm25Scores(idx, qv) {
+    const { docs, lens, avgLen, df, N } = idx, k1 = V2.BM25_K1, b = V2.BM25_B;
+    return docs.map((d, i) => Object.keys(qv).reduce((s, t) => {
+      if (!d[t]) return s;
+      const idf = Math.log(1 + (N - df[t] + 0.5) / (df[t] + 0.5));
+      return s + qv[t] * idf * (d[t] * (k1 + 1)) / (d[t] + k1 * (1 - b + b * lens[i] / avgLen));
+    }, 0));
+  }
+  // Rank with v2. opts: { concepts, unigramWeight, fusion: "rrf" | "cosine" | "bm25", rrfK }.
+  // Returns every document with a positive score, best first, plus the abstention confidence.
+  function rankV2(expressions, query, topic, opts) {
+    const o = opts || {};
+    const idx = indexV2(expressions, o);
+    const qv = tokensV2(expandQueryV2(query, o), o);
+    const cos = idx.docs.map((d, i) => { const c = cosine(qv, d); return c > 0 ? c + (topic && expressions[i].topic === topic ? TOPIC_BONUS : 0) : 0; });
+    const bm = bm25Scores(idx, qv);
+    const order = (scores) => scores.map((s, i) => [s, i]).filter((x) => x[0] > 0).sort((a, b) => b[0] - a[0] || a[1] - b[1]).map((x) => x[1]);
+    const k = o.rrfK != null ? o.rrfK : V2.RRF_K;
+    const fused = new Array(idx.N).fill(0);
+    const fusion = o.fusion || "rrf";
+    if (fusion !== "bm25") order(cos).forEach((i, r) => { fused[i] += 1 / (k + r + 1); });
+    if (fusion !== "cosine") order(bm).forEach((i, r) => { fused[i] += 1 / (k + r + 1); });
+    const ranked = fused.map((s, i) => [s, i]).filter((x) => x[0] > 0)
+      .sort((a, b) => b[0] - a[0] || cos[b[1]] - cos[a[1]] || a[1] - b[1]).map((x) => x[1]);
+    const confidence = displaySimilarity(Math.max(0, ...cos));
+    return { ranked, cos, bm25: bm, fused, confidence, query_tokens: Object.keys(qv), concepts: o.concepts === false ? [] : conceptTriggers(query) };
+  }
+  function searchExpressionsV2(expressions, query, topic, k, opts) {
+    const r = rankV2(expressions, query, topic, opts);
+    return r.ranked.slice(0, k || 6).map((i) => Object.assign({}, expressions[i], { index: i, similarity: displaySimilarity(r.cos[i]),
+      rrf: Math.round(r.fused[i] * 10000) / 10000 }));
+  }
+  function findExpressionsV2(expressions, query, topic, k, opts) {
+    const r = rankV2(expressions, query, topic, opts);
+    const threshold = (opts && opts.threshold != null) ? opts.threshold : V2.SIM_THRESHOLD;
+    const explain = { version: "v2", confidence: r.confidence, threshold, concepts: r.concepts };
+    if (!r.ranked.length || r.confidence < threshold) return Object.assign({ found: false, message: "没有找到相关的表达。" }, explain);
+    const hits = r.ranked.slice(0, k || 6).map((i) => Object.assign({}, expressions[i], { index: i, similarity: displaySimilarity(r.cos[i]),
+      rrf: Math.round(r.fused[i] * 10000) / 10000 }));
+    return Object.assign({ found: true, hits }, explain);
+  }
+
   return { SIM_THRESHOLD, RECALL_THRESHOLD, TOPIC_BONUS, TOPICS, TOPIC_CN, SYN, EN_HINT, tokens, cosine,
     expandQuery, expansionTriggers, guessTopic, displaySimilarity, expressionDocument, searchExpressions,
-    findExpressions, searchConversations };
+    findExpressions, searchConversations,
+    V2, ZH_FUNCTION, EN_STOP, CONCEPTS, stemEn, tokensV2, conceptTriggers, expandQueryV2, indexV2, bm25Scores, rankV2,
+    searchExpressionsV2, findExpressionsV2 };
 });

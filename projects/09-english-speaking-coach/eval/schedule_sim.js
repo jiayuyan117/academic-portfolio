@@ -46,11 +46,13 @@ function makeLearner(rand, params) {
   };
 }
 
-function simulateLearner(items, expressions, intervals, seed, days, learnerParams) {
+// The first evaluation ran with the course engines; v1 results are reproduced with them explicitly.
+const ENGINE_V1 = { planner: "v1", scoring: "v1", topicRollover: false };
+function simulateLearner(items, expressions, intervals, seed, days, learnerParams, engine) {
   const rand = L.rng(seed);
   const start = Date.UTC(2026, 0, 5, 19, 0, 0);
   const clock = { t: start };
-  const coach = C.createCoach({ items, expressions, config: { intervals }, rng: rand,
+  const coach = C.createCoach({ items, expressions, config: Object.assign({ intervals, retrieval: "v1" }, ENGINE_V1, engine || {}), rng: rand,
     nowMs: () => clock.t, today: () => new Date(clock.t).toISOString().slice(0, 10) });
   coach.db.user = { level: "PET", topics: ["cafe"], created: "2026-01-05" };
   const learner = makeLearner(rand, learnerParams);
@@ -63,7 +65,8 @@ function simulateLearner(items, expressions, intervals, seed, days, learnerParam
     let r = coach.startSession();
     if (!r.resume) {
       const plan = coach.db.session.state.lesson_plan;
-      const due = new Set(plan.reasons.due), weak = new Set(plan.reasons.weakest);
+      // "weak, not due" = review slots on items that were not due: v1's three weakest, v2's early reviews.
+      const due = new Set(plan.reasons.due), weak = new Set(plan.reasons.weakest.concat(plan.reasons.early || []));
       plan.words.forEach((w) => {
         if (due.has(w.item_id)) stats.slots_due++;
         else if (weak.has(w.item_id)) stats.slots_weak_not_due++;
@@ -93,6 +96,7 @@ function simulateLearner(items, expressions, intervals, seed, days, learnerParam
   return Object.assign(stats, {
     items_introduced: ret.length,
     mean_retention_end: ret.length ? L.mean(ret) : 0,
+    expected_items_recalled_end: ret.reduce((a, b) => a + b, 0),
     items_above_0_8_end: ret.filter((p) => p >= 0.8).length,
     practice_records: coach.db.log.length,
   });
@@ -154,6 +158,91 @@ function run(items, expressions, opts) {
   return { raw, summary, paired, sensitivity, findings };
 }
 
+// ---------- v2 planner against v1, same simulator ----------
+const VARIANTS = {
+  "v1 planner (course)": ENGINE_V1,
+  "v2 priority, no topic rollover": { planner: "v2", topicRollover: false },
+  "v2 priority + topic rollover": { planner: "v2", topicRollover: true },
+  "v1 planner + v2 scoring": { scoring: "v2" },
+  "v2 planner + v2 scoring (app)": { planner: "v2", topicRollover: true, scoring: "v2" },
+};
+const V2_KEYS = ["attempts", "completed", "back_edges", "items_introduced", "mean_retention_end", "expected_items_recalled_end", "items_above_0_8_end",
+  "slots_due", "slots_weak_not_due", "slots_new"];
+function describe(rows) {
+  const out = { learners: rows.length };
+  for (const k of V2_KEYS) {
+    const v = rows.map((r) => r[k]).sort((a, b) => a - b);
+    out[k + "_mean"] = L.round(L.mean(v), 3); out[k + "_p2_5"] = L.round(L.quantile(v, 0.025), 3); out[k + "_p97_5"] = L.round(L.quantile(v, 0.975), 3);
+  }
+  const slots = out.slots_due_mean + out.slots_weak_not_due_mean + out.slots_new_mean;
+  out.share_slots_weak_not_due = L.round(out.slots_weak_not_due_mean / slots, 4);
+  out.share_slots_new = L.round(out.slots_new_mean / slots, 4);
+  return out;
+}
+function runV2(items, expressions, opts) {
+  const o = Object.assign({ blocks: [1000, 2000, 3000], learners: 100, days: 60, sensLearners: 30 }, opts || {});
+  const course = SCHEDULES["Course [1,3,7,15,30]"];
+  const raw = [];
+  for (const [variant, engine] of Object.entries(VARIANTS)) {
+    for (const block of o.blocks) for (let i = 0; i < o.learners; i++) {
+      raw.push(Object.assign({ variant, seed_block: block, learner_seed: block + i }, simulateLearner(items, expressions, course, block + i, o.days, null, engine)));
+    }
+  }
+  const summary = [];
+  for (const variant of Object.keys(VARIANTS)) {
+    for (const block of ["all"].concat(o.blocks)) {
+      const rows = raw.filter((r) => r.variant === variant && (block === "all" || r.seed_block === block));
+      summary.push(Object.assign({ variant, intervals: "Course [1,3,7,15,30]", seed_block: block, days: o.days }, describe(rows)));
+    }
+  }
+  // Paired differences against the v1 planner on identical learner seeds; bootstrap over learners.
+  const paired = [];
+  let seed = 31001;
+  for (const variant of Object.keys(VARIANTS).slice(1)) {
+    for (const block of ["all"].concat(o.blocks)) {
+      for (const k of ["attempts", "mean_retention_end", "expected_items_recalled_end", "items_introduced", "slots_weak_not_due"]) {
+        const diffs = [];
+        for (const r of raw.filter((x) => x.variant === variant && (block === "all" || x.seed_block === block))) {
+          const b = raw.find((x) => x.variant === "v1 planner (course)" && x.learner_seed === r.learner_seed);
+          diffs.push(r[k] - b[k]);
+        }
+        const ci = L.bootstrapMean(diffs, { seed: seed++ });
+        paired.push({ comparison: variant + " minus v1 planner", seed_block: block, metric: k, learners: diffs.length,
+          mean_diff: L.round(ci.mean, 4), lo: L.round(ci.lo, 4), hi: L.round(ci.hi, 4), learners_higher: diffs.filter((d) => d > 1e-12).length, learners_lower: diffs.filter((d) => d < -1e-12).length });
+      }
+    }
+  }
+  // Sensitivity: assumed memory growth and attendance, v1 planner against the app configuration.
+  const sensitivity = [];
+  for (const growth of [1.6, 2.2, 3.0]) for (const attendance of [0.6, 0.85, 1.0]) {
+    const res = {};
+    for (const variant of ["v1 planner (course)", "v2 planner + v2 scoring (app)"]) {
+      res[variant] = [];
+      for (let i = 0; i < o.sensLearners; i++) res[variant].push(simulateLearner(items, expressions, course, 8000 + i, o.days, { growth, attendance }, VARIANTS[variant]));
+    }
+    const d = (k) => L.round(L.mean(res["v2 planner + v2 scoring (app)"].map((r, i) => r[k] - res["v1 planner (course)"][i][k])), 4);
+    sensitivity.push({ growth_factor: growth, attendance, learners: o.sensLearners,
+      v1_attempts: L.round(L.mean(res["v1 planner (course)"].map((r) => r.attempts)), 2), v2_attempts: L.round(L.mean(res["v2 planner + v2 scoring (app)"].map((r) => r.attempts)), 2),
+      v1_expected_recalled: L.round(L.mean(res["v1 planner (course)"].map((r) => r.expected_items_recalled_end)), 3), v2_expected_recalled: L.round(L.mean(res["v2 planner + v2 scoring (app)"].map((r) => r.expected_items_recalled_end)), 3),
+      v1_mean_recall: L.round(L.mean(res["v1 planner (course)"].map((r) => r.mean_retention_end)), 4), v2_mean_recall: L.round(L.mean(res["v2 planner + v2 scoring (app)"].map((r) => r.mean_retention_end)), 4),
+      diff_expected_recalled: d("expected_items_recalled_end"), diff_attempts: d("attempts") });
+  }
+  // Other interval schedules, app configuration only (v1 planner rows come from the first evaluation).
+  const schedules = [];
+  for (const [name, intervals] of Object.entries(SCHEDULES)) {
+    const rows = [];
+    for (let i = 0; i < o.learners; i++) rows.push(simulateLearner(items, expressions, intervals, 1000 + i, o.days, null, VARIANTS["v2 planner + v2 scoring (app)"]));
+    schedules.push(Object.assign({ variant: "v2 planner + v2 scoring (app)", intervals: name }, describe(rows)));
+  }
+  const findings = {
+    status: "simulation under an assumed forgetting model; not evidence of learning effect",
+    variants: VARIANTS, seed_blocks: o.blocks, learners_per_block: o.learners, days: o.days,
+    priority_rule: "due: 1 + min(1, overdue/interval) + (1 - last/100); not due: (1 - last/100) - days_until_due/interval",
+    summary: summary.filter((r) => r.seed_block === "all"), paired: paired.filter((r) => r.seed_block === "all"), sensitivity, schedules,
+  };
+  return { raw, summary, paired, sensitivity, schedules, findings };
+}
+
 function figure(result) {
   const W = 760, H = 380, left = 80, right = 40, top = 70, bottom = 70;
   const rows = result.summary;
@@ -181,4 +270,31 @@ function figure(result) {
   return L.svgDoc(W, H, "Schedule simulation", body);
 }
 
-module.exports = { run, figure, SCHEDULES, BASE_LEARNER, makeLearner, simulateLearner };
+// Planner comparison: workload against expected items recalled at day 60, per variant (course intervals).
+function figureV2(v2) {
+  const rows = v2.summary.filter((r) => r.seed_block === "all");
+  const W = 760, H = 400, left = 80, right = 40, top = 74, bottom = 70;
+  const xmin = Math.floor(Math.min(...rows.map((r) => r.attempts_p2_5)) / 20) * 20, xmax = Math.ceil(Math.max(...rows.map((r) => r.attempts_p97_5)) / 20) * 20;
+  const ymin = Math.floor(Math.min(...rows.map((r) => r.expected_items_recalled_end_p2_5))), ymax = Math.ceil(Math.max(...rows.map((r) => r.expected_items_recalled_end_p97_5)));
+  const x = (v) => left + (v - xmin) / (xmax - xmin) * (W - left - right);
+  const y = (v) => top + (1 - (v - ymin) / (ymax - ymin)) * (H - top - bottom);
+  const body = [L.text(20, 28, "Lesson planner v1 and v2, 60 days × " + rows[0].learners + " simulated learners, course intervals", "h"),
+    L.text(20, 46, "Assumed exponential forgetting model · mean with 2.5–97.5% range across learners · identical seeds", "s mut"),
+    L.text(20, 62, "Describes planner mechanics; not a learning-effect measurement", "s mut")];
+  for (let v = xmin; v <= xmax; v += 20) { body.push(L.line(x(v), top, x(v), H - bottom, "#eef2ef")); body.push(L.text(x(v), H - bottom + 16, String(v), "s mut", "middle")); }
+  const step = ymax - ymin > 10 ? 2 : 1;
+  for (let v = ymin; v <= ymax; v += step) { body.push(L.line(left, y(v), W - right, y(v), "#eef2ef")); body.push(L.text(left - 8, y(v) + 4, String(v), "s mut", "end")); }
+  body.push(L.text((left + W - right) / 2, H - 22, "word practice attempts per learner (workload)", "s mut", "middle"));
+  body.push(L.text(18, (top + H - bottom) / 2, "expected items recalled at day 60", "s mut", "middle", " transform=\"rotate(-90 18 " + (top + H - bottom) / 2 + ")\""));
+  rows.forEach((r, i) => {
+    const c = L.PALETTE[i % L.PALETTE.length], cx = x(r.attempts_mean), cy = y(r.expected_items_recalled_end_mean);
+    body.push(L.line(x(r.attempts_p2_5), cy, x(r.attempts_p97_5), cy, c, 2));
+    body.push(L.line(cx, y(r.expected_items_recalled_end_p2_5), cx, y(r.expected_items_recalled_end_p97_5), c, 2));
+    body.push(L.circle(cx, cy, 6, c));
+    body.push(L.rect(W - right - 250, top + 4 + i * 18, 10, 10, c));
+    body.push(L.text(W - right - 234, top + 13 + i * 18, r.variant + " · " + (r.share_slots_weak_not_due * 100).toFixed(0) + "% not-due", "s"));
+  });
+  return L.svgDoc(W, H, "Planner comparison under the schedule simulation", body);
+}
+
+module.exports = { run, runV2, figure, figureV2, SCHEDULES, VARIANTS, ENGINE_V1, BASE_LEARNER, makeLearner, simulateLearner };

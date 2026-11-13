@@ -1,0 +1,8 @@
+{
+  "frozen_on": "2026-11-12",
+  "statement": "Both held-out files were written and hashed before any v2 method was run on them. eval/run_all.js refuses to run if either file no longer matches these hashes. They are author-constructed, not collected from learners.",
+  "sha256": {
+    "eval/holdout_scoring.json": "0244598b3a2421840b400811fd52d8e9d6fbb4e899cd0e670871c7b865141ba7",
+    "eval/holdout_queries.json": "9041fa750f6ba77ea125b5cc786a2be51f0eace0769815aab2adc77de30a4d87"
+  }
+}

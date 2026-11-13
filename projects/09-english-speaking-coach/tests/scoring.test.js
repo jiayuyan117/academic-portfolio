@@ -74,3 +74,47 @@ test("containsPhrase matches whole words only", () => {
   assert.ok(!S.containsPhrase("lattes please", "latte"));
   assert.ok(!S.containsPhrase("anything", ""));
 });
+
+// ---------- v2 ----------
+test("v2 normalisation: contractions, digits, homophones and fillers, each reported", () => {
+  const n = S.normalizeV2("Um, I'd like 2 cups here; we can't wait, it's 21!");
+  assert.deepEqual(n.words, ["i", "would", "like", "to", "cups", "here", "we", "can", "not", "wait", "it", "is", "twenty", "one"]);
+  assert.deepEqual(n.notes.map((x) => x.rule), ["filler", "contraction", "number", "contraction", "contraction", "number"]);
+  assert.equal(S.normalizeV2("hear").words[0], "here");
+  assert.equal(S.normalizeV2("Zhang's").words[0], "zhang's", "possessive 's on a name is kept");
+  assert.equal(S.numberWords(105), "one hundred five");
+  assert.equal(S.normalizeV2("1000").words[0], "1000", "numbers from 1000 up are left as digits");
+});
+
+test("v2 score: coverage and confidence are multiplied, so partial and empty transcripts fail", () => {
+  const t = "Could I have a late check-out?";
+  assert.equal(S.pronounceScoreV2(t, t, 1).score, 100);
+  assert.equal(S.pronounceScoreV2(t, t, 0).score, 70);
+  assert.equal(S.pronounceScoreV2(t, "", 1).score, 0);
+  const half = S.pronounceScoreV2(t, "could I have", 1);
+  assert.equal(half.breakdown.coverage, 0.4286);
+  assert.equal(half.score, 26);
+  assert.equal(half.breakdown.v1_score, 72);
+  assert.deepEqual(half.missed, ["a", "late", "check", "out"]);
+  assert.ok(S.pronounceScoreV2(t, "could I have a check out", 1).score >= 60, "one dropped word in a 7-word sentence still passes");
+});
+
+test("v2 score: correct speech written differently is no longer penalised", () => {
+  for (const [target, heard] of [["I'd like a latte, please.", "I would like a latte please"],
+    ["One cappuccino with extra foam, please.", "1 cappuccino with extra foam please"],
+    ["Is it far from here?", "is it far from hear"], ["Could we sit outside?", "um could we uh sit outside"]]) {
+    const r = S.pronounceScoreV2(target, heard, 1);
+    assert.equal(r.score, 100, heard);
+    assert.ok(r.breakdown.normalization.length >= 1);
+  }
+  assert.ok(S.pronounceScoreV2("I have a reservation under Zhang.", "I have a reservation under jang", 1).score < 90, "names are not normalised");
+});
+
+test("v2 score keeps the v1 contract: bounded integer, failure string for an empty target", () => {
+  assert.equal(S.pronounceScoreV2("", "x", 1), S.FAIL + "目标句子为空");
+  for (const c of [-1, 0, 0.5, 1, 7, "abc", null]) {
+    const r = S.pronounceScoreV2("Take it easy.", "take it", c);
+    assert.ok(Number.isInteger(r.score) && r.score >= 0 && r.score <= 100);
+  }
+  assert.equal(S.SCORERS.v1, S.pronounceScore);
+});

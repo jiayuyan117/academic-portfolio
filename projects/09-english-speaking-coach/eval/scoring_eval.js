@@ -78,9 +78,10 @@ function run(items) {
     ["Fillers", "Could we sit outside?", "um could we uh sit outside", 0.85, "Insertions lower similarity even when every target word is present."],
     ["Course acceptance example", "I would like a latte please", "I want like a lot please", 0.6, "Expected range in the course brief: 60-70."],
   ].map(([label, t, heard, c, note]) => {
-    const r = S.pronounceScore(t, heard, c);
+    const r = S.pronounceScore(t, heard, c), v = S.pronounceScoreV2(t, heard, c);
     return { case: label, target: t, heard, confidence: c, word_similarity: r.breakdown.word_similarity, score: r.score,
-      passes: r.score >= PASS ? 1 : 0, missed: r.missed, note };
+      passes: r.score >= PASS ? 1 : 0, missed: r.missed, note,
+      v2_score: v.score, v2_passes: v.score >= PASS ? 1 : 0, v2_coverage: v.breakdown.coverage, v2_rules: v.breakdown.normalization.map((n) => n.rule + ":" + n.from) };
   });
   const homo = summary.find((r) => r.perturbation === "homophone (1 word)");
   const contr = summary.find((r) => r.perturbation === "contraction expanded");
@@ -98,6 +99,98 @@ function run(items) {
     note: "Synthetic transcripts. Scores measure text agreement with the target and reported ASR confidence, not pronunciation quality judged by listeners.",
   };
   return { summary, perSentence, lengthEffect, sweep, cases, findings };
+}
+
+// ---------- v2 against v1 ----------
+// Same perturbations and failure cases, scored by both versions, plus the frozen held-out case set.
+function decide(score) { return score >= PASS ? "accept" : "reject"; }
+function exactMcNemar(b, c) {
+  // Two-sided exact binomial test on the discordant pairs (b: only v1 right, c: only v2 right).
+  const n = b + c, k = Math.min(b, c);
+  if (!n) return 1;
+  let p = 0, coef = 1;
+  for (let i = 0; i <= k; i++) { if (i > 0) coef = coef * (n - i + 1) / i; p += coef; }
+  return Math.min(1, 2 * p / Math.pow(2, n));
+}
+function runV2(items, holdout) {
+  const targets = items.map((it) => it.example);
+  const summary = [];
+  for (const [name, fn] of Object.entries(PERTURBATIONS)) {
+    const applied = targets.map((t) => ({ t, heard: fn(words(t)) })).filter((x) => x.heard != null);
+    for (const [version, scorer] of Object.entries(S.SCORERS)) {
+      const row = { version, perturbation: name, n_sentences: applied.length };
+      for (const c of CONFIDENCES) {
+        const sc = applied.map((x) => scorer(x.t, x.heard, c).score);
+        const tag = "c" + String(c).replace(".", "");
+        row["mean_" + tag] = L.round(L.mean(sc), 2);
+        row["min_" + tag] = Math.min(...sc);
+        row["max_" + tag] = Math.max(...sc);
+        row["pass_rate_" + tag] = L.round(L.mean(sc.map((s) => (s >= PASS ? 1 : 0))), 4);
+      }
+      summary.push(row);
+    }
+  }
+  const perSentence = [];
+  for (const [name, fn] of Object.entries(PERTURBATIONS)) {
+    targets.forEach((t) => {
+      const heard = fn(words(t));
+      if (heard == null) return;
+      const a = S.pronounceScore(t, heard, 1), b = S.pronounceScoreV2(t, heard, 1);
+      perSentence.push({ perturbation: name, target: t, heard, v1_score_c1: a.score, v2_score_c1: b.score,
+        v2_similarity: b.breakdown.word_similarity, v2_coverage: b.breakdown.coverage, v2_rules: b.breakdown.normalization.map((n) => n.rule + ":" + n.from) });
+    });
+  }
+  const target = "Could I have a late check-out?";
+  const sweep = [];
+  for (let i = 0; i <= 10; i++) {
+    const c = i / 10;
+    sweep.push({ confidence: c,
+      v1_exact: S.pronounceScore(target, target, c).score, v2_exact: S.pronounceScoreV2(target, target, c).score,
+      v1_drop_1_word: S.pronounceScore(target, "could I have a check-out", c).score, v2_drop_1_word: S.pronounceScoreV2(target, "could I have a check-out", c).score,
+      v1_keep_first_half: S.pronounceScore(target, "could I have", c).score, v2_keep_first_half: S.pronounceScoreV2(target, "could I have", c).score,
+      v1_empty: S.pronounceScore(target, "", c).score, v2_empty: S.pronounceScoreV2(target, "", c).score });
+  }
+  // Held-out cases: decision accuracy, false accepts and false rejects, by version and group.
+  const cases = holdout.cases.map((h) => {
+    const a = S.pronounceScore(h.target, h.heard, h.confidence), b = S.pronounceScoreV2(h.target, h.heard, h.confidence);
+    return { id: h.id, group: h.group, expect: h.expect, target: h.target, heard: h.heard, confidence: h.confidence,
+      v1_score: a.score, v1_decision: decide(a.score), v1_correct: decide(a.score) === h.expect ? 1 : 0,
+      v2_score: b.score, v2_decision: decide(b.score), v2_correct: decide(b.score) === h.expect ? 1 : 0,
+      v2_coverage: b.breakdown.coverage, v2_rules: b.breakdown.normalization.map((n) => n.rule + ":" + n.from) };
+  });
+  const groups = ["all"].concat([...new Set(cases.map((c) => c.group))]);
+  const holdoutSummary = [];
+  let seed = 7001;
+  for (const g of groups) {
+    const cs = cases.filter((c) => g === "all" || c.group === g);
+    const row = { group: g, n_cases: cs.length, expect: g === "all" ? "mixed" : cs[0].expect };
+    for (const v of ["v1", "v2"]) {
+      const ci = L.bootstrapMean(cs.map((c) => c[v + "_correct"]), { seed: seed++ });
+      row[v + "_accuracy"] = L.round(ci.mean, 4); row[v + "_lo"] = L.round(ci.lo, 4); row[v + "_hi"] = L.round(ci.hi, 4);
+    }
+    const d = L.bootstrapMean(cs.map((c) => c.v2_correct - c.v1_correct), { seed: seed++ });
+    row.diff = L.round(d.mean, 4); row.diff_lo = L.round(d.lo, 4); row.diff_hi = L.round(d.hi, 4);
+    row.only_v1_right = cs.filter((c) => c.v1_correct && !c.v2_correct).length;
+    row.only_v2_right = cs.filter((c) => !c.v1_correct && c.v2_correct).length;
+    row.mcnemar_exact_p = L.round(exactMcNemar(row.only_v1_right, row.only_v2_right), 4);
+    holdoutSummary.push(row);
+  }
+  const rate = (v, expect) => { const cs = cases.filter((c) => c.expect === expect); return L.round(L.mean(cs.map((c) => (c[v + "_decision"] !== expect ? 1 : 0))), 4); };
+  const pick = (v, p) => summary.find((r) => r.version === v && r.perturbation === p);
+  const findings = {
+    pass_score: PASS,
+    formulas: { v1: "round(100 * (0.7 * similarity + 0.3 * confidence))", v2: "round(100 * similarity * coverage * (0.7 + 0.3 * confidence)) on v2-normalised words" },
+    min_text_quality_to_pass: Object.fromEntries([1, 0.6, 0].map((c) => ["confidence_" + c, {
+      v1_similarity: L.round((PASS - 0.5 - 100 * S.CONFIDENCE_WEIGHT * c) / (100 * S.TEXT_WEIGHT), 4),
+      v2_similarity_times_coverage: L.round((PASS - 0.5) / (100 * (S.TEXT_WEIGHT + S.CONFIDENCE_WEIGHT * c)), 4) }])),
+    development_pass_rate_c1: Object.fromEntries(Object.keys(PERTURBATIONS).map((p) => [p, { v1: pick("v1", p).pass_rate_c1, v2: pick("v2", p).pass_rate_c1 }])),
+    development_note: "The homophone and contraction perturbations use the same tables as v2 normalisation, so v2 handles them by construction.",
+    holdout: { cases: cases.length, accept_cases: cases.filter((c) => c.expect === "accept").length, reject_cases: cases.filter((c) => c.expect === "reject").length,
+      v1_false_accept_rate: rate("v1", "reject"), v2_false_accept_rate: rate("v2", "reject"),
+      v1_false_reject_rate: rate("v1", "accept"), v2_false_reject_rate: rate("v2", "accept"),
+      all: holdoutSummary[0], note: "Author-constructed and frozen before v2 was run on it; labels are one annotator's judgement of whether a teacher should accept the attempt." },
+  };
+  return { summary, perSentence, sweep, cases, holdoutSummary, findings };
 }
 
 function figure(result) {
@@ -124,4 +217,31 @@ function figure(result) {
   return L.svgDoc(W, H, "Score sensitivity to transcript edits", body);
 }
 
-module.exports = { run, figure, PERTURBATIONS, HOMOPHONES, CONTRACTIONS };
+// v1 against v2: one row per perturbation, mean and range at confidence 1.0, pass rate on the right.
+function figureCompare(v2) {
+  const names = Object.keys(PERTURBATIONS);
+  const W = 760, left = 230, right = 130, top = 74, rowH = 34, H = top + names.length * rowH + 60;
+  const x = (v) => left + v / 100 * (W - left - right);
+  const body = [L.text(20, 28, "Pronunciation score v1 and v2 under synthetic transcript edits (60 sentences)", "h"),
+    L.text(20, 46, "Confidence 1.0 · bar: min–max across sentences · dot: mean · grey = v1, green = v2", "s mut")];
+  [0, 20, 40, 60, 80, 100].forEach((v) => {
+    body.push(L.line(x(v), top - 8, x(v), top + names.length * rowH, v === 60 ? "#b5532f" : "#d2ddd9", v === 60 ? 1.5 : 1, v === 60 ? "5 4" : null));
+    body.push(L.text(x(v), top + names.length * rowH + 16, String(v), "s mut", "middle"));
+  });
+  body.push(L.text(x(60) + 4, top - 12, "pass mark 60", "s"));
+  body.push(L.text(W - right + 10, top - 12, "pass rate v1 → v2", "s mut"));
+  names.forEach((n, i) => {
+    const y = top + i * rowH + 10;
+    const a = v2.summary.find((r) => r.version === "v1" && r.perturbation === n), b = v2.summary.find((r) => r.version === "v2" && r.perturbation === n);
+    body.push(L.text(left - 10, y + 8, n + " (n=" + a.n_sentences + ")", "s", "end"));
+    [[a, L.PALETTE[2], 0], [b, L.PALETTE[0], 11]].forEach(([r, color, dy]) => {
+      body.push(L.rect(x(r.min_c1), y + dy - 3, Math.max(2, x(r.max_c1) - x(r.min_c1)), 6, color, " opacity=\"0.35\""));
+      body.push(L.circle(x(r.mean_c1), y + dy, 4, color));
+    });
+    body.push(L.text(W - right + 10, y + 9, (a.pass_rate_c1 * 100).toFixed(0) + "% → " + (b.pass_rate_c1 * 100).toFixed(0) + "%", "s"));
+  });
+  body.push(L.text((left + W - right) / 2, H - 16, "score", "s mut", "middle"));
+  return L.svgDoc(W, H, "Score sensitivity to transcript edits, v1 and v2", body);
+}
+
+module.exports = { run, runV2, figure, figureCompare, exactMcNemar, PERTURBATIONS, HOMOPHONES, CONTRACTIONS };

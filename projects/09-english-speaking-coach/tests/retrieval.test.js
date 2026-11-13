@@ -73,3 +73,45 @@ test("guessTopic routes Chinese and English cues", () => {
   assert.equal(R.guessTopic("退款"), "shopping");
   assert.equal(R.guessTopic("机场在哪"), "travel");
 });
+
+// ---------- v2 ----------
+test("v2 tokens drop question words and stop words, add weighted unigrams and stem plurals", () => {
+  const t = R.tokensV2("周末过得怎么样");
+  assert.ok(!("怎么" in t) && !("么样" in t));
+  assert.equal(t["周末"], 1);
+  assert.equal(t["周"], 0.3);
+  assert.deepEqual(R.tokensV2("How do you take cards to go?"), { take: 1, card: 1, go: 1 });
+  assert.deepEqual(R.tokensV2("茶", { unigramWeight: 0 }), { "茶": 0.5 });
+});
+
+test("v2 abstains on question-word-only overlaps that v1 answered or nearly answered", () => {
+  for (const q of ["怎么叫出租车去机场", "怎么预约看牙医", "寄快递怎么说", "how to apply for a visa"]) {
+    const r = R.findExpressionsV2(EXPR, q, R.guessTopic(q));
+    assert.equal(r.found, false, q);
+    assert.ok(r.confidence < r.threshold);
+  }
+  assert.equal(R.findExpressions(EXPR, "怎么叫出租车去机场", R.guessTopic("怎么叫出租车去机场")).found, true, "v1 behaviour unchanged");
+});
+
+test("v2 ranking fuses BM25 and cosine by reciprocal rank and keeps the topic bonus", () => {
+  const r = R.rankV2(EXPR, "咖啡店点单怎么说", "cafe");
+  assert.equal(EXPR[r.ranked[0]].topic, "cafe");
+  const i = r.ranked[0];
+  const cosRank = r.cos.map((s, j) => [s, j]).filter((x) => x[0] > 0).sort((a, b) => b[0] - a[0] || a[1] - b[1]).findIndex((x) => x[1] === i);
+  const bmRank = r.bm25.map((s, j) => [s, j]).filter((x) => x[0] > 0).sort((a, b) => b[0] - a[0] || a[1] - b[1]).findIndex((x) => x[1] === i);
+  assert.ok(Math.abs(r.fused[i] - (1 / (R.V2.RRF_K + cosRank + 1) + 1 / (R.V2.RRF_K + bmRank + 1))) < 1e-12);
+  const only = R.rankV2(EXPR, "咖啡店点单怎么说", "cafe", { fusion: "cosine" });
+  assert.ok(only.ranked.length > 0);
+  assert.deepEqual(R.rankV2(EXPR, "zzzz", null).ranked, []);
+});
+
+test("v2 concept table maps development paraphrases to corpus words and can be switched off", () => {
+  assert.deepEqual(R.conceptTriggers("我不吃肉"), ["不吃肉"]);
+  const on = R.searchExpressionsV2(EXPR, "我不吃肉", null, 1)[0];
+  assert.equal(on.text, "Do you have a vegetarian option?");
+  const off = R.rankV2(EXPR, "我不吃肉", null, { concepts: false });
+  assert.ok(off.ranked.length === 0 || EXPR[off.ranked[0]].text !== "Do you have a vegetarian option?");
+  const ans = R.findExpressionsV2(EXPR, "我不吃肉", null);
+  assert.equal(ans.found, true);
+  assert.deepEqual(ans.concepts, ["不吃肉"]);
+});

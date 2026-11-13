@@ -143,6 +143,144 @@ function run(expressions, querySet) {
   return { rows, perQuery, paired, thresholds, abstention, summary, methods };
 }
 
+// ---------- v2 against v1: development set (tuning) and frozen held-out set (reporting only) ----------
+const V2_METRICS = ["hit@1", "hit@3", "recall@1", "recall@3", "recall@5", "mrr", "ndcg5"];
+function v2Methods(expressions) {
+  const base = makeRankers(expressions);
+  const v2 = (o) => (q) => R.rankV2(expressions, q, R.guessTopic(q), o).ranked.map((index) => ({ index }));
+  return {
+    "v1 BM25": base["BM25"],
+    "v1 shipped (cosine + expansion + topic)": base["Shipped: cosine + expansion + topic"],
+    "v2 cosine only": v2({ fusion: "cosine" }),
+    "v2 BM25 only": v2({ fusion: "bm25" }),
+    "v2 RRF, no concept table": v2({ concepts: false }),
+    "v2 RRF, no unigrams": v2({ unigramWeight: 0 }),
+    "v2 shipped (RRF + concepts)": v2({}),
+  };
+}
+const V1_SHIPPED = "v1 shipped (cosine + expansion + topic)", V2_SHIPPED = "v2 shipped (RRF + concepts)";
+function prepare(expressions, querySet) {
+  const byText = new Map(expressions.map((e, i) => [e.text, i]));
+  return querySet.queries.map((q) => {
+    const grades = {};
+    for (const [t, g] of Object.entries(q.relevant)) {
+      if (!byText.has(t)) throw new Error(q.id + ": relevant text not in corpus: " + t);
+      grades[byText.get(t)] = g;
+    }
+    return Object.assign({}, q, { grades, concept: R.conceptTriggers(q.query).length > 0 });
+  });
+}
+// Abstention signals: v1 = top displayed similarity of the shipped ranking; v2 = displayed v2 cosine confidence.
+function topV1(expressions, q) { const h = R.searchExpressions(expressions, q.query, R.guessTopic(q.query), 1)[0]; return { conf: h ? h.similarity : 0, index: h ? h.index : -1 }; }
+function topV2(expressions, q) { const r = R.rankV2(expressions, q.query, R.guessTopic(q.query)); return { conf: r.confidence, index: r.ranked.length ? r.ranked[0] : -1 }; }
+function abstentionStats(qs, top, th) {
+  const ans = qs.filter((q) => q.style !== "unanswerable"), un = qs.filter((q) => q.style === "unanswerable");
+  const a = ans.map((q) => { const t = top(q); return { answered: t.conf >= th, good: t.conf >= th && (q.grades[t.index] || 0) > 0 }; });
+  const d = un.map((q) => top(q).conf < th);
+  const tp = d.filter(Boolean).length, fp = a.filter((x) => !x.answered).length;
+  return { answerable: ans.length, unanswerable: un.length, answered: L.mean(a.map((x) => (x.answered ? 1 : 0))),
+    answered_relevant_top1: L.mean(a.map((x) => (x.good ? 1 : 0))), false_answers: un.length - tp,
+    abstain_precision: tp + fp ? tp / (tp + fp) : null, abstain_recall: un.length ? tp / un.length : null,
+    balanced: (L.mean(a.map((x) => (x.good ? 1 : 0))) + L.mean(d.map((x) => (x ? 1 : 0)))) / 2 };
+}
+// Stratified bootstrap (answerable and unanswerable resampled separately) for abstention precision and recall.
+function bootstrapAbstention(qs, top, th, seed) {
+  const ans = qs.filter((q) => q.style !== "unanswerable").map((q) => { const t = top(q); return t.conf >= th ? 0 : 1; });
+  const un = qs.filter((q) => q.style === "unanswerable").map((q) => (top(q).conf < th ? 1 : 0));
+  const r = L.rng(seed), P = [], Rc = [];
+  for (let b = 0; b < 2000; b++) {
+    let fp = 0, tp = 0;
+    for (let i = 0; i < ans.length; i++) fp += ans[Math.floor(r() * ans.length)];
+    for (let i = 0; i < un.length; i++) tp += un[Math.floor(r() * un.length)];
+    if (tp + fp) P.push(tp / (tp + fp));
+    Rc.push(tp / un.length);
+  }
+  P.sort((x, y) => x - y); Rc.sort((x, y) => x - y);
+  return { precision_lo: L.quantile(P, 0.025), precision_hi: L.quantile(P, 0.975), recall_lo: L.quantile(Rc, 0.025), recall_hi: L.quantile(Rc, 0.975) };
+}
+function runV2(expressions, devSet, holdoutSet) {
+  const sets = { development: prepare(expressions, devSet), holdout: prepare(expressions, holdoutSet) };
+  const methods = v2Methods(expressions), names = Object.keys(methods);
+  const rows = [], paired = [], perQuery = [], abst = [];
+  const scores = {};
+  let seed = 9001;
+  for (const [setName, qs] of Object.entries(sets)) {
+    const ans = qs.filter((q) => q.style !== "unanswerable");
+    scores[setName] = {};
+    for (const m of names) {
+      scores[setName][m] = ans.map((q) => metrics(methods[m](q.query), q.grades));
+      ans.forEach((q, i) => { if (m === V1_SHIPPED || m === V2_SHIPPED) perQuery.push(Object.assign({ set: setName, id: q.id, style: q.style, query: q.query, concept_triggered: q.concept ? 1 : 0, method: m,
+        top3: methods[m](q.query).slice(0, SHOW).map((h) => expressions[h.index].text) }, Object.fromEntries(["hit@1", "mrr", "ndcg5"].map((k) => [k, L.round(scores[setName][m][i][k], 4)])))); });
+    }
+    const subsets = { all: () => true, lexical: (q) => q.style === "lexical", paraphrase: (q) => q.style === "paraphrase", english: (q) => q.style === "english",
+      "concept table triggered": (q) => q.concept, "concept table not triggered": (q) => !q.concept };
+    for (const [subset, keep] of Object.entries(subsets)) {
+      const idx = ans.map((q, i) => (keep(q) ? i : -1)).filter((i) => i >= 0);
+      if (!idx.length) continue;
+      for (const m of names) {
+        const row = { set: setName, subset, method: m, n_queries: idx.length };
+        for (const k of V2_METRICS) {
+          const ci = L.bootstrapMean(idx.map((i) => scores[setName][m][i][k]), { seed: seed++ });
+          row[k] = L.round(ci.mean, 4); row[k + "_lo"] = L.round(ci.lo, 4); row[k + "_hi"] = L.round(ci.hi, 4);
+        }
+        rows.push(row);
+      }
+      for (const base of ["v1 BM25", V1_SHIPPED, "v2 RRF, no concept table"]) {
+        for (const k of ["ndcg5", "mrr", "recall@3"]) {
+          const diffs = idx.map((i) => scores[setName][V2_SHIPPED][i][k] - scores[setName][base][i][k]);
+          const ci = L.bootstrapMean(diffs, { seed: seed++ });
+          paired.push({ set: setName, subset, comparison: V2_SHIPPED + " minus " + base, metric: k, n_queries: idx.length,
+            mean_diff: L.round(ci.mean, 4), lo: L.round(ci.lo, 4), hi: L.round(ci.hi, 4),
+            wins: diffs.filter((d) => d > 1e-12).length, ties: diffs.filter((d) => Math.abs(d) <= 1e-12).length, losses: diffs.filter((d) => d < -1e-12).length });
+        }
+      }
+    }
+  }
+  // Threshold for v2: maximise the balanced rate (answerable with a relevant top hit + unanswerable declined) on the
+  // development set only; ties go to the lowest threshold. The constant in retrieval.js must equal the result.
+  const sweep = [];
+  let best = null;
+  for (let i = 10; i <= 80; i++) {
+    const th = i / 100;
+    const s1 = abstentionStats(sets.development, (q) => topV1(expressions, q), th), s2 = abstentionStats(sets.development, (q) => topV2(expressions, q), th);
+    // Held-out columns are a post-hoc diagnostic only; they play no part in choosing the threshold.
+    const h1 = abstentionStats(sets.holdout, (q) => topV1(expressions, q), th), h2 = abstentionStats(sets.holdout, (q) => topV2(expressions, q), th);
+    sweep.push({ threshold: th, v1_answered: L.round(s1.answered, 4), v1_answered_relevant: L.round(s1.answered_relevant_top1, 4), v1_false_answers: s1.false_answers,
+      v2_answered: L.round(s2.answered, 4), v2_answered_relevant: L.round(s2.answered_relevant_top1, 4), v2_false_answers: s2.false_answers,
+      v2_balanced: L.round(s2.balanced, 4),
+      holdout_v1_answered_relevant: L.round(h1.answered_relevant_top1, 4), holdout_v1_false_answers: h1.false_answers,
+      holdout_v2_answered_relevant: L.round(h2.answered_relevant_top1, 4), holdout_v2_false_answers: h2.false_answers, holdout_v2_balanced: L.round(h2.balanced, 4) });
+    if (!best || s2.balanced > best.balanced + 1e-12) best = { threshold: th, balanced: s2.balanced };
+  }
+  if (best.threshold !== R.V2.SIM_THRESHOLD) throw new Error("retrieval.js V2.SIM_THRESHOLD " + R.V2.SIM_THRESHOLD + " differs from the development-set choice " + best.threshold);
+  let aseed = 9901;
+  for (const [setName, qs] of Object.entries(sets)) {
+    for (const [version, top, th] of [["v1", (q) => topV1(expressions, q), R.SIM_THRESHOLD], ["v2", (q) => topV2(expressions, q), R.V2.SIM_THRESHOLD]]) {
+      const s = abstentionStats(qs, top, th), ci = bootstrapAbstention(qs, top, th, aseed++);
+      abst.push({ set: setName, version, threshold: th, answerable: s.answerable, unanswerable: s.unanswerable,
+        answered: L.round(s.answered, 4), answered_relevant_top1: L.round(s.answered_relevant_top1, 4), false_answers: s.false_answers,
+        abstain_precision: L.round(s.abstain_precision, 4), precision_lo: L.round(ci.precision_lo, 4), precision_hi: L.round(ci.precision_hi, 4),
+        abstain_recall: L.round(s.abstain_recall, 4), recall_lo: L.round(ci.recall_lo, 4), recall_hi: L.round(ci.recall_hi, 4) });
+    }
+  }
+  const unanswered = (setName) => sets[setName].filter((q) => q.style === "unanswerable").map((q) => {
+    const a = topV1(expressions, q), b = topV2(expressions, q);
+    return { set: setName, id: q.id, query: q.query, v1_confidence: a.conf, v1_answered: a.conf >= R.SIM_THRESHOLD ? 1 : 0,
+      v2_confidence: b.conf, v2_answered: b.conf >= R.V2.SIM_THRESHOLD ? 1 : 0, v2_top_text: b.index >= 0 ? expressions[b.index].text : "",
+      v2_query_tokens: R.rankV2(expressions, q.query, R.guessTopic(q.query)).query_tokens.slice(0, 12) };
+  });
+  const head = (set, m) => rows.find((r) => r.set === set && r.subset === "all" && r.method === m);
+  const summary = {
+    sets: { development: { answerable: sets.development.filter((q) => q.style !== "unanswerable").length, unanswerable: sets.development.filter((q) => q.style === "unanswerable").length, role: "used to find v1 failures, write the concept table and choose UNIGRAM_WEIGHT, RRF_K and the threshold" },
+      holdout: { answerable: sets.holdout.filter((q) => q.style !== "unanswerable").length, unanswerable: sets.holdout.filter((q) => q.style === "unanswerable").length, role: "frozen before v2 was run on it; reporting only" } },
+    v2_config: R.V2, selected_threshold: best,
+    headline: { development: { v1: head("development", V1_SHIPPED), v2: head("development", V2_SHIPPED) }, holdout: { v1: head("holdout", V1_SHIPPED), v2: head("holdout", V2_SHIPPED) } },
+    abstention: abst,
+    note: "Development-set v2 numbers are in-sample: the concept table was written from those queries. Use the held-out rows to judge v2.",
+  };
+  return { rows, paired, perQuery, sweep, abst, unanswered: unanswered("development").concat(unanswered("holdout")), summary, names };
+}
+
 function figureMethods(result) {
   const W = 760, left = 250, right = 30, top = 58, rowH = 30;
   const gridEnd = top + result.methods.length * 2 * rowH + 10, H = gridEnd + 60;
@@ -189,4 +327,4 @@ function figureThreshold(result) {
   return L.svgDoc(W, H, "Threshold sweep for abstention", body);
 }
 
-module.exports = { run, makeRankers, metrics, figureMethods, figureThreshold, METRICS };
+module.exports = { run, runV2, makeRankers, v2Methods, metrics, abstentionStats, figureMethods, figureThreshold, METRICS, V2_METRICS, V1_SHIPPED, V2_SHIPPED };

@@ -80,6 +80,45 @@
     return { days, practice_count: words.reduce((s, w) => s + w.times, 0), words };
   }
 
+  // ===================== v2 planner =====================
+  // v1 always adds the three lowest-scored items, due or not. v2 ranks seen items by a priority that
+  // combines how overdue they are and how weak the last score was, fills the lesson with due items first,
+  // then unseen items (optionally from other topics once the chosen topic is used up), and only then with
+  // early reviews of not-yet-due items, so every lesson still has wordsPerLesson words.
+  //   due:      priority = 1 + min(1, overdue_days / interval) + (1 - last_score / 100)
+  //   not due:  priority = (1 - last_score / 100) - days_until_due / interval
+  function priorityRows(db, items, todayIso, config) {
+    const intervals = (config && config.intervals) || INTERVALS;
+    return Object.keys(db.progress).map((id) => {
+      const p = db.progress[id], it = items[id - 1];
+      const interval = intervals[Math.min(p.stage || 0, intervals.length - 1)];
+      const until = daysBetween(todayIso, p.next_review);
+      const weakness = 1 - (Number(p.last_score) || 0) / 100;
+      const due = until <= 0;
+      const priority = due ? 1 + Math.min(1, -until / interval) + weakness : weakness - until / interval;
+      return { item_id: Number(id), text: it.text, last_score: p.last_score, next_review: p.next_review, due,
+        priority: Math.round(priority * 10000) / 10000 };
+    }).sort((a, b) => b.priority - a.priority || a.item_id - b.item_id);
+  }
+  // opts: { topic, maxDifficulty, n, intervals, rollover }
+  function planLessonV2(db, items, todayIso, opts) {
+    const o = opts || {};
+    const n = o.n != null ? o.n : 5, maxd = o.maxDifficulty || 2;
+    const rows = priorityRows(db, items, todayIso, o);
+    const due = rows.filter((r) => r.due).slice(0, n).map((r) => r.item_id);
+    const ids = due.slice();
+    const byLevel = (a, b) => (a.difficulty > maxd) - (b.difficulty > maxd) || a.item_id - b.item_id;
+    const unseen = items.filter((it) => it.example && !db.progress[it.item_id] && ids.indexOf(it.item_id) < 0);
+    let fresh = unseen.filter((it) => it.topic === o.topic).sort(byLevel);
+    if (o.rollover && fresh.length < n - ids.length) fresh = fresh.concat(unseen.filter((it) => it.topic !== o.topic).sort(byLevel));
+    const freshIds = fresh.slice(0, Math.max(0, n - ids.length)).map((it) => it.item_id);
+    ids.push.apply(ids, freshIds);
+    const early = rows.filter((r) => !r.due && ids.indexOf(r.item_id) < 0).slice(0, Math.max(0, n - ids.length)).map((r) => r.item_id);
+    ids.push.apply(ids, early);
+    return { ids, reasons: { due, weakest: [], early, fresh: freshIds,
+      priority: Object.fromEntries(rows.filter((r) => ids.indexOf(r.item_id) >= 0).map((r) => [r.item_id, r.priority])) } };
+  }
+
   return { INTERVALS, PASS_SCORE, MASTERED_STAGE, localIsoDate, addDaysIso, daysBetween, nextProgress,
-    recordPractice, progressRows, memoryContext, pickPracticeItem, queryHistory };
+    recordPractice, progressRows, memoryContext, pickPracticeItem, queryHistory, priorityRows, planLessonV2 };
 });

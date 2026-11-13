@@ -98,6 +98,81 @@
     return Math.round(100 * (0.6 * usage + 0.4 * avg / 100));
   }
 
+  // ===================== v2 =====================
+  // score = round(100 * word_similarity * coverage * (0.7 + 0.3 * confidence)), on v2-normalised words.
+  //  - coverage = share of target words found in the matching blocks, so a half sentence cannot pass;
+  //  - confidence scales the text score instead of adding 30 points, so an empty transcript scores 0;
+  //  - normalisation expands contractions, writes digits as words, canonicalises a fixed homophone
+  //    table and drops fillers, applied identically to target and transcript; each rule used is reported.
+  const FILLERS = ["uh", "um", "er", "erm", "ah", "hmm", "mm", "uhm"];
+  const WHOLE_CONTRACTIONS = { "can't": "can not", cannot: "can not", "won't": "will not", "shan't": "shall not",
+    "let's": "let us", "i'm": "i am", "ain't": "is not" };
+  const SUFFIXES = { re: "are", ll: "will", ve: "have", m: "am", d: "would" };
+  const IS_PRONOUNS = ["it", "that", "what", "there", "here", "he", "she", "how", "where", "who", "when", "why", "this"];
+  // Same 26 pairs as the development perturbation table (eval/scoring_eval.js); the first word is canonical.
+  const HOMOPHONE_GROUPS = [["to", "two", "too"], ["for", "four"], ["here", "hear"], ["by", "buy", "bye"], ["no", "know"],
+    ["one", "won"], ["right", "write"], ["see", "sea"], ["meet", "meat"], ["week", "weak"], ["our", "hour"], ["new", "knew"],
+    ["some", "sum"], ["way", "weigh"], ["would", "wood"], ["there", "their"], ["i", "eye"], ["be", "bee"], ["sale", "sail"],
+    ["fare", "fair"], ["tea", "tee"], ["flour", "flower"], ["whole", "hole"], ["piece", "peace"], ["plain", "plane"]];
+  const CANON = {};
+  HOMOPHONE_GROUPS.forEach((g) => g.forEach((w) => { CANON[w] = g[0]; }));
+  const ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+    "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+  const TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+  function numberWords(n) {
+    if (n < 20) return ONES[n];
+    if (n < 100) return TENS[Math.floor(n / 10)] + (n % 10 ? " " + ONES[n % 10] : "");
+    return ONES[Math.floor(n / 100)] + " hundred" + (n % 100 ? " " + numberWords(n % 100) : "");
+  }
+  function expandContraction(w) {
+    if (WHOLE_CONTRACTIONS[w]) return WHOLE_CONTRACTIONS[w];
+    let m = /^(.+)n't$/.exec(w);
+    if (m) return m[1] + " not";
+    m = /^(.+)'(re|ll|ve|m|d)$/.exec(w);
+    if (m) return m[1] + " " + SUFFIXES[m[2]];
+    m = /^(.+)'s$/.exec(w);
+    if (m && IS_PRONOUNS.indexOf(m[1]) >= 0) return m[1] + " is";
+    return null;
+  }
+  // Returns { words, notes }; notes list each rule that changed a token ("contraction", "number", "homophone", "filler").
+  function normalizeV2(text) {
+    const notes = [], seen = {};
+    const note = (rule, from, to) => { const k = rule + ":" + from; if (!seen[k]) { seen[k] = 1; notes.push({ rule, from, to }); } };
+    const out = [];
+    for (const raw of normalize(text)) {
+      const w0 = raw.replace(/^'+|'+$/g, "");
+      if (!w0) continue;
+      let parts = [w0];
+      const ex = expandContraction(w0);
+      if (ex) { note("contraction", w0, ex); parts = ex.split(" "); }
+      for (let w of parts) {
+        if (FILLERS.indexOf(w) >= 0) { note("filler", w, ""); continue; }
+        if (/^\d+$/.test(w) && Number(w) < 1000) { const t = numberWords(Number(w)); note("number", w, t); out.push.apply(out, t.split(" ").map((x) => CANON[x] || x)); continue; }
+        if (CANON[w] && CANON[w] !== w) { note("homophone", w, CANON[w]); w = CANON[w]; }
+        out.push(w);
+      }
+    }
+    return { words: out, notes };
+  }
+  function pronounceScoreV2(target, heard, confidence) {
+    const t = normalizeV2(target), h = normalizeV2(heard);
+    if (!t.words.length) return FAIL + "目标句子为空";
+    const c = clampConfidence(confidence);
+    const ratio = seqRatio(t.words, h.words);
+    const missed = missedWords(t.words, h.words);
+    const coverage = 1 - missed.length / t.words.length;
+    const factor = TEXT_WEIGHT + CONFIDENCE_WEIGHT * c;
+    const score = Math.round(100 * ratio * coverage * factor);
+    const v1 = pronounceScore(target, heard, confidence);
+    const r4 = (x) => Math.round(x * 10000) / 10000;
+    return { score, missed, heard: heard == null ? "" : String(heard), version: "v2",
+      breakdown: { word_similarity: r4(ratio), coverage: r4(coverage), confidence: c, confidence_factor: r4(factor),
+        formula: "100 × similarity × coverage × (0.7 + 0.3 × confidence)", normalization: t.notes.concat(h.notes.filter((n) => !t.notes.some((m) => m.rule === n.rule && m.from === n.from))),
+        v1_score: typeof v1 === "object" ? v1.score : null } };
+  }
+  const SCORERS = { v1: pronounceScore, v2: pronounceScoreV2 };
+
   return { FAIL, TEXT_WEIGHT, CONFIDENCE_WEIGHT, normalize, matchingBlocks, seqRatio, missedWords,
-    clampConfidence, pronounceScore, containsPhrase, conversationScore };
+    clampConfidence, pronounceScore, containsPhrase, conversationScore,
+    FILLERS, HOMOPHONE_GROUPS, numberWords, expandContraction, normalizeV2, pronounceScoreV2, SCORERS };
 });
