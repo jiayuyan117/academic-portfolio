@@ -1,0 +1,13 @@
+model,2026,2027,2028
+Naive (last value),47.936047,47.936047,47.936047
+Drift (mean annual change),52.595087,57.254128,61.913169
+"Linear trend, last 3 years",56.523168,64.715622,72.908075
+"Logit trend, last 3 years",57.049188,65.244283,72.626021
+"S-curve, fitted ceiling",51.871086,54.238355,55.517158
+"Gompertz, fitted ceiling",55.404791,61.200816,65.909797
+"S-curve, ceiling 50%",47.947977,49.069991,49.58383
+"S-curve, ceiling 70%",56.631149,61.652613,64.955961
+"S-curve, ceiling 100%",61.860526,71.756694,79.918636
+Combination of data-fitted models,55.212058,61.349769,66.740263
+"S-curve, ceiling 48% (profile-set low)",46.546361,47.378267,47.736773
+"S-curve, ceiling 81% (profile-set high)",59.117167,66.162906,71.311861

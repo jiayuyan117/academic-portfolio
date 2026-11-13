@@ -2,7 +2,7 @@
 
 **ARMA/ARIMA selection, residual diagnostics, and honest benchmark evaluation**
 
-`Python` · `statsmodels` · `fixed-origin holdout` · `fully re-executed on every run`
+`Python` · `statsmodels` · `fixed-origin holdout` · `1,461 rolling origins` · `DM / Clark–West / block bootstrap` · `interval calibration` · `fully re-executed on every run`
 
 ---
 
@@ -16,6 +16,14 @@ adequacy at lag 20.
 The point of the project is that **both halves of that sentence matter**. A 0.29%
 RMSE edge on one window with 20 points is not evidence of a usable model, and
 reporting it as such is the most common failure in student forecasting work.
+
+**The robustness study shows the edge is not reliable.** Re-estimated every 20 days and scored
+one step ahead on all 1,461 trading days from 2016 to 2021, MA(2) is only 0.023%
+better than zero on RMSE. Its block-bootstrap 95% interval is 0.9964–1.0029 and the
+Diebold–Mariano *p* is 0.89. A plain prevailing-mean forecast does better (out-of-sample
+R² 0.32%). On the volatility side, constant-variance 95% intervals cover 93.8% and
+cluster their misses (Christoffersen *p* = 0.003). EWMA scaling with an empirical
+quantile reaches 95.1% coverage and passes both coverage tests.
 
 ## Research question
 
@@ -67,13 +75,42 @@ remaining structure and clear volatility clustering — not a final specificatio
 
 ![Price forecasts](results/q5_price_forecast.png)
 
+## Robustness: does the verdict survive 1,461 origins?
+
+`robustness.py` repeats the comparison as one-step-ahead forecasts on an expanding
+window, refitted every 20 trading days, with training-only BIC selection nested in
+every refit (836 fits, all converged). Each forecast for day *t* uses data up to
+*t*−1 only, and a unit test checks this.
+
+| One-step, 2016-01-04 to 2021-12-31 | RMSE ratio vs zero | Bootstrap 95% CI | OOS R² | DM *p* |
+| --- | ---: | ---: | ---: | ---: |
+| Prevailing mean | 0.99840 | 0.9964–1.0000 | 0.32% | 0.085 |
+| AR(1) | 0.99905 | 0.9969–1.0007 | 0.19% | 0.334 |
+| **MA(2)** (= BIC choice at all 73 refits) | **0.99977** | **0.9964–1.0029** | **0.05%** | **0.888** |
+| ARMA(2,1) | 1.00089 | 0.9959–1.0073 | −0.18% | 0.723 |
+| Equal-weight combination | 0.99958 | 0.9963–1.0028 | 0.08% | 0.786 |
+
+- After Holm adjustment across seven models, no forecast beats zero at 5%. Clark–West
+  (for nested models) detects only a small drift, with *p* = 0.008 for the prevailing mean.
+- MA(2) direction accuracy is 50.6% (Pesaran–Timmermann *p* = 0.63).
+- MA(2) gains in the calmest volatility tercile (RMSE ratio 0.9970) and loses in the
+  most volatile (1.0011). By year it wins in 4 of 6 years.
+- Results are stable to refit frequency (5/20/60 days), a rolling 750-day window and
+  bootstrap block length (5/20/50).
+- A block bootstrap of the original 20-day window gives a 95% interval of 0.978–1.014
+  for the RMSE ratio.
+- 95% interval coverage: constant variance 93.8%, EWMA 93.4%, EWMA + empirical
+  quantile (FHS) 95.1%. Only FHS passes both Kupiec (*p* = 0.80) and Christoffersen (*p* = 0.74).
+
+![Cumulative squared-error gain](results/robustness/cumulative_sse_gain.png)
+
 ## What I would do differently with more time
 
-Pre-register an expanding-window evaluation over several non-overlapping origins,
-nest model selection inside the training folds, verify the vendor and dividend
-adjustment of the price series, and compare conditional-variance models with
-calibrated prediction intervals. These are stated as next steps, not as results
-I am claiming.
+The robustness design was chosen after seeing the original holdout, so it is a check, not a
+pre-registered test. Remaining steps are multi-step rolling evaluation, estimated
+GARCH or Student-*t* predictive densities (the pinned environment has no GARCH
+library, so EWMA uses the conventional λ = 0.94), more than one stock, and verified
+vendor and dividend adjustments. These are next steps, not results I am claiming.
 
 ## Reproduce
 
@@ -93,7 +130,17 @@ the notebook independently does not configure it. See
 ```bash
 pip install -c ../../constraints.txt -r requirements.txt
 python run_analysis.py
+python -m unittest discover -s tests -v
 ```
+
+`run_analysis.py` first runs `robustness.py`. It is single-threaded and took 3–4 minutes on an otherwise idle machine; a run on a heavily shared machine took about 4.6 hours, with identical numbers.
+It writes `results/robustness/` and stops on any failure, then runs the notebook
+verifier below. The robustness script recomputes the notebook's MA(2) holdout
+forecast and stops if it differs from `reference_results.json`. The 13 tests in `tests/` check
+for look-ahead leakage, test the statistics against closed forms and known cases, and
+recompute the committed summary from the committed forecasts. The robustness outputs
+are not part of the 252-value reference comparison. They are deterministic for a fixed
+environment (seeded bootstrap) and covered by the manifest.
 
 `run_analysis.py` is a verifier, not just a runner. It
 
@@ -133,6 +180,9 @@ Last verified run: **11 reference tables, 252 numeric values matched, 0 errors**
 - `REPORT.md` / `FIRST_READ.html` — the written report
 - `analysis.py` — the analysis as a plain module
 - `results/` — regenerated tables and figures
+- `robustness.py`, `results/robustness/` — rolling-origin evaluation, tests of
+  forecast accuracy, sensitivity, error analysis and interval calibration
+- `tests/` — unit and consistency tests for the robustness study
 - `GZMTp.csv` — the input series (2,911 daily closes)
 - `source_materials/` — the original course notebook and dataset, unmodified
 

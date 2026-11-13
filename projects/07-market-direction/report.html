@@ -1,49 +1,86 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A reproducible, course-derived study of market direction: chronological selection, rolling evaluation, ablations and block-bootstrap uncertainty.">
+<meta name="description" content="A reproducible study of next-day market direction: purged walk-forward evaluation, 25-candidate search with Reality Check and SPA tests, calibration, permutation tests and transaction-cost analysis.">
 <title>When the baseline wins | Jiayu Yan</title>
 <style>
-:root{--ink:#172d39;--teal:#16736d;--paper:#faf9f5;--line:#d5dfda}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 system-ui,sans-serif}
-main,header,footer{max-width:1120px;margin:auto;padding:32px}a{color:#12645f;text-underline-offset:4px}
-nav{display:flex;gap:24px;flex-wrap:wrap;font-size:14px}header{padding-top:32px;padding-bottom:64px}
-.eyebrow{text-transform:uppercase;letter-spacing:.15em;font-size:12px;color:var(--teal);font-weight:700;margin-top:48px}
-h1{font:normal clamp(42px,7vw,78px)/1.05 Georgia,serif;max-width:900px;margin:24px 0}
-h1 em{color:var(--teal)}.lede{font-size:22px;max-width:790px}h2{font:32px/1.2 Georgia,serif;margin-top:0}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
-.stat{padding:22px;border-top:3px solid var(--teal);background:white}.stat b{display:block;font:38px Georgia,serif}.stat span{font-size:14px}
-section{background:white;border:1px solid var(--line);padding:32px;margin-bottom:26px;border-radius:12px}
-.note{background:#eef3ef;border-left:4px solid var(--teal);padding:18px 24px}img{max-width:100%;height:auto}
-figure{margin:24px 0}figcaption,.small{font-size:14px;color:#48606b}.table{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}th{background:#eef3ef}
-code,pre{font-size:13px}pre{padding:18px;background:#eef3ef;overflow:auto}
-summary{cursor:pointer;font-weight:700;padding:12px 0}a:focus-visible,summary:focus-visible{outline:3px solid #ae793b}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.steps div{padding:16px;background:#eef3ef}
-@media(max-width:700px){main,header,footer{padding:22px}section{padding:22px}.grid,.steps{grid-template-columns:1fr}.lede{font-size:19px}}
+:root{--ink:#172d39;--muted:#48606b;--teal:#16736d;--teal-soft:#eef3ef;--gold:#ae793b;--red:#a5483f;--paper:#faf9f5;--line:#d5dfda}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+p,li,td,th,figcaption{overflow-wrap:break-word}
+a{color:#12645f;text-underline-offset:4px}a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 32px}
+header{background:linear-gradient(180deg,#eef3ef 0%,var(--paper) 100%);border-bottom:1px solid var(--line);padding:28px 0 56px}
+nav{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px}nav a{text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--teal);font-weight:700;margin:44px 0 0}
+h1{font:normal clamp(40px,8vw,76px)/1.04 Georgia,serif;margin:18px 0 22px;max-width:900px}h1 em{color:var(--teal)}
+.lede{font-size:clamp(18px,2.4vw,22px);max-width:820px;margin:0 0 10px}.byline{color:var(--muted);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-top:30px}
+.stat{padding:18px 20px;border-top:3px solid var(--teal);background:#fff;border-radius:0 0 10px 10px}
+.stat b{display:block;font:34px/1.15 Georgia,serif}.stat span{font-size:14px;color:var(--muted)}
+main{padding:36px 0 12px}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px 36px;margin:0 0 26px}
+h2{font:30px/1.2 Georgia,serif;margin:0 0 14px}h2 .n{display:inline-block;min-width:2.1em;color:var(--teal);font-size:.62em;vertical-align:.3em;letter-spacing:.08em}
+h3{font-size:18px;margin:26px 0 8px}
+.verdict{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.verdict li{padding:12px 16px 12px 44px;background:var(--teal-soft);border-radius:10px;position:relative}
+.verdict li:before{content:"";position:absolute;left:16px;top:24px;width:14px;height:3px;background:var(--teal)}
+.toc{columns:2 260px;column-gap:32px;padding-left:20px;margin:6px 0 0}.toc li{margin:2px 0}
+.note,.warn{padding:16px 20px;border-radius:10px;margin:18px 0}.note{background:var(--teal-soft);border-left:4px solid var(--teal)}
+.warn{background:#f8f1e6;border-left:4px solid var(--gold)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:8px 0 18px}
+.steps div{padding:16px;background:var(--teal-soft);border-radius:10px;font-size:15px}
+figure{margin:24px 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+img{display:block;max-width:100%;height:auto;margin:0 auto}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px}figcaption b{color:var(--ink)}
+.table{overflow-x:auto;max-width:100%;margin:14px 0;border:1px solid var(--line);border-radius:10px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td:first-child,th:first-child{text-align:left}th{background:var(--teal-soft);font-weight:700}tr:last-child td{border-bottom:0}
+.small{font-size:14px;color:var(--muted)}code{font-size:.88em;background:var(--teal-soft);padding:1px 5px;border-radius:4px}
+pre{font-size:13px;padding:16px 18px;background:var(--teal-soft);border-radius:10px;overflow-x:auto;max-width:100%}
+details{border-top:1px solid var(--line);margin-top:12px}summary{cursor:pointer;font-weight:700;padding:12px 0}
+footer{padding:12px 0 48px;font-size:14px;color:var(--muted)}
+@media(max-width:700px){.wrap{padding:0 18px}section{padding:22px 18px;border-radius:12px}h2{font-size:25px}
+table{font-size:13px}td,th{padding:8px 9px}figure{padding:8px}header{padding-bottom:40px}}
 </style></head><body>
-<header><nav aria-label="Navigation"><a href="../../index.html#project-07">Portfolio</a><a href="#method">Study design</a><a href="#results">Results</a><a href="#reproduce">Reproduce</a><a href="#credit">Authorship</a></nav>
+<header><div class="wrap"><nav aria-label="Navigation"><a href="../../index.html#project-07">Portfolio</a><a href="#finding">Finding</a><a href="#method">Design</a><a href="#results">Primary results</a><a href="#search">Multiple testing</a><a href="#embargo">Embargo</a><a href="#calibration">Calibration</a><a href="#permutation">Permutation</a><a href="#costs">Costs</a><a href="#limits">Limits</a><a href="#reproduce">Reproduce</a><a href="#credit">Authorship</a></nav>
 <p class="eyebrow">07 / Financial machine learning / Research extension of Lab 6</p>
 <h1>When the<br><em>baseline wins.</em></h1>
-<p class="lede">Can recent market returns predict tomorrow’s direction well enough to beat historical class frequency? In this small historical sample, model selection says: keep the baseline.</p>
-<p>Jiayu Yan · Undergraduate research portfolio · UCI Istanbul Stock Exchange</p>
-<div class="grid"><div class="stat"><b>216</b><span>out-of-sample trading days</span></div>
-<div class="stat"><b>0.2456</b><span>selected policy Brier score</span></div>
-<div class="stat"><b>5</b><span>chronological test blocks</span></div></div></header>
-<main><section><h2>The finding</h2>
+<p class="lede">Can recent market returns predict tomorrow’s direction well enough to beat historical class frequency?
+In this small historical sample, the locked selection keeps the baseline. Searching 25 forecasters, correcting for
+that search, adding embargo gaps, checking calibration, permuting labels and charging trading costs does not change the answer.</p>
+<p class="byline">Jiayu Yan · Undergraduate research portfolio · UCI Istanbul Stock Exchange, 2009-01-05 to 2011-02-22</p>
+<div class="stats"><div class="stat"><b>216</b><span>out-of-sample trading days in 5 walk-forward blocks</span></div>
+<div class="stat"><b>25</b><span>candidate forecasters searched against the benchmark</span></div>
+<div class="stat"><b>0.89</b><span>Hansen SPA p-value for “some candidate beats the up-rate”</span></div>
+<div class="stat"><b>0.58</b><span>deflated Sharpe of the best gross strategy (needs ≥ 0.95)</span></div></div></div></header>
+<main class="wrap">
+<section id="finding"><h2><span class="n">01</span>The finding</h2>
 <p>The historical up-rate wins the three development windows against logistic regression, a decision tree and random forests.
-The locked selection policy therefore remains a frequency estimator during subsequent rolling evaluation. Its
-accuracy is 56.94%; that figure alone is misleading because always predicting “up” achieves the same accuracy.</p>
-<p>Local logistic regression changes Brier loss by <strong>+0.001006</strong>
-relative to the up-rate benchmark, with a pointwise 95% block-bootstrap interval
-<strong>[-0.002279, +0.004296]</strong>. Lower is better.
-The return-only ablation has a small apparent gain (-0.000273), but its interval
-[-0.001266, +0.000908] crosses zero. These results do not establish either useful predictive skill or equivalence.</p>
+The locked selection policy therefore remains a frequency estimator during the later rolling evaluation, with Brier score
+<strong>0.245605</strong>. Its accuracy is 56.94%; that figure alone is misleading because always predicting “up” achieves the same accuracy.</p>
+<ul class="verdict">
+<li><strong>Primary comparison.</strong> Local logistic regression changes Brier loss by <strong>+0.001006</strong> relative to the up-rate,
+pointwise 95% block-bootstrap interval <strong>[-0.002279, +0.004296]</strong> (lower is better). The return-only ablation
+gains -0.000273, interval [-0.001266, +0.000908].</li>
+<li><strong>Searching harder does not help.</strong> 6 of 25 candidates have a lower Brier score than the benchmark; the best,
+Logistic C=0.1 · local + lagged foreign · last 252, by -0.000992. The smallest raw one-sided HAC Diebold–Mariano p-value is 0.30;
+Holm and Benjamini–Hochberg reject nothing. White’s Reality Check p = 0.95; Hansen’s SPA p = 0.89.</li>
+<li><strong>Some candidates are reliably worse.</strong> 5 tree, forest and boosting variants have block-bootstrap intervals entirely above zero.</li>
+<li><strong>No skill hidden in the details.</strong> Every model’s reliability penalty exceeds its resolution credit; label-rotation permutation p-values are Logistic C=0.1 · return only p = 0.26; Logistic C=0.1 · local p = 0.40; Logistic C=0.1 · local + lagged foreign p = 0.33.</li>
+<li><strong>No trading edge after selection.</strong> The best long/flat rule in hindsight has gross Sharpe 0.83 versus 0.46
+for buy-and-hold, but its deflated Sharpe ratio is 0.58 and it breaks even at about 28 bp per trade.</li></ul>
 <p class="note"><strong>Decision:</strong> retain the simple probabilistic benchmark for this dataset. No trading strategy,
-profitability, economic impact, external validation or admissions endorsement is claimed.</p></section>
-<section id="method"><h2>Time is part of the model</h2>
+profitability, economic impact, external validation or admissions endorsement is claimed.</p>
+<h3>Contents</h3><ol class="toc"><li><a href="#method">Study design and leakage controls</a></li><li><a href="#results">Primary locked comparison</a></li>
+<li><a href="#search">25-candidate search and multiple testing</a></li><li><a href="#embargo">Purge and embargo sensitivity</a></li>
+<li><a href="#calibration">Calibration and Brier decomposition</a></li><li><a href="#permutation">Permutation test</a></li>
+<li><a href="#costs">Transaction costs and deflated Sharpe</a></li><li><a href="#limits">Provenance and limits</a></li></ol></section>
+<section id="method"><h2><span class="n">02</span>Time is part of the model</h2>
 <div class="steps"><div><strong>01 · Develop</strong><br>First 300 usable rows. Expanding fits before validation starts 150, 200 and 250; 50 validation rows each.</div>
-<div><strong>02 · Lock</strong><br>Select the lowest mean development Brier among six candidates, including the historical prior. Do not select again on the test results.</div>
-<div><strong>03 · Walk forward</strong><br>Refit the locked model every 50 rows. Five test blocks: 50, 50, 50, 50 and 16. A one-row purge separates training and evaluation.</div></div>
+<div><strong>02 · Lock</strong><br>Select the lowest mean development Brier among six candidates, including the historical prior. Never reselect on test results.</div>
+<div><strong>03 · Walk forward</strong><br>Refit every 50 rows. Five test blocks: 50, 50, 50, 50 and 16. A one-row purge separates training labels from evaluation.</div>
+<div><strong>04 · Stress-test</strong><br>Re-run the same test days with 25 candidates, embargo gaps, calibration, permutations and costs. The lock is not revisited.</div></div>
 <p>At an origin after Istanbul close on day <em>t</em>, predict whether the ISE local-currency return on the next observed trading day is positive.
 Features are return at <em>t</em> and trailing 5/20-day return means and sample standard deviations.
 All rolling features use only the current and previous rows. StandardScaler and PCA are fitted inside each training window.
@@ -56,80 +93,73 @@ were encoded before the first numerical run, without an independent preregistrat
 foreign-market returns lagged by one dataset row, and restrict the selected policy to the latest 252 training rows.
 Lagging foreign series reduces obvious closing-time leakage; the source does not provide release timestamps or data vintages,
 so real-time availability is an assumption, not verified. These comparisons are exploratory; none replaces the locked primary policy.</p>
-<figure><img src="results/selection.png" width="1980" height="756" alt="Development Brier comparison and test block performance"><figcaption>Development selection and later test performance are separate evidence. The final test block is shorter.</figcaption></figure></section>
-<section id="results"><h2>Every comparison, including the awkward ones</h2>
+<figure><img src="results/selection.png" width="1980" height="756" alt="Development Brier comparison and test block performance"><figcaption><b>How to read:</b> left, mean development Brier for each candidate (the prior is lowest); right, test Brier per chronological block. Development selection and later test performance are separate evidence. The final test block is shorter.</figcaption></figure></section>
+<section id="results"><h2><span class="n">03</span>Primary locked comparison</h2>
 <p>Brier score is the primary proper probability loss. Log loss, accuracy and AUC are secondary.
 Pooled AUC of the refitted prior can differ from 0.5 because its probability changes between blocks;
 within every block the prior's AUC is 0.5. This is not within-block ranking skill.</p>
 <div class="table"><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
-      <th></th>
+      <th>Policy</th>
       <th>brier</th>
       <th>log_loss</th>
       <th>accuracy</th>
       <th>auc</th>
     </tr>
-    <tr>
-      <th>model</th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-    </tr>
   </thead>
   <tbody>
     <tr>
-      <th>Constant 0.5</th>
+      <td>Constant 0.5</td>
       <td>0.250000</td>
       <td>0.693147</td>
       <td>0.569444</td>
       <td>0.500000</td>
     </tr>
     <tr>
-      <th>Lagged global logistic</th>
+      <td>Lagged global logistic</td>
       <td>0.247623</td>
       <td>0.688766</td>
       <td>0.574074</td>
       <td>0.491214</td>
     </tr>
     <tr>
-      <th>Local logistic</th>
+      <td>Local logistic</td>
       <td>0.246611</td>
       <td>0.686515</td>
       <td>0.578704</td>
       <td>0.489204</td>
     </tr>
     <tr>
-      <th>PCA + logistic</th>
+      <td>PCA + logistic</td>
       <td>0.246979</td>
       <td>0.687133</td>
       <td>0.569444</td>
       <td>0.464551</td>
     </tr>
     <tr>
-      <th>Historical up-rate</th>
+      <td>Historical up-rate</td>
       <td>0.245605</td>
       <td>0.684344</td>
       <td>0.569444</td>
       <td>0.446062</td>
     </tr>
     <tr>
-      <th>Return-only logistic</th>
+      <td>Return-only logistic</td>
       <td>0.245332</td>
       <td>0.683777</td>
       <td>0.569444</td>
       <td>0.498208</td>
     </tr>
     <tr>
-      <th>Selected / trailing 252</th>
+      <td>Selected / trailing 252</td>
       <td>0.246230</td>
       <td>0.685608</td>
       <td>0.569444</td>
       <td>0.441516</td>
     </tr>
     <tr>
-      <th>Development-selected policy</th>
+      <td>Development-selected policy</td>
       <td>0.245605</td>
       <td>0.684344</td>
       <td>0.569444</td>
@@ -137,46 +167,42 @@ within every block the prior's AUC is 0.5. This is not within-block ranking skil
     </tr>
   </tbody>
 </table></div>
-<figure><img src="results/uncertainty.png" width="1800" height="864" alt="Paired Brier differences with block-bootstrap intervals, all crossing zero"><figcaption>Negative differences favour the candidate. Intervals are conditional on saved predictions, with circular moving blocks preserving short-range dependence. They do not include model-selection or training-sample uncertainty.</figcaption></figure>
+<figure><img src="results/uncertainty.png" width="1800" height="864" alt="Paired Brier differences with block-bootstrap intervals, all crossing zero"><figcaption><b>How to read:</b> dots are mean Brier differences against the up-rate; bars are pointwise 95% circular block-bootstrap intervals. Negative differences favour the candidate. Intervals are conditional on saved predictions and do not include model-selection or training-sample uncertainty.</figcaption></figure>
 <details><summary>Development scores and selection evidence</summary><div class="table"><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
-      <th></th>
+      <th>Candidate</th>
       <th>Mean Brier</th>
-    </tr>
-    <tr>
-      <th>model</th>
-      <th></th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <th>prior</th>
+      <td>prior</td>
       <td>0.248851</td>
     </tr>
     <tr>
-      <th>lr_0.1</th>
+      <td>lr_0.1</td>
       <td>0.253492</td>
     </tr>
     <tr>
-      <th>rf_2</th>
+      <td>rf_2</td>
       <td>0.254099</td>
     </tr>
     <tr>
-      <th>lr_1.0</th>
+      <td>lr_1.0</td>
       <td>0.256114</td>
     </tr>
     <tr>
-      <th>rf_4</th>
+      <td>rf_4</td>
       <td>0.256433</td>
     </tr>
     <tr>
-      <th>tree</th>
+      <td>tree</td>
       <td>0.270625</td>
     </tr>
   </tbody>
 </table></div></details>
-<details><summary>Robustness: block lengths 5, 10 and 20</summary><p>4,000 paired resamples at each block length; seed fixed. Pointwise intervals are not multiplicity-adjusted.
+<details><summary>Robustness: block lengths 5, 10 and 20</summary><p class="small">4,000 paired resamples at each block length; seed fixed. Pointwise intervals are not multiplicity-adjusted.
 Stationarity within the evaluation period is approximate. Zero-width intervals for “selected” are an identity: it selected the same prior, not certainty about future performance.</p><div class="table"><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -358,8 +384,759 @@ Stationarity within the evaluation period is approximate. Zero-width intervals f
     </tr>
   </tbody>
 </table></div></details>
-<p><a href="results/predictions.csv">Prediction-level CSV</a> · <a href="results/splits.csv">Time boundaries</a> · <a href="results/metrics.csv">Metrics</a> · <a href="results/manifest.json">Source hash &amp; environment</a></p></section>
-<section><h2>Data provenance &amp; limits</h2>
+<p class="small"><a href="results/predictions.csv">Prediction-level CSV</a> · <a href="results/splits.csv">Time boundaries</a> · <a href="results/metrics.csv">Metrics</a> · <a href="results/manifest.json">Source hash &amp; environment</a></p></section>
+<section id="search"><h2><span class="n">04</span>Searching 25 candidates, then paying for the search</h2>
+<p>Trying many forecasters and reporting the best one inflates apparent skill. The second stage therefore fits a deliberately broad universe on the same
+216 test days and the same purged expanding windows: logistic regression with C ∈ {0.01, 0.1, 1, 10} on three feature sets
+(return only, local, local + lagged foreign); depth-3 trees, depth-2 and depth-4 random forests and depth-2 gradient boosting on local and global features;
+PCA + logistic; two trailing-252 logistic variants; a constant 0.5; and the up-rate conditional on today’s sign. The benchmark is the historical up-rate.</p>
+<p>For each candidate <em>k</em> the loss differential is <code>d<sub>k,t</sub> = Brier<sub>prior,t</sub> − Brier<sub>k,t</sub></code>, so positive values favour the candidate.
+Three layers of inference are reported:</p>
+<ul><li><strong>Per-candidate:</strong> one-sided Diebold–Mariano tests with a Newey–West (Bartlett, lag 4) variance, then Holm (family-wise) and Benjamini–Hochberg (false discovery rate) adjustment across all 25.</li>
+<li><strong>White’s Reality Check:</strong> the maximum mean differential against its recentred stationary-bootstrap null.</li>
+<li><strong>Hansen’s SPA:</strong> the studentised version, which is less sensitive to poor, noisy candidates; lower, consistent and upper p-values bracket the recentring choice.</li></ul>
+<p>Both bootstraps use the Politis–Romano stationary bootstrap with mean block 10 and 4,000 draws.
+Results: 6 candidates have lower mean Brier than the benchmark, none with raw one-sided p &lt; 0.05 (minimum 0.30).
+Holm and BH rejections: 0 and 0.
+Reality Check p = <strong>0.951</strong>; SPA p (lower / consistent / upper) =
+<strong>0.675 / 0.885 / 0.923</strong>.</p>
+<figure><img src="results/figures/universe.png" width="1600" height="1312" alt="Forest plot of 25 candidate Brier differences; none is reliably better than the up-rate and five are reliably worse"><figcaption><b>How to read:</b> one row per candidate, sorted by mean difference. Bars crossing the dashed zero line are indistinguishable from the benchmark; red bars lie entirely on the worse side. Intervals here are pointwise; the SPA and Reality Check p-values are the search-adjusted evidence.</figcaption></figure>
+<details><summary>All 25 candidates: scores, intervals and adjusted p-values</summary><div class="table"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Candidate</th>
+      <th>Brier</th>
+      <th>Δ Brier</th>
+      <th>95% low</th>
+      <th>95% high</th>
+      <th>DM t</th>
+      <th>p (raw)</th>
+      <th>p (Holm)</th>
+      <th>q (BH)</th>
+      <th>AUC</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Logistic C=0.1 · local + lagged foreign · last 252</td>
+      <td>0.2446</td>
+      <td>-0.0010</td>
+      <td>-0.0098</td>
+      <td>0.0084</td>
+      <td>0.2151</td>
+      <td>0.4149</td>
+      <td>1</td>
+      <td>0.9991</td>
+      <td>0.5500</td>
+    </tr>
+    <tr>
+      <td>Logistic C=10.0 · return only</td>
+      <td>0.2453</td>
+      <td>-0.0003</td>
+      <td>-0.0014</td>
+      <td>0.0010</td>
+      <td>0.5094</td>
+      <td>0.3052</td>
+      <td>1</td>
+      <td>0.9991</td>
+      <td>0.5022</td>
+    </tr>
+    <tr>
+      <td>Logistic C=1.0 · return only</td>
+      <td>0.2453</td>
+      <td>-0.0003</td>
+      <td>-0.0014</td>
+      <td>0.0010</td>
+      <td>0.5099</td>
+      <td>0.3051</td>
+      <td>1</td>
+      <td>0.9991</td>
+      <td>0.5019</td>
+    </tr>
+    <tr>
+      <td>Logistic C=0.1 · return only</td>
+      <td>0.2453</td>
+      <td>-0.0003</td>
+      <td>-0.0013</td>
+      <td>0.0009</td>
+      <td>0.5139</td>
+      <td>0.3037</td>
+      <td>1</td>
+      <td>0.9991</td>
+      <td>0.4982</td>
+    </tr>
+    <tr>
+      <td>Logistic C=0.01 · return only</td>
+      <td>0.2454</td>
+      <td>-0.0002</td>
+      <td>-0.0007</td>
+      <td>0.0005</td>
+      <td>0.5272</td>
+      <td>0.2990</td>
+      <td>1</td>
+      <td>0.9991</td>
+      <td>0.4702</td>
+    </tr>
+    <tr>
+      <td>Forest d2 · local + lagged foreign</td>
+      <td>0.2455</td>
+      <td>-0.0001</td>
+      <td>-0.0058</td>
+      <td>0.0051</td>
+      <td>0.0379</td>
+      <td>0.4849</td>
+      <td>1</td>
+      <td>0.9991</td>
+      <td>0.4947</td>
+    </tr>
+    <tr>
+      <td>Up-rate given today's sign</td>
+      <td>0.2458</td>
+      <td>0.0002</td>
+      <td>-0.0005</td>
+      <td>0.0010</td>
+      <td>-0.5177</td>
+      <td>0.6977</td>
+      <td>1</td>
+      <td>0.9991</td>
+      <td>0.4581</td>
+    </tr>
+    <tr>
+      <td>Logistic C=0.01 · local</td>
+      <td>0.2459</td>
+      <td>0.0003</td>
+      <td>-0.0012</td>
+      <td>0.0018</td>
+      <td>-0.3769</td>
+      <td>0.6469</td>
+      <td>1</td>
+      <td>0.9991</td>
+      <td>0.4872</td>
+    </tr>
+    <tr>
+      <td>Logistic C=0.01 · local + lagged foreign</td>
+      <td>0.2461</td>
+      <td>0.0005</td>
+      <td>-0.0020</td>
+      <td>0.0031</td>
+      <td>-0.3385</td>
+      <td>0.6325</td>
+      <td>1</td>
+      <td>0.9991</td>
+      <td>0.4871</td>
+    </tr>
+    <tr>
+      <td>Logistic C=0.1 · local</td>
+      <td>0.2466</td>
+      <td>0.0010</td>
+      <td>-0.0023</td>
+      <td>0.0043</td>
+      <td>-0.5093</td>
+      <td>0.6947</td>
+      <td>1</td>
+      <td>0.9991</td>
+      <td>0.4892</td>
+    </tr>
+    <tr>
+      <td>PCA(2) + logistic · local</td>
+      <td>0.2470</td>
+      <td>0.0014</td>
+      <td>-0.0009</td>
+      <td>0.0038</td>
+      <td>-1.1821</td>
+      <td>0.8814</td>
+      <td>1</td>
+      <td>0.9991</td>
+      <td>0.4646</td>
+    </tr>
+    <tr>
+      <td>Logistic C=1.0 · local</td>
+      <td>0.2471</td>
+      <td>0.0015</td>
+      <td>-0.0025</td>
+      <td>0.0056</td>
+      <td>-0.6290</td>
+      <td>0.7353</td>
+      <td>1</td>
+      <td>0.9991</td>
+      <td>0.4913</td>
+    </tr>
+    <tr>
+      <td>Logistic C=0.1 · local · last 252</td>
+      <td>0.2472</td>
+      <td>0.0016</td>
+      <td>-0.0036</td>
+      <td>0.0070</td>
+      <td>-0.5699</td>
+      <td>0.7156</td>
+      <td>1</td>
+      <td>0.9991</td>
+      <td>0.4989</td>
+    </tr>
+    <tr>
+      <td>Logistic C=10.0 · local</td>
+      <td>0.2472</td>
+      <td>0.0016</td>
+      <td>-0.0025</td>
+      <td>0.0058</td>
+      <td>-0.6462</td>
+      <td>0.7409</td>
+      <td>1</td>
+      <td>0.9991</td>
+      <td>0.4909</td>
+    </tr>
+    <tr>
+      <td>Logistic C=0.1 · local + lagged foreign</td>
+      <td>0.2476</td>
+      <td>0.0020</td>
+      <td>-0.0029</td>
+      <td>0.0073</td>
+      <td>-0.6859</td>
+      <td>0.7536</td>
+      <td>1</td>
+      <td>0.9991</td>
+      <td>0.4912</td>
+    </tr>
+    <tr>
+      <td>Forest d4 · local + lagged foreign</td>
+      <td>0.2481</td>
+      <td>0.0025</td>
+      <td>-0.0050</td>
+      <td>0.0092</td>
+      <td>-0.7107</td>
+      <td>0.7614</td>
+      <td>1</td>
+      <td>0.9991</td>
+      <td>0.4725</td>
+    </tr>
+    <tr>
+      <td>Logistic C=1.0 · local + lagged foreign</td>
+      <td>0.2482</td>
+      <td>0.0026</td>
+      <td>-0.0034</td>
+      <td>0.0093</td>
+      <td>-0.7020</td>
+      <td>0.7587</td>
+      <td>1</td>
+      <td>0.9991</td>
+      <td>0.5039</td>
+    </tr>
+    <tr>
+      <td>Logistic C=10.0 · local + lagged foreign</td>
+      <td>0.2483</td>
+      <td>0.0027</td>
+      <td>-0.0036</td>
+      <td>0.0098</td>
+      <td>-0.6951</td>
+      <td>0.7565</td>
+      <td>1</td>
+      <td>0.9991</td>
+      <td>0.5061</td>
+    </tr>
+    <tr>
+      <td>Constant 0.5</td>
+      <td>0.2500</td>
+      <td>0.0044</td>
+      <td>-0.0054</td>
+      <td>0.0146</td>
+      <td>-0.8975</td>
+      <td>0.8153</td>
+      <td>1</td>
+      <td>0.9991</td>
+      <td>0.5000</td>
+    </tr>
+    <tr>
+      <td>Forest d2 · local</td>
+      <td>0.2502</td>
+      <td>0.0046</td>
+      <td>0.0008</td>
+      <td>0.0085</td>
+      <td>-2.0972</td>
+      <td>0.9820</td>
+      <td>1</td>
+      <td>0.9991</td>
+      <td>0.4406</td>
+    </tr>
+    <tr>
+      <td>Forest d4 · local</td>
+      <td>0.2521</td>
+      <td>0.0065</td>
+      <td>0.0011</td>
+      <td>0.0123</td>
+      <td>-2.1271</td>
+      <td>0.9833</td>
+      <td>1</td>
+      <td>0.9991</td>
+      <td>0.4500</td>
+    </tr>
+    <tr>
+      <td>Tree d3 · local + lagged foreign</td>
+      <td>0.2557</td>
+      <td>0.0101</td>
+      <td>-0.0044</td>
+      <td>0.0239</td>
+      <td>-1.3734</td>
+      <td>0.9152</td>
+      <td>1</td>
+      <td>0.9991</td>
+      <td>0.4834</td>
+    </tr>
+    <tr>
+      <td>Boosting d2 · local + lagged foreign</td>
+      <td>0.2628</td>
+      <td>0.0172</td>
+      <td>0.0047</td>
+      <td>0.0295</td>
+      <td>-2.4655</td>
+      <td>0.9932</td>
+      <td>1</td>
+      <td>0.9991</td>
+      <td>0.4582</td>
+    </tr>
+    <tr>
+      <td>Tree d3 · local</td>
+      <td>0.2714</td>
+      <td>0.0258</td>
+      <td>0.0095</td>
+      <td>0.0441</td>
+      <td>-3.0922</td>
+      <td>0.9990</td>
+      <td>1</td>
+      <td>0.9991</td>
+      <td>0.4269</td>
+    </tr>
+    <tr>
+      <td>Boosting d2 · local</td>
+      <td>0.2726</td>
+      <td>0.0270</td>
+      <td>0.0109</td>
+      <td>0.0450</td>
+      <td>-3.1136</td>
+      <td>0.9991</td>
+      <td>1</td>
+      <td>0.9991</td>
+      <td>0.4085</td>
+    </tr>
+  </tbody>
+</table></div></details></section>
+<section id="embargo"><h2><span class="n">05</span>Purge and embargo sensitivity</h2>
+<p>The label for origin <em>t</em> is the return on <em>t</em>+1, so the last training row before a test block shares its target day with the first test origin.
+The primary design purges that row. Trailing 20-day features also overlap across the boundary, so an additional embargo drops 5 or 20 more rows before each block.
+For comparison, “No purge” keeps the boundary row. First-fold training sizes: 300, 299, 294 and 279 rows.</p>
+<div class="table"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>setting</th>
+      <th>Candidate</th>
+      <th>No purge</th>
+      <th>Purge 1 (primary)</th>
+      <th>Purge 1 + embargo 5</th>
+      <th>Purge 1 + embargo 20</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th></th>
+      <td>Logistic C=0.1 · local + lagged foreign</td>
+      <td>+1.89 [-3.06, +7.19]</td>
+      <td>+2.02 [-2.91, +7.34]</td>
+      <td>+1.75 [-3.17, +7.14]</td>
+      <td>+0.91 [-4.09, +6.21]</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Logistic C=0.1 · local</td>
+      <td>+1.01 [-2.26, +4.28]</td>
+      <td>+1.01 [-2.28, +4.30]</td>
+      <td>+0.99 [-2.33, +4.31]</td>
+      <td>+0.32 [-2.98, +3.58]</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Logistic C=0.1 · return only</td>
+      <td>-0.27 [-1.22, +0.85]</td>
+      <td>-0.27 [-1.27, +0.91]</td>
+      <td>-0.25 [-1.18, +0.87]</td>
+      <td>-0.51 [-1.64, +0.68]</td>
+    </tr>
+    <tr>
+      <th></th>
+      <td>Forest d4 · local</td>
+      <td>+7.59 [+1.78, +13.73]</td>
+      <td>+6.52 [+1.12, +12.32]</td>
+      <td>+6.27 [+0.29, +12.89]</td>
+      <td>+3.81 [-1.26, +9.49]</td>
+    </tr>
+  </tbody>
+</table></div>
+<p class="small">Cells are Brier difference versus the up-rate fitted under the same gap, × 1000, with pointwise 95% circular-block intervals (block 10).
+No candidate changes sign across the four settings. In this sample, leakage through the boundary is not what keeps the models near the benchmark.</p></section>
+<section id="calibration"><h2><span class="n">06</span>Calibration and Brier decomposition</h2>
+<p>A Brier score can hide two different failures: probabilities that are miscalibrated and probabilities that do not separate up days from down days.
+The Murphy decomposition on five equal-count bins writes Brier = reliability − resolution + uncertainty (+ a small within-bin residual).
+For every model shown, reliability (the miscalibration penalty) exceeds resolution (the separation credit), so none improves on the uncertainty term
+of 0.2452. That term uses the test-period up-rate and is not itself an attainable forecast.</p>
+<figure><img src="results/figures/calibration.png" width="1760" height="704" alt="Reliability diagram and Murphy decomposition; forecast probabilities cluster near the base rate"><figcaption><b>How to read:</b> left, points on the dotted diagonal would be perfectly calibrated; 90% of these forecasts lie between 0.52 and 0.63. Right, red bars are penalties and teal bars credits, both × 1000.</figcaption></figure>
+<div class="table"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Model</th>
+      <th>Brier</th>
+      <th>Reliability</th>
+      <th>Resolution</th>
+      <th>ECE</th>
+      <th>Forecast SD</th>
+      <th>Recal. slope</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Historical up-rate (benchmark)</td>
+      <td>0.2456</td>
+      <td>0.0047</td>
+      <td>0.0044</td>
+      <td>0.0638</td>
+      <td>0.0042</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>Up-rate given today's sign</td>
+      <td>0.2458</td>
+      <td>0.0035</td>
+      <td>0.0031</td>
+      <td>0.0474</td>
+      <td>0.0071</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>Logistic C=0.1 · return only</td>
+      <td>0.2453</td>
+      <td>0.0016</td>
+      <td>0.0014</td>
+      <td>0.0356</td>
+      <td>0.0086</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>Logistic C=0.1 · local</td>
+      <td>0.2466</td>
+      <td>0.0079</td>
+      <td>0.0053</td>
+      <td>0.0721</td>
+      <td>0.0356</td>
+      <td>-0.0245</td>
+    </tr>
+    <tr>
+      <td>Logistic C=0.1 · local + lagged foreign</td>
+      <td>0.2476</td>
+      <td>0.0036</td>
+      <td>0.0010</td>
+      <td>0.0572</td>
+      <td>0.0469</td>
+      <td>-0.0380</td>
+    </tr>
+    <tr>
+      <td>Forest d4 · local</td>
+      <td>0.2521</td>
+      <td>0.0140</td>
+      <td>0.0075</td>
+      <td>0.1037</td>
+      <td>0.0467</td>
+      <td>-1.1008</td>
+    </tr>
+    <tr>
+      <td>Boosting d2 · local</td>
+      <td>0.2726</td>
+      <td>0.0323</td>
+      <td>0.0069</td>
+      <td>0.1548</td>
+      <td>0.1063</td>
+      <td>-0.6889</td>
+    </tr>
+  </tbody>
+</table></div>
+<p class="small">Recalibration slope is the coefficient of an unpenalised logistic fit of the outcome on logit(probability); 1 is ideal, 0 means forecast variation carries no information,
+negative means it points the wrong way. It is omitted (—) where the forecast standard deviation is below 0.01, because the slope is then driven by a few distinct values.</p></section>
+<section id="permutation"><h2><span class="n">07</span>Permutation test: refit on scrambled labels</h2>
+<p>A bootstrap of saved losses treats the fitted models as fixed. The permutation test instead asks whether the whole pipeline, including refitting,
+would do as well when the link between features and labels is broken. In each of 500 draws, every training window’s labels are
+rotated by a random offset of at least 20 rows and the logistic models are refitted; test features and test labels are untouched.
+Rotation preserves the base rate (so the benchmark is unchanged) and the autocorrelation of the label series.
+The p-value is the share of draws, with the usual +1 correction, whose Brier difference is at least as favourable as the real one.</p>
+<figure><img src="results/figures/nulls.png" width="1760" height="672" alt="SPA bootstrap null distribution and label-rotation permutation null distributions with observed statistics inside the bulk"><figcaption><b>How to read:</b> left, the SPA null of the best studentised gain with the observed value in red; right, permutation nulls of the Brier difference (× 1000) with observed values dashed. Observed values inside the bulk mean the real labels give no detectable advantage.</figcaption></figure>
+<div class="table"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>observed_delta_brier</th>
+      <th>null_mean</th>
+      <th>null_q05</th>
+      <th>null_q95</th>
+      <th>p_value</th>
+      <th>draws</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Logistic C=0.1 · return only</td>
+      <td>-0.00027</td>
+      <td>0.00049</td>
+      <td>-0.00123</td>
+      <td>0.00258</td>
+      <td>0.25749</td>
+      <td>500</td>
+    </tr>
+    <tr>
+      <td>Logistic C=0.1 · local</td>
+      <td>0.00101</td>
+      <td>0.00182</td>
+      <td>-0.00272</td>
+      <td>0.00668</td>
+      <td>0.39920</td>
+      <td>500</td>
+    </tr>
+    <tr>
+      <td>Logistic C=0.1 · local + lagged foreign</td>
+      <td>0.00202</td>
+      <td>0.00379</td>
+      <td>-0.00246</td>
+      <td>0.01052</td>
+      <td>0.32535</td>
+      <td>500</td>
+    </tr>
+  </tbody>
+</table></div>
+<p class="small">Under rotation the refitted logistic models are usually worse than the benchmark (null means above zero), which shows the cost of fitting noise.
+The real-label models do somewhat better than their nulls, but not by enough to separate from them (Logistic C=0.1 · return only p = 0.26; Logistic C=0.1 · local p = 0.40; Logistic C=0.1 · local + lagged foreign p = 0.33).</p></section>
+<section id="costs"><h2><span class="n">08</span>Transaction costs and the deflated Sharpe ratio</h2>
+<p>A probability forecast becomes a trading rule by going long when <em>p</em> &gt; 0.5 (long/flat) or long/short around 0.5. Positions are taken at the origin close,
+held for the next return and charged a one-way cost per unit change in position, starting flat. Because the selected prior’s probability exceeds 0.5 in every block,
+it is identical to buy-and-hold: gross annualised return 10.3%, Sharpe 0.46, maximum drawdown -12.6% over 216 days.</p>
+<div class="table"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Strategy</th>
+      <th>Cost (bp)</th>
+      <th>Ann. return</th>
+      <th>Ann. Sharpe</th>
+      <th>Max drawdown</th>
+      <th>Trades</th>
+      <th>PSR vs 0</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Buy and hold (selected prior)</td>
+      <td>0</td>
+      <td>0.103</td>
+      <td>0.456</td>
+      <td>-0.126</td>
+      <td>1</td>
+      <td>0.663</td>
+    </tr>
+    <tr>
+      <td>Logistic C=0.1 · return only</td>
+      <td>0</td>
+      <td>0.103</td>
+      <td>0.456</td>
+      <td>-0.126</td>
+      <td>1</td>
+      <td>0.663</td>
+    </tr>
+    <tr>
+      <td>Logistic C=0.1 · local</td>
+      <td>0</td>
+      <td>0.136</td>
+      <td>0.606</td>
+      <td>-0.126</td>
+      <td>3</td>
+      <td>0.711</td>
+    </tr>
+    <tr>
+      <td>Logistic C=0.1 · local + lagged foreign · last 252</td>
+      <td>0</td>
+      <td>0.177</td>
+      <td>0.830</td>
+      <td>-0.126</td>
+      <td>55</td>
+      <td>0.777</td>
+    </tr>
+    <tr>
+      <td>Buy and hold (selected prior)</td>
+      <td>10</td>
+      <td>0.102</td>
+      <td>0.451</td>
+      <td>-0.126</td>
+      <td>1</td>
+      <td>0.661</td>
+    </tr>
+    <tr>
+      <td>Logistic C=0.1 · return only</td>
+      <td>10</td>
+      <td>0.102</td>
+      <td>0.451</td>
+      <td>-0.126</td>
+      <td>1</td>
+      <td>0.661</td>
+    </tr>
+    <tr>
+      <td>Logistic C=0.1 · local</td>
+      <td>10</td>
+      <td>0.133</td>
+      <td>0.590</td>
+      <td>-0.126</td>
+      <td>3</td>
+      <td>0.706</td>
+    </tr>
+    <tr>
+      <td>Logistic C=0.1 · local + lagged foreign · last 252</td>
+      <td>10</td>
+      <td>0.113</td>
+      <td>0.530</td>
+      <td>-0.126</td>
+      <td>55</td>
+      <td>0.687</td>
+    </tr>
+    <tr>
+      <td>Buy and hold (selected prior)</td>
+      <td>25</td>
+      <td>0.100</td>
+      <td>0.443</td>
+      <td>-0.127</td>
+      <td>1</td>
+      <td>0.658</td>
+    </tr>
+    <tr>
+      <td>Logistic C=0.1 · return only</td>
+      <td>25</td>
+      <td>0.100</td>
+      <td>0.443</td>
+      <td>-0.127</td>
+      <td>1</td>
+      <td>0.658</td>
+    </tr>
+    <tr>
+      <td>Logistic C=0.1 · local</td>
+      <td>25</td>
+      <td>0.128</td>
+      <td>0.567</td>
+      <td>-0.127</td>
+      <td>3</td>
+      <td>0.699</td>
+    </tr>
+    <tr>
+      <td>Logistic C=0.1 · local + lagged foreign · last 252</td>
+      <td>25</td>
+      <td>0.016</td>
+      <td>0.077</td>
+      <td>-0.126</td>
+      <td>55</td>
+      <td>0.528</td>
+    </tr>
+  </tbody>
+</table></div>
+<p>Choosing the best of 26 rules after seeing the results is itself a search. The deflated Sharpe ratio (Bailey &amp; López de Prado, 2014) compares the winner with
+the Sharpe ratio expected from the best of 26 zero-skill rules, given the dispersion of the 26 observed Sharpe ratios, and corrects for skewness and fat tails.
+Values below 0.95 mean the winner is not distinguishable from luck at the 5% level. At zero cost the long/flat winner has deflated Sharpe 0.58;
+long/short 0.50. At 10 bp they fall to 0.41 and 0.24.</p>
+<figure><img src="results/figures/costs.png" width="1760" height="688" alt="Annualised Sharpe versus trading cost and wealth curves at 10 basis points"><figcaption><b>How to read:</b> left, net Sharpe falls with cost for active rules and stays flat for buy-and-hold; the red dashed line is the Sharpe expected from the luckiest of 26 skill-free rules. Right, growth of one unit at 10 bp. Costs tested: 0, 5, 10, 25, 50 bp.</figcaption></figure>
+<details><summary>Deflated Sharpe at every cost level</summary><div class="table"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Positions</th>
+      <th>Cost (bp)</th>
+      <th>Best of 26 (ex post)</th>
+      <th>Its Sharpe</th>
+      <th>Luck benchmark</th>
+      <th>Deflated Sharpe</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>long_flat</td>
+      <td>0</td>
+      <td>Logistic C=0.1 · local + lagged foreign · last 252</td>
+      <td>0.830</td>
+      <td>0.611</td>
+      <td>0.580</td>
+    </tr>
+    <tr>
+      <td>long_flat</td>
+      <td>5</td>
+      <td>Logistic C=0.1 · local + lagged foreign · last 252</td>
+      <td>0.680</td>
+      <td>0.713</td>
+      <td>0.488</td>
+    </tr>
+    <tr>
+      <td>long_flat</td>
+      <td>10</td>
+      <td>Logistic C=0.1 · local</td>
+      <td>0.590</td>
+      <td>0.829</td>
+      <td>0.413</td>
+    </tr>
+    <tr>
+      <td>long_flat</td>
+      <td>25</td>
+      <td>Logistic C=0.1 · local</td>
+      <td>0.567</td>
+      <td>1.216</td>
+      <td>0.275</td>
+    </tr>
+    <tr>
+      <td>long_flat</td>
+      <td>50</td>
+      <td>Logistic C=0.1 · local</td>
+      <td>0.528</td>
+      <td>1.894</td>
+      <td>0.104</td>
+    </tr>
+    <tr>
+      <td>long_short</td>
+      <td>0</td>
+      <td>Logistic C=0.1 · local + lagged foreign · last 252</td>
+      <td>1.109</td>
+      <td>1.116</td>
+      <td>0.497</td>
+    </tr>
+    <tr>
+      <td>long_short</td>
+      <td>5</td>
+      <td>Logistic C=0.1 · local + lagged foreign · last 252</td>
+      <td>0.830</td>
+      <td>1.298</td>
+      <td>0.334</td>
+    </tr>
+    <tr>
+      <td>long_short</td>
+      <td>10</td>
+      <td>Logistic C=0.1 · local</td>
+      <td>0.724</td>
+      <td>1.499</td>
+      <td>0.238</td>
+    </tr>
+    <tr>
+      <td>long_short</td>
+      <td>25</td>
+      <td>Logistic C=0.1 · local</td>
+      <td>0.685</td>
+      <td>2.148</td>
+      <td>0.089</td>
+    </tr>
+    <tr>
+      <td>long_short</td>
+      <td>50</td>
+      <td>Logistic C=0.1 · local</td>
+      <td>0.620</td>
+      <td>3.210</td>
+      <td>0.009</td>
+    </tr>
+  </tbody>
+</table></div></details>
+<p class="warn"><strong>Not a strategy.</strong> Execution at the same close used to form the signal, no bid–ask spread, slippage, borrow cost or capacity limits, and simple-return compounding of
+the source’s return columns are all simplifying assumptions. 216 days give a Sharpe ratio standard error of roughly 1 in annualised units.</p></section>
+<section id="limits"><h2><span class="n">09</span>Data provenance &amp; limits</h2>
 <p>Akbilgic, O. (2013). <em>ISTANBUL STOCK EXCHANGE</em> [Dataset]. UCI Machine Learning Repository.
 <a href="https://doi.org/10.24432/C54P4J">doi:10.24432/C54P4J</a>.
 The <a href="https://archive.ics.uci.edu/dataset/247/istanbul+stock+exchange">UCI dataset page</a> states
@@ -371,27 +1148,33 @@ Nineteen warm-up rows and one final row without a next-day label are excluded, l
 The two columns named ISE are read positionally as local and USD returns; only the first is the target.
 No missing numeric observations or duplicate dates are accepted. Inputs are downloaded into an ignored cache rather than redistributed.</p>
 <p>Limitations: one market, approximately two years, only 216 test days, no modern regime,
-no corporate-action or price-feed audit, no execution model, and limited power. The final 16-day block is especially unstable.
+no corporate-action or price-feed audit, and limited power. The final 16-day block is especially unstable.
+The 25-candidate universe was defined by the author in a single pass; the SPA, Reality Check and deflated Sharpe corrections cover that universe only,
+not any unrecorded exploration. All bootstraps assume approximate stationarity of loss differentials; the permutation test covers the logistic models only.
 Additional markets and a prospective evaluation would be required before generalizing. The original paper is cited as dataset context;
 this experiment is not a reproduction of its RBF forecasting model.</p></section>
-<section id="reproduce"><h2>Reproduce and challenge the result</h2>
+<section id="reproduce"><h2><span class="n">10</span>Reproduce and challenge the result</h2>
 <p>Python 3.12.10; use an isolated environment and the project-specific pins. Run the following from this project directory:</p>
 <pre>python -m pip install -r requirements.txt
 python run.py
 python -m unittest discover -s tests -v
 python verify.py</pre>
-<p>The first run downloads the UCI workbook; later runs reuse the ignored cache. Outputs include all per-day probabilities,
-development scores, test metrics, split boundaries, uncertainty tables, figures and this report.
-Verification recomputes every saved metric, all interval endpoints and development selection, checks source SHA-256,
-and compares a fresh complete rerun against committed reference tables. The tests perturb future inputs to detect feature look-ahead.</p>
+<p>The first run downloads the UCI workbook; later runs reuse the ignored cache. <code>run.py</code> writes the primary tables, then
+<code>robustness.py</code> writes the second-stage tables and <code>render.py</code> rebuilds the figures and this page; a full run takes one to two minutes on a laptop.
+Verification recomputes every saved metric and interval, development selection, all universe scores, HAC tests, Holm/BH adjustments, Reality Check and SPA p-values,
+calibration terms, trading and deflated-Sharpe tables from saved predictions; checks the source SHA-256; and compares a fresh complete rerun against all committed tables.
+Tests perturb future inputs to detect feature look-ahead and check each statistical routine on synthetic data with known answers.</p>
+<details><summary>Second-stage output files</summary><p class="small"><a href="results/extended/universe_predictions.csv">universe_predictions.csv</a> · <a href="results/extended/universe_tests.csv">universe_tests.csv</a> · <a href="results/extended/embargo.csv">embargo.csv</a> · <a href="results/extended/calibration.csv">calibration.csv</a> · <a href="results/extended/calibration_bins.csv">calibration_bins.csv</a> · <a href="results/extended/trading.csv">trading.csv</a> · <a href="results/extended/deflated_sharpe.csv">deflated_sharpe.csv</a> · <a href="results/extended/permutation.csv">permutation.csv</a> · <a href="results/extended/null_draws.csv">null_draws.csv</a> · <a href="results/extended/summary.json">summary.json</a></p></details>
 <p><a href="https://github.com/jiayuyan117/academic-portfolio/tree/main/projects/07-market-direction">Code and reproducibility files on GitHub</a></p></section>
-<section id="credit"><h2>Course origin &amp; authorship</h2>
+<section id="credit"><h2><span class="n">11</span>Course origin &amp; authorship</h2>
 <p>This project grows out of Lab 6, “Traditional Machine Learning in Financial Data Analysis.”
 The course lab covered next-day direction classification, logistic/tree/forest models, chronological splitting, training-only scaling, K-means/PCA and five exercises, which Jiayu Yan completed.</p>
 <p>This public extension uses a new implementation and a different, openly licensed dataset.
-The extension adds development-only selection including the baseline, purged rolling evaluation,
+The first-stage extension adds development-only selection including the baseline, purged rolling evaluation,
 probability losses, feature ablations, block-bootstrap sensitivity, reproducibility tests and this English report.
-Author: Jiayu Yan / 闫佳玉. AI tools were used for coding support and English editing; the author reviewed and verified all code, results and conclusions. The original submission remains private; neither the course code nor the course dataset is included because redistribution permission was not established.</p>
+The second stage adds the 25-candidate search with Reality Check and SPA, embargo sensitivity, calibration diagnostics, the permutation test and the cost and deflated-Sharpe analysis.</p>
+<p>Author: Jiayu Yan / 闫佳玉. AI tools were used for coding support and English editing. The second-stage robustness module was written with substantial AI coding assistance;
+its numbers are generated by the scripts, recomputed by <code>verify.py</code> and covered by unit tests. The original submission remains private; neither the course code nor the course dataset is included because redistribution permission was not established.</p>
 <p>Original implementation is covered by the repository's MIT license; the source dataset remains CC BY 4.0.
 This is an undergraduate portfolio research extension, not a peer-reviewed publication.</p></section>
-</main><footer>Jiayu Yan · Evidence before complexity · <a href="../../index.html">Return to portfolio</a></footer></body></html>
+</main><footer class="wrap">Jiayu Yan · Evidence before complexity · <a href="../../index.html">Return to portfolio</a></footer></body></html>

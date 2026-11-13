@@ -194,3 +194,7 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+    # Robustness layer (extra baselines, exact origin bootstrap, ceiling profile)
+    # and the SHA-256 result manifest; run here so tools/rebuild.py needs no change.
+    import forecast_robustness
+    forecast_robustness.main()

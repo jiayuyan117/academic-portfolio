@@ -1,5 +1,5 @@
 PYTHON ?= python
-.PHONY: setup data reproduce verify smoke test
+.PHONY: setup data reproduce verify smoke test analysis
 setup:
 	$(PYTHON) -m pip install -r requirements.txt
 data:
@@ -10,5 +10,7 @@ verify:
 	$(PYTHON) run.py verify
 smoke:
 	$(PYTHON) run.py smoke
+analysis:
+	$(PYTHON) run.py analysis --full
 test:
 	$(PYTHON) run.py test

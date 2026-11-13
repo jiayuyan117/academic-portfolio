@@ -1,9 +1,11 @@
-"""Build the interactive bike-sharing visualisations and the tables behind them.
+"""Build the interactive bike-sharing visualisations, statistical layer and reports.
 
 Input  : data/hour.csv, data/day.csv  (UCI Bike Sharing Dataset, 2011-2012)
-Output : charts/*.html   four self-contained, offline Plotly figures
-         outputs/*.csv   the aggregates each figure is drawn from
-         outputs/findings.json, README.md  computed findings and report
+Output : charts/*.html   four self-contained, offline Plotly pages
+         outputs/*.csv   the aggregates and model tables behind each figure
+         figures/model_*.png, figures/forecast_*.png  statistical figures
+         outputs/findings.json, outputs/model_findings.json, outputs/manifest.json
+         README.md, FIRST_READ.html  generated from the computed findings
 
 Design notes
 ------------
@@ -15,13 +17,18 @@ Design notes
 * The calendar heatmap uses real calendar dates and the daily totals from
   day.csv, and the hourly table is independently re-aggregated to cross-check
   them. The cross-check difference is reported rather than assumed to be zero.
+* Season names follow the dates, not the UCI readme: code 1 covers
+  21 Dec - 20 Mar, so it is labelled Winter (the readme says "springer").
+* ``demand_model.run()`` adds the audit, effect estimates and backtest.
 """
 
 from __future__ import annotations
 
+import html as html_lib
 import json
 from html.parser import HTMLParser
 from pathlib import Path
+import sys
 
 import numpy as np
 import pandas as pd
@@ -33,14 +40,59 @@ DATA = ROOT / "data"
 CHARTS = ROOT / "charts"
 OUTPUTS = ROOT / "outputs"
 
-SEASONS = {1: "Spring", 2: "Summer", 3: "Fall", 4: "Winter"}
+SEASONS = {1: "Winter", 2: "Spring", 3: "Summer", 4: "Fall"}
 WEATHER = {1: "Clear", 2: "Mist/cloudy", 3: "Light rain/snow", 4: "Severe weather"}
-SEASON_ORDER = ["Spring", "Summer", "Fall", "Winter"]
+SEASON_ORDER = ["Winter", "Spring", "Summer", "Fall"]
+# Okabe-Ito colours, shared with the static model figures.
+SEASON_COLOURS = {"Winter": "#0072B2", "Spring": "#009E73", "Summer": "#E69F00",
+                  "Fall": "#D55E00"}
+INK, ACCENT = "#243c45", "#146964"
 
 # Each delivered HTML carries its own runtime and data, including the animation.
 PLOTLY_JS = True
 
 RANDOM_STATE = 42
+
+CHART_PAGES = {
+    "01_sunburst.html": (
+        "Ride composition: season, weather, time of day",
+        "Rings from the centre: season, then weather, then time-of-day period. Segment "
+        "area is the total number of rides. Hover for the share of the parent ring; click "
+        "a segment to zoom in and click the centre to zoom out. Seasons are date-based "
+        "(Winter = 21 Dec to 20 Mar).",
+        "../outputs/03_sunburst_aggregation.csv"),
+    "02_density_contour.html": (
+        "Demand in temperature-humidity space",
+        "Blue contours count how many observed hours fall in each temperature-humidity "
+        "cell; they do not measure demand. Dots are 1,200 hours sampled with seed 42: dot "
+        "size and colour show rides in that hour.",
+        "../data/hour.csv"),
+    "03_calendar_heatmap.html": (
+        "Daily ride volume on the real calendar",
+        "Rows are weekdays and columns are weeks starting Monday. Colour is rides per "
+        "day on one scale for both years; use the year buttons above the chart to switch. "
+        "Blank cells are calendar padding, not zero-ride days.",
+        "../outputs/04_daily_calendar_crosscheck.csv"),
+    "04_season_timeline.html": (
+        "Seasonal temperature against wind speed",
+        "Each dot is one hour: x is normalised temperature, y is normalised wind speed, "
+        "size is rides per hour and opacity is humidity. Use Play or the season slider. "
+        "The quietest decile is excluded and at most 1,000 hours per season are sampled "
+        "with seed 42, so this is not the full distribution.",
+        "../data/hour.csv"),
+}
+
+PAGE_STYLE = (
+    "*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}"
+    "body{margin:0;background:#f6f5f0;color:#243c45;font:16px/1.6 system-ui,sans-serif}"
+    "header,main,footer{max-width:1100px;margin:auto;padding:0 16px}"
+    "header{padding-top:18px}h1{font:700 clamp(22px,4vw,32px)/1.2 Georgia,serif;color:#14252c;"
+    "margin:.4em 0}nav{font-size:14px}a{color:#146964}a:focus-visible{outline:3px solid #146964;"
+    "outline-offset:3px}p{max-width:75ch;overflow-wrap:anywhere}"
+    "figure{margin:12px 0;background:#fff;border:1px solid #d2ddd9;border-radius:10px;padding:6px}"
+    ".chart{width:100%;height:clamp(440px,74vh,700px)}.chart.tall{height:clamp(560px,88vh,780px)}"
+    "figcaption{font-size:14px;padding:6px 8px}footer{font-size:13px;color:#536471;padding-bottom:24px}"
+)
 
 
 class _ResourceParser(HTMLParser):
@@ -67,20 +119,45 @@ def validate_offline_html(html: str) -> None:
         raise ValueError("Missing inline Plotly runtime or chart")
 
 
+def chart_page(fragment: str, filename: str) -> str:
+    """Wrap a Plotly fragment in an accessible, responsive standalone page."""
+    title, guide, data_link = CHART_PAGES.get(
+        filename, (filename, "Interactive Plotly chart.", "../outputs/findings.json"))
+    esc = html_lib.escape
+    tall = " tall" if filename == "04_season_timeline.html" else ""
+    return (
+        '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        f"<title>{esc(title)} | 04 Bike sharing | Jiayu Yan</title>"
+        f"<style>{PAGE_STYLE}</style></head><body>\n"
+        '<header><nav aria-label="Project navigation"><a href="../FIRST_READ.html">Research brief</a>'
+        ' &middot; <a href="../README.md">Methods and findings</a>'
+        f' &middot; <a href="{esc(data_link)}">Data behind this chart</a></nav>\n'
+        f"<h1>{esc(title)}</h1><p id=\"chart-guide\">{esc(guide)}</p></header>\n"
+        f'<main><figure aria-describedby="chart-guide"><div class="chart{tall}">{fragment}</div>'
+        "<figcaption>Source: UCI Bike Sharing Dataset (Capital Bikeshare, Washington D.C., "
+        "2011-2012). Keyboard and screen-reader users can use the linked table, which "
+        "holds the same values.</figcaption></figure></main>\n"
+        "<footer><p>Offline supported: this chart includes everything needed to view it "
+        "(Plotly.js and data are embedded; no network requests).</p></footer>\n"
+        "</body></html>\n")
+
+
 def write_offline_html(figure: go.Figure, filename: str) -> None:
     """One export path for every chart; no CDN or MathJax download."""
+    figure.update_layout(
+        font=dict(family="system-ui, -apple-system, Segoe UI, sans-serif", color=INK),
+        paper_bgcolor="#ffffff", plot_bgcolor="#ffffff", autosize=True, height=None)
     if not figure.layout.sliders:
-        figure.update_layout(margin_b=90)
-    html = figure.to_html(
-        include_plotlyjs=PLOTLY_JS, include_mathjax=False, full_html=True,
+        figure.update_layout(margin_b=60)
+    fragment = figure.to_html(
+        include_plotlyjs=PLOTLY_JS, include_mathjax=False, full_html=False,
+        div_id="chart-" + Path(filename).stem.replace("_", "-"),
+        default_width="100%", default_height="100%",
         auto_play=False, config={"responsive": True, "displaylogo": False})
-    html = html.replace(
-        "</body>",
-        '<p style="margin:12px 24px;font:13px sans-serif;color:#536471">'
-        'Offline supported: this chart includes everything needed to view it.</p></body>')
+    html = chart_page(fragment, filename)
     validate_offline_html(html)
     (CHARTS / filename).write_text(html, encoding="utf-8")
-
 
 def time_period(hour: int) -> str:
     """Bucket an hour-of-day into the five commuting periods used throughout."""
@@ -149,31 +226,43 @@ def sunburst_table(df: pd.DataFrame) -> pd.DataFrame:
     return table
 
 
+def _rgba(hex_colour: str, alpha: float) -> str:
+    r, g, b = (int(hex_colour[i:i + 2], 16) for i in (1, 3, 5))
+    return f"rgba({r},{g},{b},{alpha})"
+
+
 def build_sunburst(table: pd.DataFrame) -> None:
     """Three-level composition of ride volume, with explicit parent shares."""
     labels, parents, values = ["All"], [""], [int(table["rides"].sum())]
-    for season, by_season in table.groupby("season_label"):
+    colours = ["#ffffff"]
+    seasons = [s for s in SEASON_ORDER if s in set(table["season_label"])]
+    for season in seasons:
+        by_season = table[table["season_label"] == season]
+        base = SEASON_COLOURS.get(season, ACCENT)
         labels.append(season)
         parents.append("All")
         values.append(int(by_season["rides"].sum()))
+        colours.append(_rgba(base, 0.95))
         for weather, by_weather in by_season.groupby("weather_label"):
             node = f"{season} | {weather}"
             labels.append(node)
             parents.append(season)
             values.append(int(by_weather["rides"].sum()))
+            colours.append(_rgba(base, 0.65))
             for row in by_weather.itertuples():
                 labels.append(f"{node} | {row.time_period}")
                 parents.append(node)
                 values.append(int(row.rides))
+                colours.append(_rgba(base, 0.38))
 
     figure = go.Figure(go.Sunburst(
         labels=labels, parents=parents, values=values, branchvalues="total",
+        marker=dict(colors=colours, line=dict(color="#ffffff", width=1)),
         hovertemplate=("<b>%{label}</b><br>Rides: %{value:,}"
                        "<br>Share of parent: %{percentParent:.1%}<extra></extra>")))
     figure.update_layout(
-        title=("Ride composition: season &#8594; weather &#8594; time of day"
-               "<br><sub>Area and value are total rides. Click a ring to drill in.</sub>"),
-        margin=dict(t=90, l=10, r=10, b=10))
+        title="Ride composition: season &#8594; weather &#8594; time of day",
+        margin=dict(t=60, l=10, r=10, b=10))
     write_offline_html(figure, "01_sunburst.html")
 
 
@@ -188,24 +277,24 @@ def build_density_contour(df: pd.DataFrame) -> None:
     figure = go.Figure()
     figure.add_trace(go.Histogram2dContour(
         x=df["temp"], y=df["hum"], colorscale="Blues", contours_coloring="fill",
-        nbinsx=35, nbinsy=35, name="Observation density", showscale=False))
+        nbinsx=35, nbinsy=35, name="Observation density", showscale=False,
+        hovertemplate="hours in cell: %{z}<extra>Observation density</extra>"))
     figure.add_trace(go.Scatter(
         x=sample["temp"], y=sample["hum"], mode="markers",
         customdata=sample[["cnt", "season_label", "weather_label", "time_period"]],
         marker=dict(size=np.clip(np.sqrt(sample["cnt"]), 3, 28), color=sample["cnt"],
                     colorscale="Viridis", showscale=True,
-                    colorbar=dict(title="Rides/hour"), line=dict(width=0)),
+                    colorbar=dict(title="Rides/hour", thickness=12),
+                    line=dict(width=0.5, color="rgba(255,255,255,0.6)")),
         hovertemplate=("temp=%{x:.2f} &nbsp; hum=%{y:.2f}"
                        "<br>rides/hour=%{customdata[0]}"
                        "<br>%{customdata[1]} &middot; %{customdata[2]}"
                        " &middot; %{customdata[3]}<extra></extra>"),
         name="Sampled hours"))
     figure.update_layout(
-        title=("Demand in temperature-humidity space"
-               "<br><sub>Contours = how many hours fall in that cell. "
-               "Marker size and colour = rides in that hour.</sub>"),
+        title="Demand in temperature-humidity space",
         xaxis_title="Normalised temperature", yaxis_title="Normalised humidity",
-        margin=dict(t=90))
+        legend=dict(orientation="h", y=-0.18), margin=dict(t=60, l=60, r=20))
     write_offline_html(figure, "02_density_contour.html")
 
 
@@ -233,8 +322,6 @@ def daily_crosscheck(df: pd.DataFrame) -> pd.DataFrame:
         raise ValueError("Hourly/daily reconciliation has inconsistent ride totals")
     return daily.sort_values("date").reset_index(drop=True)
 
-
-
 def build_calendar_heatmap(daily: pd.DataFrame) -> None:
     """Calendar view on real dates, one selectable layer per year."""
     years = sorted(int(y) for y in daily["year"].dropna().unique())
@@ -255,25 +342,24 @@ def build_calendar_heatmap(daily: pd.DataFrame) -> None:
             block[["day_csv_cnt", "workingday", "holiday"]].astype(str)])
         figure.add_trace(go.Heatmap(
             x=weeks.strftime("%Y-%m-%d"), y=list(range(7)), z=values,
-            customdata=hover, hoverongaps=False,
+            customdata=hover, hoverongaps=False, xgap=1, ygap=1,
             hovertemplate=("%{customdata[0]}<br>rides=%{customdata[1]}"
                            "<br>workingday=%{customdata[2]}"
                            " &middot; holiday=%{customdata[3]}<extra></extra>"),
             zmin=0, zmax=float(daily["day_csv_cnt"].max()),
             visible=(year == years[0]), colorscale="YlGnBu",
-            colorbar=dict(title="Rides/day"), name=str(year)))
+            colorbar=dict(title="Rides/day", thickness=12), name=str(year)))
     figure.update_layout(
-        title=(f"Daily ride volume on the real calendar ({years[0]}-{years[-1]})"
-               "<br><sub>Rows are weekdays. Use the buttons to switch year.</sub>"),
+        title=f"Daily rides on the calendar - {years[0]}",
         xaxis=dict(type="date", title="Week starting Monday", tickangle=-60, nticks=12),
-        yaxis=dict(tickmode="array", tickvals=list(range(7)),
+        yaxis=dict(tickmode="array", tickvals=list(range(7)), autorange="reversed",
                    ticktext=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]),
-        margin=dict(t=100),
+        margin=dict(t=100, l=50, r=20),
         updatemenus=[dict(
             x=0, y=1.12, xanchor="left", yanchor="bottom", direction="right", type="buttons",
             buttons=[dict(label=str(year), method="update",
                           args=[{"visible": [y == year for y in years]},
-                                {"title": f"Daily ride volume on the real calendar - {year}"}])
+                                {"title": f"Daily rides on the calendar - {year}"}])
                      for year in years])])
     write_offline_html(figure, "03_calendar_heatmap.html")
 
@@ -296,7 +382,7 @@ def build_season_timeline(df: pd.DataFrame) -> None:
             x=block["temp"], y=block["windspeed"], mode="markers", name=season,
             marker=dict(
                 size=np.clip(4 + 24 * np.sqrt(block["cnt"] / max_rides), 4, 28),
-                sizemode="diameter", color="#1f77b4",
+                sizemode="diameter", color=SEASON_COLOURS.get(season, ACCENT),
                 opacity=0.25 + 0.65 * block["hum"]),
             customdata=block[["cnt", "hum"]],
             hovertemplate=(
@@ -307,169 +393,20 @@ def build_season_timeline(df: pd.DataFrame) -> None:
     animation = dict(frame=dict(duration=1800, redraw=True),
                      transition=dict(duration=0), fromcurrent=True)
     figure.update_layout(
-        title=("Seasonal temperature vs wind speed"
-               "<br><sub>Size = rides/hour; opacity = humidity. "
-               "Quietest decile excluded; at most 1,000 sampled hours per season.</sub>"),
-        height=750, margin=dict(t=100, b=190),
+        title="Seasonal temperature vs wind speed",
+        margin=dict(t=60, l=60, r=20, b=170),
         xaxis=dict(title="Normalised temperature", range=[0, 1], autorange=False),
         yaxis=dict(title="Normalised wind speed", range=[0, 1], autorange=False),
-        sliders=[dict(active=0, y=-0.08, currentvalue=dict(prefix="Season: "), steps=[
+        sliders=[dict(active=0, y=-0.12, currentvalue=dict(prefix="Season: "), steps=[
             dict(label=season, method="animate",
                  args=[[season], dict(mode="immediate",
                                       frame=dict(duration=0, redraw=True),
                                       transition=dict(duration=0))])
             for season in SEASON_ORDER])],
-        updatemenus=[dict(type="buttons", direction="right", x=0, y=-0.28,
+        updatemenus=[dict(type="buttons", direction="right", x=0, y=-0.34,
                          xanchor="left", yanchor="top", buttons=[
             dict(label="Play", method="animate", args=[None, animation]),
             dict(label="Pause", method="animate",
                  args=[[None], dict(mode="immediate", frame=dict(duration=0),
                                     transition=dict(duration=0))])])])
     write_offline_html(figure, "04_season_timeline.html")
-
-
-def render_readme(findings: dict) -> str:
-    """Keep the report's numbers and offline delivery contract in the pipeline."""
-    f = findings
-    periods = "\n".join(f"| {name} | {rides:,} |"
-                        for name, rides in f["rides_by_time_period"].items())
-    ratio = (f["rides_by_time_period"]["Evening peak"]
-             / f["rides_by_time_period"]["Morning peak"])
-    return f"""# Bike-Sharing Demand: Interactive Visualisation
-
-**Author: 闫佳玉 / Jiayu Yan**
-
-**Four interactive figures with explicit encodings and offline support.**
-
-`Python` · `Plotly` · `{f['hourly_rows']:,} hourly observations`
-
-## Offline charts
-
-[Sunburst](charts/01_sunburst.html) · [Density contour](charts/02_density_contour.html)
-· [Calendar heatmap](charts/03_calendar_heatmap.html)
-· [Seasonal animation](charts/04_season_timeline.html)
-
-All four HTML files embed Plotly.js and their data. After rebuilding, download
-and open any chart locally with the network disconnected; no CDN, MathJax or
-Pyecharts/ECharts assets are needed. The former Pyecharts timeline now uses Plotly
-frames with Play/Pause and a season slider. Each chart carries an offline-support
-note. Embedding the runtime increases each HTML by several MB.
-
-## Data quality and findings
-
-The UCI hourly file uses `2011/1/1`; the daily file uses `2011-01-01`.
-`parse_dates()` normalises both before joining. Unmatched dates raise an error,
-so a failed join cannot masquerade as zero reconciliation difference.
-
-| Metric | Result |
-| --- | ---: |
-| Hourly observations | {f['hourly_rows']:,} |
-| Hours with zero rides | {f['zero_count_hours']:,} |
-| Severe-weather hours | {f['severe_weather_hours']:,} |
-| Registered-user share of rides | {f['registered_share']:.1%} |
-| Busiest day | {f['busiest_day']['date']}, {f['busiest_day']['rides']:,} rides |
-| Hourly vs daily absolute difference | {f['hourly_vs_daily_abs_diff']:,} rides |
-
-Registered share is total registered rides divided by all rides, selected by
-the `Registered` label rather than row position. It is not a share of unique users.
-
-| Period | Total rides |
-| --- | ---: |
-{periods}
-
-## Visual encodings and limits
-
-1. **Sunburst:** season → weather → time of day; area/value = total rides;
-   hover = share of parent.
-2. **Density contour:** contours count observed hours; sampled markers encode
-   rides/hour by size and colour. Observation density is not demand volume.
-3. **Calendar:** daily totals on a weekday-by-week matrix, actual dates in hover,
-   year buttons and a common colour scale. Blank padding does not mean zero rides.
-4. **Seasonal animation:** temperature (x), wind speed (y), rides/hour (size),
-   humidity (opacity). Axes remain 0–1. The quietest decile is excluded and up to
-   1,000 hours per season are sampled with seed 42; it is not the full distribution.
-
-## Business meaning and next decision
-
-Registered riders account for {f['registered_share']:.1%} of recorded rides, and
-evening-peak volume is {ratio:.2f} times morning-peak volume over equal four-hour
-windows. These aggregates motivate checking evening availability and service
-reliability for regular users before expanding generic acquisition campaigns.
-They do not locate shortages or establish why people ride.
-
-Before changing fleet allocation, join station-level inventory, failed rentals
-and operating costs. Evaluate a small scheduling pilot against a comparable
-baseline using unserved-demand rate and cost per completed ride, with explicit
-weather and calendar controls. No pilot or causal evaluation has been run here.
-The {f['severe_weather_hours']} severe-weather hours are insufficient for a reliable
-severe-weather policy; 2011–2012 citywide observations also limit current transfer.
-
-## Reproduce
-
-From this project directory, in the centrally prepared Python environment:
-
-```bash
-python src/build_charts.py
-python -m unittest discover -s tests -v
-```
-
-The build rewrites all four `charts/*.html`, aggregate tables, `outputs/findings.json`
-and this README from `render_readme()`. All exports check for external script or
-stylesheet tags and the presence of the embedded Plotly runtime. Browser rendering
-with networking disabled remains the final visual acceptance check.
-
-## Provenance
-
-[UCI Bike Sharing Dataset](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset),
-Fanaee-T & Gama (2013), Washington D.C. Capital Bikeshare, 2011–2012; inputs are
-unmodified. Developed from a course visualisation assignment. AI tools were used for coding support and English editing; the author reviewed and verified all code, results and conclusions.
-"""
-
-
-def main() -> None:
-    CHARTS.mkdir(exist_ok=True)
-    OUTPUTS.mkdir(exist_ok=True)
-
-    df = load_hourly()
-    users = user_type_share(df)
-    sun = sunburst_table(df)
-    daily = daily_crosscheck(df)
-
-    users.to_csv(OUTPUTS / "02_user_type_share.csv", index=False, encoding="utf-8-sig")
-    sun.to_csv(OUTPUTS / "03_sunburst_aggregation.csv", index=False, encoding="utf-8-sig")
-    daily.to_csv(OUTPUTS / "04_daily_calendar_crosscheck.csv", index=False,
-                 encoding="utf-8-sig")
-
-    build_sunburst(sun)
-    build_density_contour(df[df["cnt"] > 0])
-    build_calendar_heatmap(daily)
-    build_season_timeline(df[df["cnt"] > 0])
-
-    peak = daily.loc[daily["day_csv_cnt"].idxmax()]
-    by_period = df.groupby("time_period")["cnt"].sum()
-    findings = {
-        "hourly_rows": int(len(df)),
-        "zero_count_hours": int((df["cnt"] == 0).sum()),
-        "severe_weather_hours": int((df["weathersit"] == 4).sum()),
-        "registered_share": round(registered_share(users), 4),
-        "hourly_vs_daily_abs_diff": int(daily["crosscheck_diff"].abs().sum()),
-        "offline_support": {"supported": True, "renderer": "Plotly",
-                            "javascript": "inline", "external_assets": []},
-        "busiest_day": {"date": peak["date"].strftime("%Y-%m-%d"),
-                        "rides": int(peak["day_csv_cnt"])},
-
-        "rides_by_time_period": {k: int(v) for k, v in by_period.items()},
-    }
-    (OUTPUTS / "findings.json").write_text(
-        json.dumps(findings, indent=2, ensure_ascii=False), encoding="utf-8")
-    (ROOT / "README.md").write_text(render_readme(findings), encoding="utf-8")
-    print(json.dumps(findings, indent=2, ensure_ascii=False))
-
-
-if __name__ == "__main__":
-    main()
-
-
-
-
-

@@ -4,7 +4,10 @@ Input  : data/PRSA_data_2010.1.1-2014.12.31.csv
 Output : figures/08_next_day_alert.png
          outputs/07_alert_metrics.csv          test-year metrics for every rule
          outputs/08_alert_test_predictions.csv one row per test day
-         outputs/alert_findings.json           every number quoted in README.md
+         outputs/alert_findings.json           headline numbers quoted in README.md
+         then runs alert_validation.py (rolling-origin, calibration, decision,
+         error-group and ablation stress tests; figures/validation/,
+         outputs/09-16_*.csv, outputs/alert_validation.json)
 
 Decision framed: at the end of day d, should an operations team issue an alert
 for day d+1 (for example, moving outdoor shifts or issuing masks)? An alert day
@@ -229,6 +232,11 @@ def main() -> None:
     }
     (OUTPUTS / "alert_findings.json").write_text(json.dumps(findings, indent=2), encoding="utf-8")
     print(json.dumps(findings, indent=2))
+
+    import alert_validation  # imported here: it imports this module
+    validation = alert_validation.main()
+    print("Validation written to outputs/alert_validation.json; pooled 2012-2014 test days:",
+          validation["pooled_test_days"])
 
 
 def figure(metrics: pd.DataFrame, sensitivity: pd.DataFrame) -> None:

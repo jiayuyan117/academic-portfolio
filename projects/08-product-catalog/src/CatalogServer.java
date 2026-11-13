@@ -5,16 +5,52 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.*;
 import java.util.concurrent.*;
+import java.util.function.LongSupplier;
 
 /** Loopback-only teaching server; deliberately not an authenticated deployment. */
 public final class CatalogServer implements AutoCloseable {
+    static final int MAX_FORM_BYTES = 8192, MAX_QUERY_CHARS = 2048;
+
+    /** Token bucket shared by all clients of this loopback server; a clock seam keeps tests deterministic. */
+    public static final class RateLimiter {
+        private final double capacity, perSecond;
+        private final LongSupplier clock;
+        private double tokens;
+        private long last;
+        public RateLimiter(int capacity, double perSecond, LongSupplier nanoClock) {
+            if (capacity < 1 || !(perSecond >= 0)) throw new IllegalArgumentException("Invalid rate limit");
+            this.capacity = capacity;
+            this.perSecond = perSecond;
+            this.clock = nanoClock;
+            this.tokens = capacity;
+            this.last = nanoClock.getAsLong();
+        }
+        public RateLimiter(int capacity, double perSecond) { this(capacity, perSecond, System::nanoTime); }
+        /** Returns 0 if a token was taken, otherwise whole seconds until one is available. */
+        public synchronized long acquire() {
+            long now = clock.getAsLong();
+            tokens = Math.min(capacity, tokens + (now - last) * perSecond / 1e9);
+            last = now;
+            if (tokens >= 1) { tokens -= 1; return 0; }
+            if (perSecond == 0) return 60;
+            return Math.max(1, (long) Math.ceil((1 - tokens) / perSecond));
+        }
+    }
+
     private final Catalog catalog;
     private final HttpServer server;
     private final ExecutorService workers = Executors.newFixedThreadPool(4);
     private final String token = UUID.randomUUID().toString();
+    private final RateLimiter limiter;
 
+    /** Default: bursts of 200 requests, refilled at 100 requests per second. */
     public CatalogServer(Catalog catalog, int port) throws IOException {
+        this(catalog, port, new RateLimiter(200, 100));
+    }
+    /** limiter == null disables rate limiting (used only by the local benchmark). */
+    public CatalogServer(Catalog catalog, int port, RateLimiter limiter) throws IOException {
         this.catalog = catalog;
+        this.limiter = limiter;
         server = HttpServer.create(new InetSocketAddress("127.0.0.1", port), 16);
         server.createContext("/", this::handle);
         server.setExecutor(workers);
@@ -24,6 +60,23 @@ public final class CatalogServer implements AutoCloseable {
     static String escape(String s) {
         return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
                 .replace("\"", "&quot;").replace("'", "&#39;");
+    }
+    /** JSON string literal; escapes quotes, backslashes, controls and HTML-significant characters. */
+    static String json(String s) {
+        StringBuilder out = new StringBuilder("\"");
+        for (char c : s.toCharArray()) {
+            switch (c) {
+                case '"' -> out.append("\\\"");
+                case '\\' -> out.append("\\\\");
+                case '\n' -> out.append("\\n");
+                default -> {
+                    if (c < 0x20 || c == '<' || c == '>' || c == '&' || c == 0x2028 || c == 0x2029)
+                        out.append(String.format(Locale.ROOT, "\\u%04x", (int) c));
+                    else out.append(c);
+                }
+            }
+        }
+        return out.append('"').toString();
     }
     static Map<String, String> form(String body) {
         Map<String, String> fields = new HashMap<>();
@@ -37,56 +90,93 @@ public final class CatalogServer implements AutoCloseable {
         }
         return fields;
     }
+    private Catalog.Page search(HttpExchange x, boolean api) {
+        String query = x.getRequestURI().getRawQuery();
+        Map<String, String> f = form(query == null ? "" : query);
+        Set<String> allowed = Set.of("q", "sort", "offset", "limit", "revision");
+        if (api && !allowed.containsAll(f.keySet())) throw new IllegalArgumentException("Unknown parameter");
+        String q = f.getOrDefault("q", ""), sort = f.getOrDefault("sort", "sku");
+        int offset = Integer.parseInt(f.getOrDefault("offset", "0"));
+        int limit = Integer.parseInt(f.getOrDefault("limit", "20"));
+        long revision = Long.parseLong(f.getOrDefault("revision", "-1"));
+        if (offset > 0 && revision < 0)
+            throw new IllegalArgumentException("Continuation requires revision");
+        return catalog.query(q, sort, offset, limit, revision);
+    }    static String toJson(Catalog.Page page) {
+        StringBuilder out = new StringBuilder("{\"revision\":").append(page.revision())
+                .append(",\"total\":").append(page.total()).append(",\"offset\":").append(page.offset())
+                .append(",\"limit\":").append(page.limit()).append(",\"items\":[");
+        for (int i = 0; i < page.items().size(); i++) {
+            Catalog.Product p = page.items().get(i);
+            if (i > 0) out.append(',');
+            out.append("{\"sku\":").append(json(p.sku())).append(",\"name\":").append(json(p.name()))
+                    .append(",\"cents\":").append(p.cents()).append(",\"price\":\"")
+                    .append(java.math.BigDecimal.valueOf(p.cents(), 2).toPlainString())
+                    .append("\",\"stock\":").append(p.stock()).append(",\"version\":").append(p.version()).append('}');
+        }
+        return out.append("]}").toString();
+    }
     private void handle(HttpExchange x) throws IOException {
+        boolean api = x.getRequestURI().getPath().startsWith("/api/");
         try {
+            long wait = limiter == null ? 0 : limiter.acquire();
+            if (wait > 0) {
+                x.getResponseHeaders().set("Retry-After", Long.toString(wait));
+                fail(x, api, 429, "Too many requests"); return;
+            }
             String host = "127.0.0.1:" + port();
             if (!host.equals(x.getRequestHeaders().getFirst("Host"))) {
-                respond(x, 403, "Use http://" + host); return;
+                fail(x, api, 403, "Use http://" + host); return;
             }
             String path = x.getRequestURI().getPath();
-            if (!Set.of("/", "/save", "/delete").contains(path)) { respond(x, 404, "Not found"); return; }
-            if (path.equals("/") && x.getRequestMethod().equals("GET")) {
-                String query = x.getRequestURI().getRawQuery();
-                if (query != null && query.length() > 2048) { respond(x, 414, "Query too long"); return; }
-                Map<String, String> f = form(query == null ? "" : query);
-                String q = f.getOrDefault("q", ""), sort = f.getOrDefault("sort", "sku");
-                int offset = Integer.parseInt(f.getOrDefault("offset", "0"));
-                int limit = Integer.parseInt(f.getOrDefault("limit", "20"));
-                long revision = Long.parseLong(f.getOrDefault("revision", "-1"));
-                if (offset > 0 && revision < 0)
-                    throw new IllegalArgumentException("Continuation requires revision");
-                respond(x, 200, page(q, sort, catalog.query(q, sort, offset, limit, revision)));
+            if (!Set.of("/", "/save", "/delete", "/api/products").contains(path)) { fail(x, api, 404, "Not found"); return; }
+            boolean read = path.equals("/") || api;
+            String rawQuery = x.getRequestURI().getRawQuery();
+            if (rawQuery != null && rawQuery.length() > MAX_QUERY_CHARS) { fail(x, api, 414, "Query too long"); return; }
+            if (read && x.getRequestMethod().equals("GET")) {
+                Catalog.Page result = search(x, api);
+                if (api) { respond(x, 200, toJson(result), "application/json"); return; }
+                Map<String, String> f = form(rawQuery == null ? "" : rawQuery);
+                respond(x, 200, page(f.getOrDefault("q", ""), f.getOrDefault("sort", "sku"), result), "text/html");
                 return;
             }
-            if (path.equals("/") || !x.getRequestMethod().equals("POST")) {
-                x.getResponseHeaders().set("Allow", path.equals("/") ? "GET" : "POST");
-                respond(x, 405, "Method not allowed"); return;
+            if (read || !x.getRequestMethod().equals("POST")) {
+                x.getResponseHeaders().set("Allow", read ? "GET" : "POST");
+                fail(x, api, 405, "Method not allowed"); return;
             }
             String origin = x.getRequestHeaders().getFirst("Origin");
-            if (origin != null && !origin.equals("http://" + host)) { respond(x, 403, "Origin rejected"); return; }
+            if (origin != null && !origin.equals("http://" + host)) { fail(x, false, 403, "Origin rejected"); return; }
             String type = x.getRequestHeaders().getFirst("Content-Type");
             if (type == null || !type.split(";")[0].trim().equalsIgnoreCase("application/x-www-form-urlencoded")) {
-                respond(x, 415, "Use form encoding"); return;
+                fail(x, false, 415, "Use form encoding"); return;
             }
-            byte[] body = x.getRequestBody().readNBytes(8193);
-            if (body.length > 8192) { respond(x, 413, "Form too large"); return; }
+            // Reject a declared oversized body before reading it; chunked bodies are capped while reading.
+            String declared = x.getRequestHeaders().getFirst("Content-Length");
+            if (declared != null && declared.matches("[0-9]{1,18}") && Long.parseLong(declared) > MAX_FORM_BYTES) {
+                fail(x, false, 413, "Form too large"); return;
+            }
+            byte[] body = x.getRequestBody().readNBytes(MAX_FORM_BYTES + 1);
+            if (body.length > MAX_FORM_BYTES) { fail(x, false, 413, "Form too large"); return; }
             Map<String, String> f = form(new String(body, StandardCharsets.UTF_8));
-            if (!token.equals(f.get("token"))) { respond(x, 403, "Form token rejected"); return; }
+            if (!token.equals(f.get("token"))) { fail(x, false, 403, "Form token rejected"); return; }
             long version = Long.parseLong(f.getOrDefault("version", ""));
             if (path.equals("/save")) catalog.save(f.get("sku"), f.get("name"), f.get("price"),
                     Integer.parseInt(f.getOrDefault("stock", "")), version);
             else catalog.delete(f.get("sku"), version);
             x.getResponseHeaders().set("Location", "/");
-            respond(x, 303, "Saved. Reload the catalog.");
+            respond(x, 303, "Saved. Reload the catalog.", "text/html");
         } catch (Catalog.Conflict e) {
-            respond(x, 409, escape(e.getMessage()) + " <a href='/'>Reload</a>");
+            fail(x, api, 409, e.getMessage());
         } catch (IllegalArgumentException e) {
-            respond(x, 400, "Invalid input. Check SKU, name, price, stock and version. <a href='/'>Reload</a>");
+            fail(x, api, 400, "Invalid input. Check SKU, name, price, stock, version and query parameters.");
         } catch (IOException e) {
-            respond(x, 503, "Storage unavailable; change not acknowledged. <a href='/'>Reload</a>");
+            fail(x, api, 503, "Storage unavailable; change not acknowledged.");
         } finally { x.close(); }
     }
-    private String hidden(String name, String value) {
+    private void fail(HttpExchange x, boolean api, int status, String message) throws IOException {
+        if (api) respond(x, status, "{\"error\":" + json(message) + ",\"status\":" + status + "}", "application/json");
+        else respond(x, status, escape(message) + (status >= 400 ? " <a href='/'>Reload</a>" : ""), "text/html");
+    }    private String hidden(String name, String value) {
         return "<input type='hidden' name='" + name + "' value='" + escape(value) + "'>";
     }
     private String fields(Catalog.Product p) {
@@ -144,13 +234,13 @@ public final class CatalogServer implements AutoCloseable {
         }
         return html.append("</html>").toString();
     }
-    private void respond(HttpExchange x, int status, String html) throws IOException {
-        x.getResponseHeaders().set("Content-Type", "text/html; charset=utf-8");
+    private void respond(HttpExchange x, int status, String text, String type) throws IOException {
+        x.getResponseHeaders().set("Content-Type", type + "; charset=utf-8");
         x.getResponseHeaders().set("Cache-Control", "no-store");
         x.getResponseHeaders().set("X-Content-Type-Options", "nosniff");
         x.getResponseHeaders().set("Content-Security-Policy",
                 "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
-        byte[] bytes = html.getBytes(StandardCharsets.UTF_8);
+        byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
         x.sendResponseHeaders(status, bytes.length);
         x.getResponseBody().write(bytes);
     }
@@ -162,6 +252,9 @@ public final class CatalogServer implements AutoCloseable {
             app.close();
             try { catalog.close(); } catch (IOException ignored) { }
         }));
-        System.out.println("Local catalog: http://127.0.0.1:" + app.port());
+        if (catalog.removedTempFiles() > 0)
+            System.out.println("Recovery: removed " + catalog.removedTempFiles() + " orphaned temporary snapshot(s)");
+        System.out.println("Local catalog: http://127.0.0.1:" + app.port()
+                + " (JSON: /api/products, format " + catalog.loadedFormat() + ")");
     }
 }

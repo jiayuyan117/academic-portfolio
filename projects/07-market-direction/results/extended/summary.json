@@ -1,0 +1,38 @@
+{
+  "candidates": 25,
+  "benchmark": "prior",
+  "test_origins": 216,
+  "bootstrap": {
+    "type": "stationary",
+    "mean_block": 10,
+    "draws": 4000,
+    "seed": 20261029
+  },
+  "best_brier_candidate": "lr0.1_glb_w252",
+  "best_delta_brier": -0.0009923748747381852,
+  "candidates_better_than_prior": 6,
+  "dm_raw_p_below_005": 0,
+  "holm_rejections_005": 0,
+  "bh_rejections_010": 0,
+  "spa_statistic": 0.5379787451876282,
+  "spa_lower": 0.675,
+  "spa_consistent": 0.88525,
+  "spa_upper": 0.92275,
+  "reality_check_statistic": 0.014584872460001574,
+  "reality_check": 0.95075,
+  "permutation_draws": 500,
+  "buy_and_hold_gross": {
+    "ann_return": 0.10319213683333335,
+    "ann_vol": 0.22630862142825556,
+    "sharpe_daily": 0.02872402103725689,
+    "sharpe_ann": 0.4559796979102158,
+    "skew": -0.15882840429289066,
+    "kurtosis": 6.444670947430176,
+    "total_return": 0.06882000599410731,
+    "max_drawdown": -0.12639297865759558,
+    "turnover": 1.0,
+    "trades": 1
+  },
+  "best_gross_long_flat": "lr0.1_glb_w252",
+  "best_gross_break_even_bps": 27.565253818181823
+}

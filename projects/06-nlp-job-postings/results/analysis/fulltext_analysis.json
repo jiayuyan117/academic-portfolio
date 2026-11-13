@@ -1,0 +1,1659 @@
+{
+  "status": "passed",
+  "evidence": "Refit from data/full with archived settings; reproduction counts compare with committed predictions",
+  "scope": "Post hoc exploratory analyses; calibration and routing thresholds use validation data only",
+  "inputs_sha256": {
+    "jobs.csv": "375125b47b086df36c7acf95ed62bba0419e0b7a34a3351ef43a2e4120c7f318",
+    "skillspan_train.csv": "ccfee3b820b806085667625a52f68f272ef96502c8d1ebac6c52d740d5886484",
+    "skillspan_test.csv": "68ffee7cd3eae8906142d199c6f460006d6541f935bdffc892303f25a0de263c"
+  },
+  "selected_c": {
+    "text": 1.0,
+    "fusion": 1.0
+  },
+  "reproduction": {
+    "text": {
+      "identical_predictions": 2944,
+      "rows": 2944
+    },
+    "fusion": {
+      "identical_predictions": 2944,
+      "rows": 2944
+    }
+  },
+  "feature_weights": {
+    "text_vocabulary": 100000,
+    "lexicon_phrases": 3762,
+    "text_top50_ngrams_that_are_lexicon_phrases": 0.084,
+    "fusion_lexicon_weight_norm_share": 0.05068328880511878,
+    "fusion_lexicon_share_of_abs_winning_score": 0.33607169942720977,
+    "fusion_predictions_changed_by_zeroing_lexicon_block": 0.20244565217391305,
+    "test_postings_with_any_lexicon_match": 0.9969429347826086,
+    "top_features": [
+      {
+        "label": "Accounting",
+        "top_ngrams": [
+          {
+            "ngram": "accounting",
+            "weight": 3.6247145363076503,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "accounts",
+            "weight": 3.3156463981645556,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "finance",
+            "weight": 3.1385350516457,
+            "in_skill_lexicon": true
+          },
+          {
+            "ngram": "payroll",
+            "weight": 2.7902090222170957,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "accountant",
+            "weight": 2.3668323626391303,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "cpa",
+            "weight": 2.106880062704399,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "ca",
+            "weight": 2.048728754702561,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "officer",
+            "weight": 1.8952068250546734,
+            "in_skill_lexicon": false
+          }
+        ]
+      },
+      {
+        "label": "Administration & Office Support",
+        "top_ngrams": [
+          {
+            "ngram": "administration",
+            "weight": 5.070772608400573,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "office",
+            "weight": 3.937586486790561,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "administrative",
+            "weight": 3.897668267481253,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "administrator",
+            "weight": 3.0582848155416515,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "reception",
+            "weight": 2.632622637101678,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "admin",
+            "weight": 1.9879232956853214,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "document",
+            "weight": 1.9210855670476612,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "diary",
+            "weight": 1.749593103711823,
+            "in_skill_lexicon": false
+          }
+        ]
+      },
+      {
+        "label": "Banking & Financial Services",
+        "top_ngrams": [
+          {
+            "ngram": "financial",
+            "weight": 2.48596438528148,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "banking",
+            "weight": 2.1273616095038745,
+            "in_skill_lexicon": true
+          },
+          {
+            "ngram": "loan",
+            "weight": 1.992173699832411,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "investment",
+            "weight": 1.9060144140285524,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "bank",
+            "weight": 1.8843055807697344,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "financial services",
+            "weight": 1.7554324290731114,
+            "in_skill_lexicon": true
+          },
+          {
+            "ngram": "mortgage",
+            "weight": 1.6481670337947094,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "lending",
+            "weight": 1.5040554310672418,
+            "in_skill_lexicon": false
+          }
+        ]
+      },
+      {
+        "label": "Call Centre & Customer Service",
+        "top_ngrams": [
+          {
+            "ngram": "centre",
+            "weight": 3.1728457057300568,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "call centre",
+            "weight": 3.0821898728631534,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "customer",
+            "weight": 2.6721176336156627,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "customer service",
+            "weight": 2.279592743049101,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "call",
+            "weight": 2.1150903025988272,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "contact centre",
+            "weight": 2.0695801806245955,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "outbound",
+            "weight": 1.9670204480718516,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "the customer",
+            "weight": 1.9409921690552427,
+            "in_skill_lexicon": false
+          }
+        ]
+      },
+      {
+        "label": "Community Services & Development",
+        "top_ngrams": [
+          {
+            "ngram": "community",
+            "weight": 1.9691749152387903,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "disability",
+            "weight": 1.7970112425744413,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "fundraising",
+            "weight": 1.5427933314999462,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "support",
+            "weight": 1.4586611573522823,
+            "in_skill_lexicon": true
+          },
+          {
+            "ngram": "worker",
+            "weight": 1.4244806411101627,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "social",
+            "weight": 1.413590801040421,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "families",
+            "weight": 1.3243144947736287,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "personal care",
+            "weight": 1.1837715778474756,
+            "in_skill_lexicon": false
+          }
+        ]
+      },
+      {
+        "label": "Construction",
+        "top_ngrams": [
+          {
+            "ngram": "construction",
+            "weight": 2.1046342782450442,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "project",
+            "weight": 1.5587500074311962,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "civil",
+            "weight": 1.4345640029644586,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "projects",
+            "weight": 1.4101760919165705,
+            "in_skill_lexicon": true
+          },
+          {
+            "ngram": "project manager",
+            "weight": 1.1726316131162604,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "site",
+            "weight": 1.1696937234937048,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "contractor",
+            "weight": 1.1191134071818054,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "builder",
+            "weight": 1.0995192996263943,
+            "in_skill_lexicon": true
+          }
+        ]
+      },
+      {
+        "label": "Education & Training",
+        "top_ngrams": [
+          {
+            "ngram": "education",
+            "weight": 1.9060351905620356,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "library",
+            "weight": 1.8776688425356416,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "learning",
+            "weight": 1.7967684228827407,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "students",
+            "weight": 1.7583940421827042,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "student",
+            "weight": 1.7087496188958804,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "children",
+            "weight": 1.623553876686078,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "teaching",
+            "weight": 1.2975887723063688,
+            "in_skill_lexicon": true
+          },
+          {
+            "ngram": "educators",
+            "weight": 1.284796504347573,
+            "in_skill_lexicon": false
+          }
+        ]
+      },
+      {
+        "label": "Government & Defence",
+        "top_ngrams": [
+          {
+            "ngram": "council",
+            "weight": 2.2165231260609617,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "gov",
+            "weight": 1.0823514570892079,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "gov au",
+            "weight": 1.0406407872598327,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "government",
+            "weight": 1.0030359768407482,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "officers",
+            "weight": 0.9646016987243077,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "department of",
+            "weight": 0.8657282236290952,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "department",
+            "weight": 0.8352350341207466,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "city",
+            "weight": 0.8208454663833898,
+            "in_skill_lexicon": false
+          }
+        ]
+      },
+      {
+        "label": "Healthcare & Medical",
+        "top_ngrams": [
+          {
+            "ngram": "medical",
+            "weight": 2.9777528662648485,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "dental",
+            "weight": 2.8886519326007227,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "pharmacy",
+            "weight": 2.379564244310384,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "patient",
+            "weight": 2.247860248321784,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "patients",
+            "weight": 2.0939949982146704,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "clinical",
+            "weight": 1.945202651361383,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "health",
+            "weight": 1.9378987472109077,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "practice",
+            "weight": 1.9346839957875894,
+            "in_skill_lexicon": false
+          }
+        ]
+      },
+      {
+        "label": "Hospitality & Tourism",
+        "top_ngrams": [
+          {
+            "ngram": "hospitality",
+            "weight": 3.246756799484331,
+            "in_skill_lexicon": true
+          },
+          {
+            "ngram": "food",
+            "weight": 2.9260805354795485,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "hotel",
+            "weight": 2.743618143085284,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "guests",
+            "weight": 2.482992648997248,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "travel",
+            "weight": 2.3415606808104963,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "kitchen",
+            "weight": 2.0398454132380217,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "guest",
+            "weight": 1.960853598359367,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "restaurant",
+            "weight": 1.8841879394247227,
+            "in_skill_lexicon": false
+          }
+        ]
+      },
+      {
+        "label": "Human Resources & Recruitment",
+        "top_ngrams": [
+          {
+            "ngram": "recruitment",
+            "weight": 3.8688519772007095,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "hr",
+            "weight": 3.5682325187953428,
+            "in_skill_lexicon": true
+          },
+          {
+            "ngram": "human",
+            "weight": 1.8832631828514446,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "human resources",
+            "weight": 1.8800211321462987,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "talent",
+            "weight": 1.729030212762685,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "recruiter",
+            "weight": 1.4652728882429513,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "recruitment consultant",
+            "weight": 1.3297076244870571,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "generalist",
+            "weight": 1.2580771611552304,
+            "in_skill_lexicon": true
+          }
+        ]
+      },
+      {
+        "label": "Information & Communication Technology",
+        "top_ngrams": [
+          {
+            "ngram": "technology",
+            "weight": 2.4073520809444164,
+            "in_skill_lexicon": true
+          },
+          {
+            "ngram": "technical",
+            "weight": 1.9445108201025083,
+            "in_skill_lexicon": true
+          },
+          {
+            "ngram": "software",
+            "weight": 1.9193849963731207,
+            "in_skill_lexicon": true
+          },
+          {
+            "ngram": "it",
+            "weight": 1.8268970797183737,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "analyst",
+            "weight": 1.8071326580955582,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "agile",
+            "weight": 1.663774136880086,
+            "in_skill_lexicon": true
+          },
+          {
+            "ngram": "sql",
+            "weight": 1.5953661001279336,
+            "in_skill_lexicon": true
+          },
+          {
+            "ngram": "user",
+            "weight": 1.5921193382013619,
+            "in_skill_lexicon": false
+          }
+        ]
+      },
+      {
+        "label": "Insurance & Superannuation",
+        "top_ngrams": [
+          {
+            "ngram": "claims",
+            "weight": 3.042081099984539,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "insurance",
+            "weight": 2.785708688174371,
+            "in_skill_lexicon": true
+          },
+          {
+            "ngram": "underwriting",
+            "weight": 1.5173664747068139,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "broking",
+            "weight": 1.1968790172568449,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "broker",
+            "weight": 1.1803406013966367,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "the insurance",
+            "weight": 0.9821536059447271,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "general insurance",
+            "weight": 0.9496415403393221,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "brokers",
+            "weight": 0.7790281136752681,
+            "in_skill_lexicon": false
+          }
+        ]
+      },
+      {
+        "label": "Manufacturing, Transport & Logistics",
+        "top_ngrams": [
+          {
+            "ngram": "warehouse",
+            "weight": 4.221660696451728,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "production",
+            "weight": 2.879963548572558,
+            "in_skill_lexicon": true
+          },
+          {
+            "ngram": "forklift",
+            "weight": 2.806095019135591,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "freight",
+            "weight": 2.6165249293739534,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "logistics",
+            "weight": 2.136106052302344,
+            "in_skill_lexicon": true
+          },
+          {
+            "ngram": "procurement",
+            "weight": 2.1220791383893722,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "manufacturing",
+            "weight": 2.076842544956951,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "warehousing",
+            "weight": 1.9204177120691064,
+            "in_skill_lexicon": false
+          }
+        ]
+      },
+      {
+        "label": "Marketing & Communications",
+        "top_ngrams": [
+          {
+            "ngram": "marketing",
+            "weight": 5.022735498908417,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "communications",
+            "weight": 2.839873642641861,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "media",
+            "weight": 2.186616863586225,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "content",
+            "weight": 2.003789154333937,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "campaigns",
+            "weight": 1.9185212422616604,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "digital",
+            "weight": 1.4907292067749003,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "brand",
+            "weight": 1.4055892993482666,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "event",
+            "weight": 1.3258128188794325,
+            "in_skill_lexicon": false
+          }
+        ]
+      },
+      {
+        "label": "Mining, Resources & Energy",
+        "top_ngrams": [
+          {
+            "ngram": "mining",
+            "weight": 1.9865955870387555,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "mine",
+            "weight": 1.4022805680049637,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "drilling",
+            "weight": 1.3343052111654177,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "underground",
+            "weight": 1.311427183947099,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "roster",
+            "weight": 0.9587815042904866,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "operators",
+            "weight": 0.9495458745265032,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "safety",
+            "weight": 0.8929741970524047,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "coal",
+            "weight": 0.8647794200776984,
+            "in_skill_lexicon": false
+          }
+        ]
+      },
+      {
+        "label": "Real Estate & Property",
+        "top_ngrams": [
+          {
+            "ngram": "property",
+            "weight": 2.9910564479398976,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "real estate",
+            "weight": 2.5048514245451416,
+            "in_skill_lexicon": true
+          },
+          {
+            "ngram": "estate",
+            "weight": 2.4676197183835993,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "real",
+            "weight": 1.7275328894030064,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "strata",
+            "weight": 1.4649016197571334,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "facilities",
+            "weight": 1.2194970058057772,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "property management",
+            "weight": 1.1999441856699744,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "inspections",
+            "weight": 1.1932826478791254,
+            "in_skill_lexicon": false
+          }
+        ]
+      },
+      {
+        "label": "Retail & Consumer Products",
+        "top_ngrams": [
+          {
+            "ngram": "retail",
+            "weight": 4.77598899255066,
+            "in_skill_lexicon": true
+          },
+          {
+            "ngram": "store",
+            "weight": 4.084605851888285,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "merchandising",
+            "weight": 2.3809527576170266,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "sales",
+            "weight": 2.1168436032028866,
+            "in_skill_lexicon": true
+          },
+          {
+            "ngram": "stores",
+            "weight": 1.8763880284559578,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "fashion",
+            "weight": 1.8422413215667839,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "stock",
+            "weight": 1.6511525834637586,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "in retail",
+            "weight": 1.507653947526944,
+            "in_skill_lexicon": false
+          }
+        ]
+      },
+      {
+        "label": "Sales",
+        "top_ngrams": [
+          {
+            "ngram": "sales",
+            "weight": 5.442272333356061,
+            "in_skill_lexicon": true
+          },
+          {
+            "ngram": "business development",
+            "weight": 2.1170812284903238,
+            "in_skill_lexicon": true
+          },
+          {
+            "ngram": "account",
+            "weight": 1.8652659703358978,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "sales experience",
+            "weight": 1.7428220365862817,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "selling",
+            "weight": 1.6827909037899822,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "sales manager",
+            "weight": 1.4890605876495935,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "new business",
+            "weight": 1.4524635192850326,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "relationships",
+            "weight": 1.3521311421405937,
+            "in_skill_lexicon": false
+          }
+        ]
+      },
+      {
+        "label": "Trades & Services",
+        "top_ngrams": [
+          {
+            "ngram": "labourer",
+            "weight": 2.8789118087062895,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "maintenance",
+            "weight": 2.3779805544638317,
+            "in_skill_lexicon": true
+          },
+          {
+            "ngram": "cleaning",
+            "weight": 2.365673308071081,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "trade",
+            "weight": 2.114981766074266,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "security",
+            "weight": 1.8833616921831766,
+            "in_skill_lexicon": true
+          },
+          {
+            "ngram": "grounds",
+            "weight": 1.831531407872507,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "workshop",
+            "weight": 1.7348898893254572,
+            "in_skill_lexicon": false
+          },
+          {
+            "ngram": "cleaner",
+            "weight": 1.616364095015472,
+            "in_skill_lexicon": false
+          }
+        ]
+      }
+    ]
+  },
+  "calibration": {
+    "model": "text TF-IDF + LinearSVC; softmax of one-vs-rest margins",
+    "temperature_fit_on": "validation split (3,052 postings)",
+    "temperature": 0.23119227112890747,
+    "test_uncalibrated_t1": {
+      "ece_15_bins": 0.5720186351769321,
+      "nll": 1.9244793217927405,
+      "brier": 0.7378322020336122,
+      "mean_confidence": 0.18545419091002432,
+      "accuracy": 0.7574728260869565,
+      "reliability": [
+        {
+          "low": 0.0,
+          "high": 0.06666666666666667,
+          "count": 5,
+          "mean_confidence": 0.06423540810274395,
+          "accuracy": 0.2
+        },
+        {
+          "low": 0.06666666666666667,
+          "high": 0.13333333333333333,
+          "count": 1055,
+          "mean_confidence": 0.10560703283727799,
+          "accuracy": 0.576303317535545
+        },
+        {
+          "low": 0.13333333333333333,
+          "high": 0.2,
+          "count": 864,
+          "mean_confidence": 0.16388785982534182,
+          "accuracy": 0.7916666666666666
+        },
+        {
+          "low": 0.2,
+          "high": 0.26666666666666666,
+          "count": 538,
+          "mean_confidence": 0.2299970145404027,
+          "accuracy": 0.879182156133829
+        },
+        {
+          "low": 0.26666666666666666,
+          "high": 0.3333333333333333,
+          "count": 255,
+          "mean_confidence": 0.2956422198401257,
+          "accuracy": 0.9647058823529412
+        },
+        {
+          "low": 0.3333333333333333,
+          "high": 0.4,
+          "count": 130,
+          "mean_confidence": 0.362522130324646,
+          "accuracy": 0.9692307692307692
+        },
+        {
+          "low": 0.4,
+          "high": 0.4666666666666667,
+          "count": 61,
+          "mean_confidence": 0.4275136254837356,
+          "accuracy": 0.9344262295081968
+        },
+        {
+          "low": 0.4666666666666667,
+          "high": 0.5333333333333333,
+          "count": 15,
+          "mean_confidence": 0.4976877548258739,
+          "accuracy": 0.9333333333333333
+        },
+        {
+          "low": 0.5333333333333333,
+          "high": 0.6,
+          "count": 9,
+          "mean_confidence": 0.5679265105858304,
+          "accuracy": 1.0
+        },
+        {
+          "low": 0.6,
+          "high": 0.6666666666666666,
+          "count": 10,
+          "mean_confidence": 0.6224366249836504,
+          "accuracy": 1.0
+        },
+        {
+          "low": 0.7333333333333333,
+          "high": 0.8,
+          "count": 2,
+          "mean_confidence": 0.753520659998353,
+          "accuracy": 1.0
+        }
+      ]
+    },
+    "test_temperature_scaled": {
+      "ece_15_bins": 0.06405020549260665,
+      "nll": 0.8971781008678967,
+      "brier": 0.3620761339545113,
+      "mean_confidence": 0.7747631784311695,
+      "accuracy": 0.7574728260869565,
+      "reliability": [
+        {
+          "low": 0.06666666666666667,
+          "high": 0.13333333333333333,
+          "count": 3,
+          "mean_confidence": 0.11633389023537581,
+          "accuracy": 0.3333333333333333
+        },
+        {
+          "low": 0.13333333333333333,
+          "high": 0.2,
+          "count": 30,
+          "mean_confidence": 0.17697246040962195,
+          "accuracy": 0.23333333333333334
+        },
+        {
+          "low": 0.2,
+          "high": 0.26666666666666666,
+          "count": 59,
+          "mean_confidence": 0.23703272163648095,
+          "accuracy": 0.3728813559322034
+        },
+        {
+          "low": 0.26666666666666666,
+          "high": 0.3333333333333333,
+          "count": 104,
+          "mean_confidence": 0.30236612620201236,
+          "accuracy": 0.3557692307692308
+        },
+        {
+          "low": 0.3333333333333333,
+          "high": 0.4,
+          "count": 122,
+          "mean_confidence": 0.3664560186196762,
+          "accuracy": 0.4344262295081967
+        },
+        {
+          "low": 0.4,
+          "high": 0.4666666666666667,
+          "count": 147,
+          "mean_confidence": 0.43275571892943226,
+          "accuracy": 0.5238095238095238
+        },
+        {
+          "low": 0.4666666666666667,
+          "high": 0.5333333333333333,
+          "count": 134,
+          "mean_confidence": 0.49998982020395627,
+          "accuracy": 0.5671641791044776
+        },
+        {
+          "low": 0.5333333333333333,
+          "high": 0.6,
+          "count": 157,
+          "mean_confidence": 0.5656245443267964,
+          "accuracy": 0.6305732484076433
+        },
+        {
+          "low": 0.6,
+          "high": 0.6666666666666666,
+          "count": 154,
+          "mean_confidence": 0.6302882692784204,
+          "accuracy": 0.6168831168831169
+        },
+        {
+          "low": 0.6666666666666666,
+          "high": 0.7333333333333333,
+          "count": 165,
+          "mean_confidence": 0.7008357141516791,
+          "accuracy": 0.7575757575757576
+        },
+        {
+          "low": 0.7333333333333333,
+          "high": 0.8,
+          "count": 155,
+          "mean_confidence": 0.7697935859684945,
+          "accuracy": 0.7870967741935484
+        },
+        {
+          "low": 0.8,
+          "high": 0.8666666666666667,
+          "count": 196,
+          "mean_confidence": 0.8378484547440825,
+          "accuracy": 0.7602040816326531
+        },
+        {
+          "low": 0.8666666666666667,
+          "high": 0.9333333333333333,
+          "count": 288,
+          "mean_confidence": 0.9055834339909548,
+          "accuracy": 0.8368055555555556
+        },
+        {
+          "low": 0.9333333333333333,
+          "high": 1.0,
+          "count": 1230,
+          "mean_confidence": 0.9826362451607207,
+          "accuracy": 0.9154471544715447
+        }
+      ]
+    },
+    "selective_routing": [
+      {
+        "target_accuracy": 0.85,
+        "threshold_from_validation": 0.5551204238572319,
+        "validation_coverage": 0.778178243774574,
+        "test_coverage": 0.7781929347826086,
+        "test_accuracy_accepted": 0.8389349628982977,
+        "test_accuracy_deferred": 0.47166921898928027
+      },
+      {
+        "target_accuracy": 0.9,
+        "threshold_from_validation": 0.7973067244931756,
+        "validation_coverage": 0.5923984272608126,
+        "test_coverage": 0.5849184782608695,
+        "test_accuracy_accepted": 0.8844367015098722,
+        "test_accuracy_deferred": 0.5785597381342062
+      },
+      {
+        "target_accuracy": 0.95,
+        "threshold_from_validation": 0.9830193518177714,
+        "validation_coverage": 0.2644167758846658,
+        "test_coverage": 0.25985054347826086,
+        "test_accuracy_accepted": 0.9516339869281045,
+        "test_accuracy_deferred": 0.6893070215695273
+      }
+    ],
+    "risk_coverage_test": {
+      "points": [
+        {
+          "coverage": 0.1,
+          "accuracy": 0.9591836734693877
+        },
+        {
+          "coverage": 0.2,
+          "accuracy": 0.966044142614601
+        },
+        {
+          "coverage": 0.3,
+          "accuracy": 0.9411098527746319
+        },
+        {
+          "coverage": 0.4,
+          "accuracy": 0.9210526315789473
+        },
+        {
+          "coverage": 0.5,
+          "accuracy": 0.904891304347826
+        },
+        {
+          "coverage": 0.6,
+          "accuracy": 0.8844847112117781
+        },
+        {
+          "coverage": 0.7,
+          "accuracy": 0.8641436196021349
+        },
+        {
+          "coverage": 0.8,
+          "accuracy": 0.8331210191082803
+        },
+        {
+          "coverage": 0.9,
+          "accuracy": 0.7992452830188679
+        },
+        {
+          "coverage": 1.0,
+          "accuracy": 0.7574728260869565
+        }
+      ],
+      "aurc": 0.10579699265530153
+    }
+  },
+  "robustness": [
+    {
+      "perturbation": "uppercase",
+      "expected_invariant": true,
+      "macro_f1": 0.7406329276415013,
+      "accuracy": 0.7574728260869565,
+      "prediction_flip_rate": 0.0,
+      "postings_text_changed": null,
+      "mean_words_after": 318.0597826086956,
+      "delta_macro_f1": 0.0
+    },
+    {
+      "perturbation": "extra_whitespace",
+      "expected_invariant": true,
+      "macro_f1": 0.7406329276415013,
+      "accuracy": 0.7574728260869565,
+      "prediction_flip_rate": 0.0,
+      "postings_text_changed": null,
+      "mean_words_after": 318.0597826086956,
+      "delta_macro_f1": 0.0
+    },
+    {
+      "perturbation": "first_256_words",
+      "expected_invariant": false,
+      "macro_f1": 0.7401825303277799,
+      "accuracy": 0.7608695652173914,
+      "prediction_flip_rate": 0.06385869565217392,
+      "postings_text_changed": null,
+      "mean_words_after": 228.55061141304347,
+      "delta_macro_f1": -0.000450397313721429
+    },
+    {
+      "perturbation": "first_128_words",
+      "expected_invariant": false,
+      "macro_f1": 0.6817949916667227,
+      "accuracy": 0.6959918478260869,
+      "prediction_flip_rate": 0.1875,
+      "postings_text_changed": null,
+      "mean_words_after": 125.8125,
+      "delta_macro_f1": -0.0588379359747786
+    },
+    {
+      "perturbation": "first_64_words",
+      "expected_invariant": false,
+      "macro_f1": 0.5777251225407489,
+      "accuracy": 0.5879755434782609,
+      "prediction_flip_rate": 0.34375,
+      "postings_text_changed": null,
+      "mean_words_after": 63.78125,
+      "delta_macro_f1": -0.16290780510075242
+    },
+    {
+      "perturbation": "drop_10_pct",
+      "expected_invariant": false,
+      "macro_f1": 0.7444795809798167,
+      "accuracy": 0.7605298913043478,
+      "prediction_flip_rate": 0.05638586956521739,
+      "postings_text_changed": null,
+      "mean_words_after": 286.36277173913044,
+      "delta_macro_f1": 0.0038466533383153534
+    },
+    {
+      "perturbation": "drop_30_pct",
+      "expected_invariant": false,
+      "macro_f1": 0.7220465877131365,
+      "accuracy": 0.7398097826086957,
+      "prediction_flip_rate": 0.10529891304347826,
+      "postings_text_changed": null,
+      "mean_words_after": 222.71433423913044,
+      "delta_macro_f1": -0.018586339928364892
+    },
+    {
+      "perturbation": "remove_employer_name",
+      "expected_invariant": false,
+      "macro_f1": 0.7361045918324572,
+      "accuracy": 0.7550951086956522,
+      "prediction_flip_rate": 0.007133152173913043,
+      "postings_text_changed": 1075,
+      "mean_words_after": 316.67391304347825,
+      "delta_macro_f1": -0.004528335809044104
+    },
+    {
+      "perturbation": "remove_lexicon_phrases",
+      "expected_invariant": false,
+      "macro_f1": 0.6940924533326034,
+      "accuracy": 0.7150135869565217,
+      "prediction_flip_rate": 0.11175271739130435,
+      "postings_text_changed": 2935,
+      "mean_words_after": 295.20278532608694,
+      "delta_macro_f1": -0.04654047430889796
+    }
+  ],
+  "unperturbed_macro_f1": 0.7406329276415013,
+  "grouped_cv_stability": {
+    "design": "StratifiedGroupKFold(5, shuffle, seed 42) over all 21,663 postings; employer groups never cross folds; C fixed at archived validation choice",
+    "folds": [
+      {
+        "fold": 0,
+        "held_out_postings": 4906,
+        "held_out_employers": 1664,
+        "text_macro_f1": 0.7555785604612414,
+        "fusion_macro_f1": 0.745557942241765,
+        "delta_fusion_minus_text": -0.010020618219476418
+      },
+      {
+        "fold": 1,
+        "held_out_postings": 4189,
+        "held_out_employers": 1849,
+        "text_macro_f1": 0.7478270364480724,
+        "fusion_macro_f1": 0.7341780223359992,
+        "delta_fusion_minus_text": -0.013649014112073199
+      },
+      {
+        "fold": 2,
+        "held_out_postings": 4190,
+        "held_out_employers": 1858,
+        "text_macro_f1": 0.7417113366355472,
+        "fusion_macro_f1": 0.7199286413523422,
+        "delta_fusion_minus_text": -0.021782695283204978
+      },
+      {
+        "fold": 3,
+        "held_out_postings": 4189,
+        "held_out_employers": 1858,
+        "text_macro_f1": 0.7271298681468493,
+        "fusion_macro_f1": 0.7119827796724164,
+        "delta_fusion_minus_text": -0.015147088474432913
+      },
+      {
+        "fold": 4,
+        "held_out_postings": 4189,
+        "held_out_employers": 1852,
+        "text_macro_f1": 0.7316384104531266,
+        "fusion_macro_f1": 0.7242098461568336,
+        "delta_fusion_minus_text": -0.0074285642962930165
+      }
+    ],
+    "text_macro_f1_mean": 0.7407770424289675,
+    "text_macro_f1_sd": 0.011612710898730335,
+    "fusion_macro_f1_mean": 0.7271714463518713,
+    "fusion_macro_f1_sd": 0.013029583968861665,
+    "delta_mean": -0.013605596077096105,
+    "delta_sd": 0.005482946817725611,
+    "folds_with_delta_at_least_0_02": 0,
+    "folds_with_positive_delta": 0
+  },
+  "classification_cases": [
+    {
+      "id": "0274232f41768f6ef4d978fe645f54d11726e0c6a7afce1a7373e81d068aaea8",
+      "true": "Call Centre & Customer Service",
+      "text_predicted": "Administration & Office Support",
+      "fusion_predicted": "Administration & Office Support",
+      "calibrated_confidence": 0.9836113261933579,
+      "excerpt_first_45_words": "Permanent part time role \u2013 32 hours per week worked across Noarlunga and Marion Monday, Wednesday, Thursday and Friday availability is required Excellent for a quick learner who has exceptional customer service skills and is able to adapt to a new environment This role will",
+      "ngrams_pushing_toward_prediction": [
+        "administrative",
+        "administration",
+        "reception",
+        "hearing",
+        "office",
+        "support"
+      ],
+      "selection_rule": "highest-confidence text error within one of the three most frequent confusions"
+    },
+    {
+      "id": "91c663b79782747968e2f5d472506730986f907f3c9da5e70537b2734337a206",
+      "true": "Call Centre & Customer Service",
+      "text_predicted": "Sales",
+      "fusion_predicted": "Sales",
+      "calibrated_confidence": 0.9752119665392923,
+      "excerpt_first_45_words": "For many years, this global designer, developer and supplier of mechanical power transmission systems and motor control electronics has been the clear leader in its\u2019 space. It offers its customers, that cover a vast array of industries, a broad spectrum of integrated solutions that includes:",
+      "ngrams_pushing_toward_prediction": [
+        "sales",
+        "internal sales",
+        "sales experience",
+        "sales representative",
+        "your sales",
+        "with existing"
+      ],
+      "selection_rule": "highest-confidence text error within one of the three most frequent confusions"
+    },
+    {
+      "id": "3a92eb591030c428ca26921c7ee2fe986bdbc0ab9f70ae655c7f3df512f80242",
+      "true": "Trades & Services",
+      "text_predicted": "Manufacturing, Transport & Logistics",
+      "fusion_predicted": "Manufacturing, Transport & Logistics",
+      "calibrated_confidence": 0.9877168845952531,
+      "excerpt_first_45_words": "CoreStaff is part of the CGH Group, one of Australia\u2019s leading providers of outsourced recruitment and human resources consulting solutions. As an employer of choice, CoreStaff employs staff in the Mining and Resources, Energy, Construction, Maintenance and Shutdowns, Manufacturing and Engineering, Transport and Logistics, Warehousing",
+      "ngrams_pushing_toward_prediction": [
+        "forklift",
+        "manufacturing",
+        "warehousing",
+        "logistics",
+        "transport",
+        "afternoon"
+      ],
+      "selection_rule": "highest-confidence text error within one of the three most frequent confusions"
+    }
+  ],
+  "span_cases": [
+    {
+      "channel": "skill",
+      "error_type": "gold_missed",
+      "sentence_id": "test:33",
+      "tokens": [
+        "*",
+        "\u2022",
+        "Working",
+        "proficiency",
+        "in",
+        "developmental",
+        "toolsets"
+      ],
+      "gold": [
+        [
+          5,
+          7
+        ]
+      ],
+      "prediction": []
+    },
+    {
+      "channel": "skill",
+      "error_type": "boundary_too_short",
+      "sentence_id": "test:39",
+      "tokens": [
+        "*",
+        "\u2022",
+        "Competent",
+        "with",
+        "developing",
+        "multithreaded",
+        "scalable",
+        "concurrent",
+        "applications",
+        "."
+      ],
+      "gold": [
+        [
+          4,
+          9
+        ]
+      ],
+      "prediction": [
+        [
+          5,
+          7
+        ],
+        [
+          8,
+          9
+        ]
+      ]
+    },
+    {
+      "channel": "skill",
+      "error_type": "spurious",
+      "sentence_id": "test:188",
+      "tokens": [
+        "We",
+        "will",
+        "also",
+        "establish",
+        "common",
+        "demand",
+        "for",
+        "services",
+        "and",
+        "provide",
+        "managed",
+        "services",
+        "for",
+        "applications",
+        "across",
+        "the",
+        "estate",
+        "."
+      ],
+      "gold": [],
+      "prediction": [
+        [
+          4,
+          6
+        ],
+        [
+          10,
+          12
+        ]
+      ]
+    },
+    {
+      "channel": "skill",
+      "error_type": "boundary_too_long",
+      "sentence_id": "test:518",
+      "tokens": [
+        "Identify",
+        "problems",
+        "run",
+        "experiments",
+        "and",
+        "deploy",
+        "promising",
+        "solutions",
+        "to",
+        "production",
+        "."
+      ],
+      "gold": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "prediction": [
+        [
+          0,
+          4
+        ],
+        [
+          6,
+          8
+        ]
+      ]
+    },
+    {
+      "channel": "knowledge",
+      "error_type": "spurious",
+      "sentence_id": "test:1",
+      "tokens": [
+        "Full",
+        "Stack",
+        "Software",
+        "Engineer",
+        "-",
+        "Java",
+        "/",
+        "JavaScript"
+      ],
+      "gold": [],
+      "prediction": [
+        [
+          7,
+          8
+        ]
+      ]
+    },
+    {
+      "channel": "knowledge",
+      "error_type": "boundary_too_short",
+      "sentence_id": "test:31",
+      "tokens": [
+        "*",
+        "\u2022",
+        "Advanced",
+        "knowledge",
+        "of",
+        "application",
+        "data",
+        "and",
+        "infrastructure",
+        "architecture",
+        "disciplines"
+      ],
+      "gold": [
+        [
+          5,
+          11
+        ]
+      ],
+      "prediction": [
+        [
+          5,
+          7
+        ],
+        [
+          8,
+          10
+        ]
+      ]
+    },
+    {
+      "channel": "knowledge",
+      "error_type": "gold_missed",
+      "sentence_id": "test:103",
+      "tokens": [
+        "Industry:",
+        "Financial",
+        "Technology",
+        "SaaS",
+        "wealthtech"
+      ],
+      "gold": [
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "prediction": [
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "channel": "knowledge",
+      "error_type": "boundary_too_long",
+      "sentence_id": "test:130",
+      "tokens": [
+        "Enhance",
+        "and",
+        "maintain",
+        "CI",
+        "infrastructure",
+        "pipelines",
+        "and",
+        "Azure",
+        "PaaS",
+        "environments"
+      ],
+      "gold": [
+        [
+          3,
+          4
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "prediction": [
+        [
+          3,
+          6
+        ]
+      ]
+    }
+  ],
+  "case_licenses": "SEEK excerpts: CC0 1.0 publisher declaration; SkillSpan tokens: CC BY 4.0, Zhang et al. (2022)"
+}

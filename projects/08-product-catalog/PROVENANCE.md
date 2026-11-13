@@ -25,8 +25,16 @@ All sample inputs in tests and documentation were created for this exercise.
 They do not represent collected users, sales or inventory records. Test evidence
 and its limits are recorded in README.md, separately from hosting status.
 
+The 2026-11-12 upgrade (checksummed CATALOG-2 snapshots, crash-recovery and
+process-kill tests, lock-free reads, rate limiting, JSON endpoint, randomized model
+tests and the local benchmark) is also new code written for this project; it was
+developed with AI coding support and reviewed by the author. Benchmark figures in
+`results/benchmark.json` were measured on the author's machine, not taken from any
+external source.
+
 ## 技术与署名边界
 
 教材提供的是选题背景，不是可任意转载的源码授权。当前采用新写的 JDK HTTP
 服务和文件快照，不宣称复刻 JSP/Servlet/JDBC 或 SSH 技术栈。
+2026-11-12 的升级（校验和快照、崩溃恢复与并发测试、限流、JSON 接口和本机基准）同样为新写代码，基准数据为本机实测。
 作者：闫佳玉。AI 工具用于编程辅助与英文润色；全部代码、结果与结论均经作者本人审核与验证。

@@ -1,0 +1,31 @@
+ratio,rule,cost_per_day
+1,Climatology (base rate),0.4879459980713597
+1,Climatology (month),0.5313404050144648
+1,Persistence (baseline),0.3423336547733848
+1,"Logistic, PM level only",0.3442622950819672
+1,"Logistic, today's data",0.23529411764705882
+1,Logistic + perfect weather forecast,0.16297010607521698
+2,Climatology (base rate),0.4879459980713597
+2,Climatology (month),0.5139826422372228
+2,Persistence (baseline),0.4956605593056895
+2,"Logistic, PM level only",0.41947926711668276
+2,"Logistic, today's data",0.31436837029893927
+2,Logistic + perfect weather forecast,0.2304725168756027
+3,Climatology (base rate),0.4879459980713597
+3,Climatology (month),0.5130183220829315
+3,Persistence (baseline),0.4879459980713597
+3,"Logistic, PM level only",0.43490838958534234
+3,"Logistic, today's data",0.36258437801350046
+3,Logistic + perfect weather forecast,0.26422372227579555
+5,Climatology (base rate),0.4879459980713597
+5,Climatology (month),0.5380906460945034
+5,Persistence (baseline),0.4879459980713597
+5,"Logistic, PM level only",0.43876567020250723
+5,"Logistic, today's data",0.4127290260366442
+5,Logistic + perfect weather forecast,0.3191899710703954
+10,Climatology (base rate),0.4879459980713597
+10,Climatology (month),0.4879459980713597
+10,Persistence (baseline),0.4879459980713597
+10,"Logistic, PM level only",0.46383799421407906
+10,"Logistic, today's data",0.43683702989392476
+10,Logistic + perfect weather forecast,0.3510125361620058

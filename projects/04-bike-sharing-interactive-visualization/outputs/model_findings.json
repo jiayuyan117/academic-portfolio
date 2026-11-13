@@ -1,0 +1,514 @@
+{
+  "audit": {
+    "hard_checks": {
+      "casual_plus_registered_equals_cnt": true,
+      "unique_date_hour": true,
+      "normalised_weather_in_0_1": true,
+      "calendar_fields_agree_between_files": {
+        "season": 0,
+        "yr": 0,
+        "mnth": 0,
+        "holiday": 0,
+        "weekday": 0,
+        "workingday": 0
+      },
+      "workingday_rule_holds": true
+    },
+    "hourly_rows": 17379,
+    "expected_hours": 17544,
+    "missing_hours": 165,
+    "days_with_missing_hours": 76,
+    "missing_hours_03_to_05": 82,
+    "dst_spring_forward_hours_missing": 2,
+    "largest_gaps": {
+      "2012-10-29": 23,
+      "2011-01-27": 16,
+      "2012-10-30": 13
+    },
+    "zero_count_hours": 0,
+    "humidity_zero_hours": 22,
+    "humidity_zero_dates": [
+      "2011-03-10"
+    ],
+    "windspeed_zero_hours": 2180,
+    "severe_weather_hours": 3,
+    "season_codes": {
+      "Winter": {
+        "uci_code": 1,
+        "months": [
+          1,
+          2,
+          3,
+          12
+        ]
+      },
+      "Spring": {
+        "uci_code": 2,
+        "months": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "Summer": {
+        "uci_code": 3,
+        "months": [
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "Fall": {
+        "uci_code": 4,
+        "months": [
+          9,
+          10,
+          11,
+          12
+        ]
+      }
+    }
+  },
+  "effects": {
+    "diagnostics": {
+      "rows": 17379,
+      "parameters": 69,
+      "week_clusters": 106,
+      "pearson_dispersion": 12.859057488724291,
+      "pseudo_r2_deviance": 0.9229692083498113,
+      "pearson_residual_acf_lag1h": 0.6720528695917084,
+      "pearson_residual_acf_lag24h": 0.2770549853877223,
+      "rain_se_week_over_day_cluster": 1.176834035449308
+    },
+    "rate_ratios": [
+      {
+        "effect": "Mist/cloudy vs clear",
+        "riders": "all",
+        "rate_ratio": 0.9468,
+        "ci_low": 0.9288,
+        "ci_high": 0.9651,
+        "p_value": 0.0
+      },
+      {
+        "effect": "Mist/cloudy vs clear",
+        "riders": "casual",
+        "rate_ratio": 0.9489,
+        "ci_low": 0.915,
+        "ci_high": 0.984,
+        "p_value": 0.0047
+      },
+      {
+        "effect": "Mist/cloudy vs clear",
+        "riders": "registered",
+        "rate_ratio": 0.9463,
+        "ci_low": 0.9283,
+        "ci_high": 0.9648,
+        "p_value": 0.0
+      },
+      {
+        "effect": "Mist/cloudy vs clear",
+        "riders": "casual / registered",
+        "rate_ratio": 1.0027,
+        "ci_low": 0.9675,
+        "ci_high": 1.0392,
+        "p_value": 0.8835
+      },
+      {
+        "effect": "Rain/snow vs clear",
+        "riders": "all",
+        "rate_ratio": 0.6115,
+        "ci_low": 0.5666,
+        "ci_high": 0.6599,
+        "p_value": 0.0
+      },
+      {
+        "effect": "Rain/snow vs clear",
+        "riders": "casual",
+        "rate_ratio": 0.5604,
+        "ci_low": 0.49,
+        "ci_high": 0.6409,
+        "p_value": 0.0
+      },
+      {
+        "effect": "Rain/snow vs clear",
+        "riders": "registered",
+        "rate_ratio": 0.62,
+        "ci_low": 0.5762,
+        "ci_high": 0.667,
+        "p_value": 0.0
+      },
+      {
+        "effect": "Rain/snow vs clear",
+        "riders": "casual / registered",
+        "rate_ratio": 0.9038,
+        "ci_low": 0.8161,
+        "ci_high": 1.001,
+        "p_value": 0.0522
+      },
+      {
+        "effect": "+10 pp humidity",
+        "riders": "all",
+        "rate_ratio": 0.9693,
+        "ci_low": 0.9594,
+        "ci_high": 0.9793,
+        "p_value": 0.0
+      },
+      {
+        "effect": "+10 pp humidity",
+        "riders": "casual",
+        "rate_ratio": 0.9376,
+        "ci_low": 0.9221,
+        "ci_high": 0.9535,
+        "p_value": 0.0
+      },
+      {
+        "effect": "+10 pp humidity",
+        "riders": "registered",
+        "rate_ratio": 0.9759,
+        "ci_low": 0.9662,
+        "ci_high": 0.9857,
+        "p_value": 0.0
+      },
+      {
+        "effect": "+10 pp humidity",
+        "riders": "casual / registered",
+        "rate_ratio": 0.9608,
+        "ci_low": 0.9465,
+        "ci_high": 0.9754,
+        "p_value": 0.0
+      },
+      {
+        "effect": "+0.1 normalised wind speed",
+        "riders": "all",
+        "rate_ratio": 0.9784,
+        "ci_low": 0.9711,
+        "ci_high": 0.9857,
+        "p_value": 0.0
+      },
+      {
+        "effect": "+0.1 normalised wind speed",
+        "riders": "casual",
+        "rate_ratio": 0.9665,
+        "ci_low": 0.9509,
+        "ci_high": 0.9823,
+        "p_value": 0.0
+      },
+      {
+        "effect": "+0.1 normalised wind speed",
+        "riders": "registered",
+        "rate_ratio": 0.9832,
+        "ci_low": 0.976,
+        "ci_high": 0.9905,
+        "p_value": 0.0
+      },
+      {
+        "effect": "+0.1 normalised wind speed",
+        "riders": "casual / registered",
+        "rate_ratio": 0.983,
+        "ci_low": 0.9675,
+        "ci_high": 0.9987,
+        "p_value": 0.0336
+      },
+      {
+        "effect": "Holiday vs weekend, same hour",
+        "riders": "all",
+        "rate_ratio": 0.8651,
+        "ci_low": 0.7606,
+        "ci_high": 0.9839,
+        "p_value": 0.0273
+      },
+      {
+        "effect": "Holiday vs weekend, same hour",
+        "riders": "casual",
+        "rate_ratio": 0.8267,
+        "ci_low": 0.6799,
+        "ci_high": 1.0052,
+        "p_value": 0.0563
+      },
+      {
+        "effect": "Holiday vs weekend, same hour",
+        "riders": "registered",
+        "rate_ratio": 0.9003,
+        "ci_low": 0.7722,
+        "ci_high": 1.0498,
+        "p_value": 0.1802
+      },
+      {
+        "effect": "Holiday vs weekend, same hour",
+        "riders": "casual / registered",
+        "rate_ratio": 0.9182,
+        "ci_low": 0.7154,
+        "ci_high": 1.1785,
+        "p_value": 0.5029
+      },
+      {
+        "effect": "Temperature 28 C vs 12 C",
+        "riders": "all",
+        "rate_ratio": 1.7751,
+        "ci_low": 1.6359,
+        "ci_high": 1.9261,
+        "p_value": 0.0
+      },
+      {
+        "effect": "Temperature 28 C vs 12 C",
+        "riders": "casual",
+        "rate_ratio": 3.3561,
+        "ci_low": 2.8853,
+        "ci_high": 3.9037,
+        "p_value": 0.0
+      },
+      {
+        "effect": "Temperature 28 C vs 12 C",
+        "riders": "registered",
+        "rate_ratio": 1.5577,
+        "ci_low": 1.4381,
+        "ci_high": 1.6872,
+        "p_value": 0.0
+      },
+      {
+        "effect": "Temperature 28 C vs 12 C",
+        "riders": "casual / registered",
+        "rate_ratio": 2.1545,
+        "ci_low": 1.8681,
+        "ci_high": 2.4849,
+        "p_value": 0.0
+      },
+      {
+        "effect": "2012 vs 2011",
+        "riders": "all",
+        "rate_ratio": 1.5861,
+        "ci_low": 1.5274,
+        "ci_high": 1.647,
+        "p_value": 0.0
+      },
+      {
+        "effect": "2012 vs 2011",
+        "riders": "casual",
+        "rate_ratio": 1.4089,
+        "ci_low": 1.3449,
+        "ci_high": 1.476,
+        "p_value": 0.0
+      },
+      {
+        "effect": "2012 vs 2011",
+        "riders": "registered",
+        "rate_ratio": 1.6276,
+        "ci_low": 1.5605,
+        "ci_high": 1.6975,
+        "p_value": 0.0
+      },
+      {
+        "effect": "2012 vs 2011",
+        "riders": "casual / registered",
+        "rate_ratio": 0.8657,
+        "ci_low": 0.8185,
+        "ci_high": 0.9156,
+        "p_value": 0.0
+      }
+    ]
+  },
+  "forecast": {
+    "evaluation_hours": 8684,
+    "forecast_hours": 8734,
+    "evaluation_days": 366,
+    "dropped_hours_without_lag": 50,
+    "best_model": "profile_weather",
+    "best_baseline": "profile28",
+    "glm_weather_80pct_interval_coverage": 0.8249654537079687,
+    "glm_weather_nb_alpha_range": [
+      0.10711536929383585,
+      0.12009194976525597
+    ],
+    "scores": [
+      {
+        "model": "seasonal_naive",
+        "label": "Seasonal naive (same hour, 7 days earlier)",
+        "mae": 60.61,
+        "rmse": 103.9932,
+        "rmsle": 0.5641,
+        "daily_total_mae": 1063.1339,
+        "bias": -0.1609
+      },
+      {
+        "model": "profile28",
+        "label": "Recent profile (28-day mean, same hour and day type)",
+        "mae": 48.5206,
+        "rmse": 80.9627,
+        "rmsle": 0.4418,
+        "daily_total_mae": 856.6321,
+        "bias": -1.1722
+      },
+      {
+        "model": "glm_calendar",
+        "label": "Poisson GLM: calendar + recent level, no weather",
+        "mae": 53.3459,
+        "rmse": 83.5416,
+        "rmsle": 0.4427,
+        "daily_total_mae": 985.7475,
+        "bias": -18.9348
+      },
+      {
+        "model": "glm_weather",
+        "label": "Poisson GLM: calendar + recent level + observed weather",
+        "mae": 44.8241,
+        "rmse": 69.4827,
+        "rmsle": 0.3801,
+        "daily_total_mae": 750.3149,
+        "bias": -20.6888
+      },
+      {
+        "model": "profile_weather",
+        "label": "Recent profile x weather adjustment (GLM offset)",
+        "mae": 44.7913,
+        "rmse": 71.3157,
+        "rmsle": 0.3936,
+        "daily_total_mae": 703.4814,
+        "bias": 9.5883
+      }
+    ],
+    "comparisons": [
+      {
+        "model": "seasonal_naive",
+        "reference": "profile28",
+        "mae_difference": 12.0894,
+        "ci_low": 8.0812,
+        "ci_high": 16.7003,
+        "relative_change": 0.2492
+      },
+      {
+        "model": "glm_calendar",
+        "reference": "profile28",
+        "mae_difference": 4.8253,
+        "ci_low": 1.2942,
+        "ci_high": 8.1884,
+        "relative_change": 0.0994
+      },
+      {
+        "model": "glm_weather",
+        "reference": "profile28",
+        "mae_difference": -3.6965,
+        "ci_low": -8.3038,
+        "ci_high": 0.7713,
+        "relative_change": -0.0762
+      },
+      {
+        "model": "profile_weather",
+        "reference": "profile28",
+        "mae_difference": -3.7293,
+        "ci_low": -6.4867,
+        "ci_high": -0.6388,
+        "relative_change": -0.0769
+      }
+    ],
+    "worst_days": [
+      {
+        "date": "2012-07-04",
+        "actual": 7403,
+        "forecast": 4634.6,
+        "hours": 24,
+        "holiday": 1,
+        "workingday": 0,
+        "error": -2768.4
+      },
+      {
+        "date": "2012-03-17",
+        "actual": 7836,
+        "forecast": 5134.9,
+        "hours": 24,
+        "holiday": 0,
+        "workingday": 0,
+        "error": -2701.1
+      },
+      {
+        "date": "2012-11-22",
+        "actual": 2425,
+        "forecast": 5065.8,
+        "hours": 24,
+        "holiday": 1,
+        "workingday": 0,
+        "error": 2640.8
+      },
+      {
+        "date": "2012-04-08",
+        "actual": 5169,
+        "forecast": 7497.2,
+        "hours": 24,
+        "holiday": 0,
+        "workingday": 0,
+        "error": 2328.2
+      },
+      {
+        "date": "2012-01-24",
+        "actual": 4336,
+        "forecast": 2020.9,
+        "hours": 23,
+        "holiday": 0,
+        "workingday": 1,
+        "error": -2315.1
+      },
+      {
+        "date": "2012-12-22",
+        "actual": 1749,
+        "forecast": 3989.8,
+        "hours": 24,
+        "holiday": 0,
+        "workingday": 0,
+        "error": 2240.8
+      },
+      {
+        "date": "2012-01-25",
+        "actual": 4270,
+        "forecast": 2083.2,
+        "hours": 24,
+        "holiday": 0,
+        "workingday": 1,
+        "error": -2186.8
+      },
+      {
+        "date": "2012-03-23",
+        "actual": 8362,
+        "forecast": 6207.3,
+        "hours": 24,
+        "holiday": 0,
+        "workingday": 1,
+        "error": -2154.7
+      }
+    ],
+    "mae_by_weather": [
+      {
+        "weather": "Clear",
+        "seasonal_naive": 55.35,
+        "profile28": 43.98,
+        "glm_calendar": 52.28,
+        "glm_weather": 44.03,
+        "profile_weather": 43.15
+      },
+      {
+        "weather": "Mist/cloudy",
+        "seasonal_naive": 57.04,
+        "profile28": 43.23,
+        "glm_calendar": 44.63,
+        "glm_weather": 42.41,
+        "profile_weather": 43.25
+      },
+      {
+        "weather": "Rain/snow (codes 3-4)",
+        "seasonal_naive": 120.62,
+        "profile28": 108.31,
+        "glm_calendar": 94.42,
+        "glm_weather": 60.67,
+        "profile_weather": 65.09
+      }
+    ]
+  },
+  "settings": {
+    "seed": 42,
+    "bootstrap_draws": 2000,
+    "block_days": 7,
+    "profile_days": 28,
+    "cluster": "calendar week (Monday start)",
+    "family": "Poisson quasi-likelihood, cluster-robust covariance"
+  }
+}

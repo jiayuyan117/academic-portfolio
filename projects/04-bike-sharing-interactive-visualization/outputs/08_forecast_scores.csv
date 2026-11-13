@@ -1,0 +1,6 @@
+﻿model,label,mae,rmse,rmsle,daily_total_mae,bias
+seasonal_naive,"Seasonal naive (same hour, 7 days earlier)",60.61,103.993,0.564105,1063.13,-0.160871
+profile28,"Recent profile (28-day mean, same hour and day type)",48.5206,80.9627,0.441841,856.632,-1.17224
+glm_calendar,"Poisson GLM: calendar + recent level, no weather",53.3459,83.5416,0.442744,985.747,-18.9348
+glm_weather,Poisson GLM: calendar + recent level + observed weather,44.8241,69.4827,0.3801,750.315,-20.6888
+profile_weather,Recent profile x weather adjustment (GLM offset),44.7913,71.3157,0.393631,703.481,9.5883

@@ -1,0 +1,72 @@
+{
+  "hard_checks": {
+    "casual_plus_registered_equals_cnt": true,
+    "unique_date_hour": true,
+    "normalised_weather_in_0_1": true,
+    "calendar_fields_agree_between_files": {
+      "season": 0,
+      "yr": 0,
+      "mnth": 0,
+      "holiday": 0,
+      "weekday": 0,
+      "workingday": 0
+    },
+    "workingday_rule_holds": true
+  },
+  "hourly_rows": 17379,
+  "expected_hours": 17544,
+  "missing_hours": 165,
+  "days_with_missing_hours": 76,
+  "missing_hours_03_to_05": 82,
+  "dst_spring_forward_hours_missing": 2,
+  "largest_gaps": {
+    "2012-10-29": 23,
+    "2011-01-27": 16,
+    "2012-10-30": 13
+  },
+  "zero_count_hours": 0,
+  "humidity_zero_hours": 22,
+  "humidity_zero_dates": [
+    "2011-03-10"
+  ],
+  "windspeed_zero_hours": 2180,
+  "severe_weather_hours": 3,
+  "season_codes": {
+    "Winter": {
+      "uci_code": 1,
+      "months": [
+        1,
+        2,
+        3,
+        12
+      ]
+    },
+    "Spring": {
+      "uci_code": 2,
+      "months": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "Summer": {
+      "uci_code": 3,
+      "months": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "Fall": {
+      "uci_code": 4,
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ]
+    }
+  }
+}

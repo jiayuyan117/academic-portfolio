@@ -16,7 +16,7 @@ def execute(*arguments):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("task", choices=("data", "reproduce", "verify", "smoke", "report", "test"))
+    parser.add_argument("task", choices=("data", "reproduce", "verify", "smoke", "report", "analysis", "test"))
     parser.add_argument("--full", action="store_true")
     args = parser.parse_args()
     if args.task == "data":
@@ -25,6 +25,7 @@ def main():
         execute("src/classification.py")
         execute("src/skill_extraction.py")
         execute("src/analyze_skills.py")
+        execute("src/deep_analysis.py")
         execute("src/build_report.py")
         execute("src/verify.py", "--full")
     elif args.task == "verify":
@@ -35,6 +36,9 @@ def main():
         execute("src/classification.py", "--stage", "verify", "--data-dir", "data/sample", "--output-dir", output + "/classification")
         execute("src/smoke_extraction.py", "--data-dir", "data/sample", "--output-dir", output + "/extraction")
         execute("src/skill_extraction.py", "--stage", "verify", "--data-dir", "data/sample", "--output-dir", output + "/extraction")
+    elif args.task == "analysis":
+        execute("src/deep_analysis.py", "--stage", "all" if args.full else "predictions")
+        execute("src/build_report.py")
     elif args.task == "report":
         execute("src/build_report.py")
     else:

@@ -1,0 +1,1023 @@
+{
+  "status": "passed",
+  "evidence": "Recomputed from committed predictions and cohort metadata only",
+  "scope": "Post hoc exploratory analyses; none was used for model or threshold selection",
+  "classification": {
+    "labels": [
+      "Accounting",
+      "Administration & Office Support",
+      "Banking & Financial Services",
+      "Call Centre & Customer Service",
+      "Community Services & Development",
+      "Construction",
+      "Education & Training",
+      "Government & Defence",
+      "Healthcare & Medical",
+      "Hospitality & Tourism",
+      "Human Resources & Recruitment",
+      "Information & Communication Technology",
+      "Insurance & Superannuation",
+      "Manufacturing, Transport & Logistics",
+      "Marketing & Communications",
+      "Mining, Resources & Energy",
+      "Real Estate & Property",
+      "Retail & Consumer Products",
+      "Sales",
+      "Trades & Services"
+    ],
+    "test_postings": 2944,
+    "test_employers": 1364,
+    "scores": {
+      "text": {
+        "accuracy": 0.7574728260869565,
+        "macro_f1": 0.7406329276415013
+      },
+      "lexicon": {
+        "accuracy": 0.5475543478260869,
+        "macro_f1": 0.5003175597229429
+      },
+      "fusion": {
+        "accuracy": 0.7523777173913043,
+        "macro_f1": 0.734782917324294
+      },
+      "fair_tfidf": {
+        "accuracy": 0.7462635869565217,
+        "macro_f1": 0.7271703776328328
+      },
+      "cnn": {
+        "accuracy": 0.53125,
+        "macro_f1": 0.3679247264931383
+      },
+      "minilm": {
+        "accuracy": 0.6807065217391305,
+        "macro_f1": 0.6704900650282706
+      }
+    },
+    "paired_tests": [
+      {
+        "first": "text",
+        "second": "fusion",
+        "delta_accuracy": -0.005095108695652217,
+        "delta_macro_f1": -0.0058500103172073326,
+        "accuracy_ci95_employer_bootstrap": [
+          -0.013935866298781203,
+          0.0036268829446244014
+        ],
+        "macro_f1_ci95_employer_bootstrap": [
+          -0.01757619073155839,
+          0.006980453981031039
+        ],
+        "mcnemar_exact": {
+          "first_only_correct": 92,
+          "second_only_correct": 77,
+          "p_value": 0.28147844170582353,
+          "holm_p_value": 0.28147844170582353
+        },
+        "employer_sign_flip": {
+          "p_value": 0.2967703229677032,
+          "replicates": 10000,
+          "seed": 42,
+          "clusters": 1364,
+          "holm_p_value": 0.2967703229677032
+        }
+      },
+      {
+        "first": "text",
+        "second": "lexicon",
+        "delta_accuracy": -0.20991847826086962,
+        "delta_macro_f1": -0.24031536791855845,
+        "accuracy_ci95_employer_bootstrap": [
+          -0.2299420177723878,
+          -0.18963325129019967
+        ],
+        "macro_f1_ci95_employer_bootstrap": [
+          -0.26705271189857277,
+          -0.2145671735782127
+        ],
+        "mcnemar_exact": {
+          "first_only_correct": 752,
+          "second_only_correct": 134,
+          "p_value": 5.30257937494857e-105,
+          "holm_p_value": 3.1815476249691415e-104
+        },
+        "employer_sign_flip": {
+          "p_value": 9.999000099990002e-05,
+          "replicates": 10000,
+          "seed": 42,
+          "clusters": 1364,
+          "holm_p_value": 0.0005999400059994001
+        }
+      },
+      {
+        "first": "text",
+        "second": "fair_tfidf",
+        "delta_accuracy": -0.011209239130434812,
+        "delta_macro_f1": -0.013462550008668583,
+        "accuracy_ci95_employer_bootstrap": [
+          -0.019997281745166334,
+          -0.002523887508817905
+        ],
+        "macro_f1_ci95_employer_bootstrap": [
+          -0.023656818512987905,
+          -0.0031641309454851136
+        ],
+        "mcnemar_exact": {
+          "first_only_correct": 97,
+          "second_only_correct": 64,
+          "p_value": 0.01143730326972561,
+          "holm_p_value": 0.02287460653945122
+        },
+        "employer_sign_flip": {
+          "p_value": 0.012598740125987402,
+          "replicates": 10000,
+          "seed": 42,
+          "clusters": 1364,
+          "holm_p_value": 0.025197480251974803
+        }
+      },
+      {
+        "first": "fair_tfidf",
+        "second": "minilm",
+        "delta_accuracy": -0.06555706521739124,
+        "delta_macro_f1": -0.05668031260456219,
+        "accuracy_ci95_employer_bootstrap": [
+          -0.0836888243321279,
+          -0.04808565271043104
+        ],
+        "macro_f1_ci95_employer_bootstrap": [
+          -0.07748097002186682,
+          -0.03564652153670468
+        ],
+        "mcnemar_exact": {
+          "first_only_correct": 393,
+          "second_only_correct": 200,
+          "p_value": 1.7917354821013206e-15,
+          "holm_p_value": 5.375206446303962e-15
+        },
+        "employer_sign_flip": {
+          "p_value": 9.999000099990002e-05,
+          "replicates": 10000,
+          "seed": 42,
+          "clusters": 1364,
+          "holm_p_value": 0.0005999400059994001
+        }
+      },
+      {
+        "first": "fair_tfidf",
+        "second": "cnn",
+        "delta_accuracy": -0.21501358695652173,
+        "delta_macro_f1": -0.3592456511396945,
+        "accuracy_ci95_employer_bootstrap": [
+          -0.24274595663425425,
+          -0.18617166790408157
+        ],
+        "macro_f1_ci95_employer_bootstrap": [
+          -0.38568759654187434,
+          -0.3276269161727613
+        ],
+        "mcnemar_exact": {
+          "first_only_correct": 805,
+          "second_only_correct": 172,
+          "p_value": 1.8799016730923473e-98,
+          "holm_p_value": 9.399508365461736e-98
+        },
+        "employer_sign_flip": {
+          "p_value": 9.999000099990002e-05,
+          "replicates": 10000,
+          "seed": 42,
+          "clusters": 1364,
+          "holm_p_value": 0.0005999400059994001
+        }
+      },
+      {
+        "first": "minilm",
+        "second": "cnn",
+        "delta_accuracy": -0.1494565217391305,
+        "delta_macro_f1": -0.3025653385351323,
+        "accuracy_ci95_employer_bootstrap": [
+          -0.17674110434404952,
+          -0.1199863481228669
+        ],
+        "macro_f1_ci95_employer_bootstrap": [
+          -0.32535110381369386,
+          -0.2729575839739774
+        ],
+        "mcnemar_exact": {
+          "first_only_correct": 736,
+          "second_only_correct": 296,
+          "p_value": 7.793793447081102e-44,
+          "holm_p_value": 3.1175173788324407e-43
+        },
+        "employer_sign_flip": {
+          "p_value": 9.999000099990002e-05,
+          "replicates": 10000,
+          "seed": 42,
+          "clusters": 1364,
+          "holm_p_value": 0.0005999400059994001
+        }
+      }
+    ],
+    "per_class": [
+      {
+        "label": "Accounting",
+        "support": 159,
+        "f1_text": 0.8727272727272727,
+        "f1_lexicon": 0.6646341463414634,
+        "f1_fusion": 0.8562874251497006,
+        "f1_fair_tfidf": 0.8795180722891566,
+        "f1_cnn": 0.645933014354067,
+        "f1_minilm": 0.7987804878048781,
+        "delta_fusion_minus_text": -0.01643984757757211,
+        "ci95_employer_bootstrap": [
+          -0.041420050511888205,
+          0.010697274819443386
+        ],
+        "interval_excludes_zero": false
+      },
+      {
+        "label": "Administration & Office Support",
+        "support": 494,
+        "f1_text": 0.759884281581485,
+        "f1_lexicon": 0.5674008810572687,
+        "f1_fusion": 0.7555555555555555,
+        "f1_fair_tfidf": 0.7524366471734892,
+        "f1_cnn": 0.5989773557341125,
+        "f1_minilm": 0.6496565260058881,
+        "delta_fusion_minus_text": -0.004328726025929486,
+        "ci95_employer_bootstrap": [
+          -0.018940431860969578,
+          0.010415876285536946
+        ],
+        "interval_excludes_zero": false
+      },
+      {
+        "label": "Banking & Financial Services",
+        "support": 122,
+        "f1_text": 0.725,
+        "f1_lexicon": 0.49760765550239233,
+        "f1_fusion": 0.7413793103448276,
+        "f1_fair_tfidf": 0.7219917012448133,
+        "f1_cnn": 0.2625,
+        "f1_minilm": 0.7217391304347827,
+        "delta_fusion_minus_text": 0.016379310344827647,
+        "ci95_employer_bootstrap": [
+          -0.02229669283984741,
+          0.08392462393382544
+        ],
+        "interval_excludes_zero": false
+      },
+      {
+        "label": "Call Centre & Customer Service",
+        "support": 223,
+        "f1_text": 0.6285714285714286,
+        "f1_lexicon": 0.3413333333333333,
+        "f1_fusion": 0.6014319809069213,
+        "f1_fair_tfidf": 0.5947242206235012,
+        "f1_cnn": 0.5365853658536586,
+        "f1_minilm": 0.5253012048192771,
+        "delta_fusion_minus_text": -0.027139447664507266,
+        "ci95_employer_bootstrap": [
+          -0.055266386771041495,
+          0.0007370517684187071
+        ],
+        "interval_excludes_zero": false
+      },
+      {
+        "label": "Community Services & Development",
+        "support": 148,
+        "f1_text": 0.7975077881619937,
+        "f1_lexicon": 0.6202898550724638,
+        "f1_fusion": 0.8181818181818182,
+        "f1_fair_tfidf": 0.7936507936507936,
+        "f1_cnn": 0.6417112299465241,
+        "f1_minilm": 0.7460815047021944,
+        "delta_fusion_minus_text": 0.020674030019824485,
+        "ci95_employer_bootstrap": [
+          -0.008857851776131895,
+          0.0498962095265527
+        ],
+        "interval_excludes_zero": false
+      },
+      {
+        "label": "Construction",
+        "support": 57,
+        "f1_text": 0.7216494845360825,
+        "f1_lexicon": 0.45977011494252873,
+        "f1_fusion": 0.7070707070707071,
+        "f1_fair_tfidf": 0.6881720430107527,
+        "f1_cnn": 0.0,
+        "f1_minilm": 0.5283018867924528,
+        "delta_fusion_minus_text": -0.014578777465375392,
+        "ci95_employer_bootstrap": [
+          -0.07606633342610228,
+          0.054739637972594866
+        ],
+        "interval_excludes_zero": false
+      },
+      {
+        "label": "Education & Training",
+        "support": 83,
+        "f1_text": 0.7189542483660131,
+        "f1_lexicon": 0.3787878787878788,
+        "f1_fusion": 0.7133757961783439,
+        "f1_fair_tfidf": 0.6878980891719745,
+        "f1_cnn": 0.23529411764705882,
+        "f1_minilm": 0.593939393939394,
+        "delta_fusion_minus_text": -0.0055784521876691695,
+        "ci95_employer_bootstrap": [
+          -0.07705288727818269,
+          0.051637920111516834
+        ],
+        "interval_excludes_zero": false
+      },
+      {
+        "label": "Government & Defence",
+        "support": 84,
+        "f1_text": 0.4383561643835616,
+        "f1_lexicon": 0.15126050420168066,
+        "f1_fusion": 0.4217687074829932,
+        "f1_fair_tfidf": 0.37142857142857144,
+        "f1_cnn": 0.022988505747126436,
+        "f1_minilm": 0.3624161073825503,
+        "delta_fusion_minus_text": -0.016587456900568398,
+        "ci95_employer_bootstrap": [
+          -0.057605202093788735,
+          0.02115530303030301
+        ],
+        "interval_excludes_zero": false
+      },
+      {
+        "label": "Healthcare & Medical",
+        "support": 126,
+        "f1_text": 0.7335907335907336,
+        "f1_lexicon": 0.2988505747126437,
+        "f1_fusion": 0.735632183908046,
+        "f1_fair_tfidf": 0.7364341085271318,
+        "f1_cnn": 0.4485981308411215,
+        "f1_minilm": 0.7122302158273381,
+        "delta_fusion_minus_text": 0.002041450317312399,
+        "ci95_employer_bootstrap": [
+          -0.04340206511252103,
+          0.044722956940090514
+        ],
+        "interval_excludes_zero": false
+      },
+      {
+        "label": "Hospitality & Tourism",
+        "support": 180,
+        "f1_text": 0.8324022346368715,
+        "f1_lexicon": 0.5011494252873563,
+        "f1_fusion": 0.8076923076923077,
+        "f1_fair_tfidf": 0.8194070080862533,
+        "f1_cnn": 0.6408268733850129,
+        "f1_minilm": 0.7616580310880829,
+        "delta_fusion_minus_text": -0.024709926944563754,
+        "ci95_employer_bootstrap": [
+          -0.0596213269044837,
+          0.006940304448095673
+        ],
+        "interval_excludes_zero": false
+      },
+      {
+        "label": "Human Resources & Recruitment",
+        "support": 73,
+        "f1_text": 0.7205882352941176,
+        "f1_lexicon": 0.4153846153846154,
+        "f1_fusion": 0.696969696969697,
+        "f1_fair_tfidf": 0.6956521739130435,
+        "f1_cnn": 0.0,
+        "f1_minilm": 0.6187050359712231,
+        "delta_fusion_minus_text": -0.023618538324420624,
+        "ci95_employer_bootstrap": [
+          -0.07528671973273447,
+          0.023428961748633893
+        ],
+        "interval_excludes_zero": false
+      },
+      {
+        "label": "Information & Communication Technology",
+        "support": 143,
+        "f1_text": 0.8668941979522184,
+        "f1_lexicon": 0.7840531561461794,
+        "f1_fusion": 0.8767123287671232,
+        "f1_fair_tfidf": 0.8448844884488449,
+        "f1_cnn": 0.21818181818181817,
+        "f1_minilm": 0.8158844765342961,
+        "delta_fusion_minus_text": 0.00981813081490479,
+        "ci95_employer_bootstrap": [
+          -0.019020449697444698,
+          0.042157537444814326
+        ],
+        "interval_excludes_zero": false
+      },
+      {
+        "label": "Insurance & Superannuation",
+        "support": 51,
+        "f1_text": 0.6521739130434783,
+        "f1_lexicon": 0.5681818181818182,
+        "f1_fusion": 0.6875,
+        "f1_fair_tfidf": 0.6888888888888889,
+        "f1_cnn": 0.0,
+        "f1_minilm": 0.7916666666666666,
+        "delta_fusion_minus_text": 0.03532608695652173,
+        "ci95_employer_bootstrap": [
+          -0.04504504504504503,
+          0.11201691803291851
+        ],
+        "interval_excludes_zero": false
+      },
+      {
+        "label": "Manufacturing, Transport & Logistics",
+        "support": 252,
+        "f1_text": 0.8065693430656934,
+        "f1_lexicon": 0.5850091407678245,
+        "f1_fusion": 0.7905282331511839,
+        "f1_fair_tfidf": 0.7854545454545454,
+        "f1_cnn": 0.5634674922600619,
+        "f1_minilm": 0.722753346080306,
+        "delta_fusion_minus_text": -0.016041109914509466,
+        "ci95_employer_bootstrap": [
+          -0.043331049155068274,
+          0.014055832916507747
+        ],
+        "interval_excludes_zero": false
+      },
+      {
+        "label": "Marketing & Communications",
+        "support": 122,
+        "f1_text": 0.7773279352226721,
+        "f1_lexicon": 0.5814977973568282,
+        "f1_fusion": 0.8016194331983806,
+        "f1_fair_tfidf": 0.7791164658634538,
+        "f1_cnn": 0.6818181818181818,
+        "f1_minilm": 0.7336244541484717,
+        "delta_fusion_minus_text": 0.02429149797570851,
+        "ci95_employer_bootstrap": [
+          -0.0018931834400773644,
+          0.055764345316260865
+        ],
+        "interval_excludes_zero": false
+      },
+      {
+        "label": "Mining, Resources & Energy",
+        "support": 40,
+        "f1_text": 0.7323943661971831,
+        "f1_lexicon": 0.1568627450980392,
+        "f1_fusion": 0.6865671641791045,
+        "f1_fair_tfidf": 0.7222222222222222,
+        "f1_cnn": 0.0,
+        "f1_minilm": 0.6197183098591549,
+        "delta_fusion_minus_text": -0.04582720201807866,
+        "ci95_employer_bootstrap": [
+          -0.15388309996743732,
+          0.05409532788768553
+        ],
+        "interval_excludes_zero": false
+      },
+      {
+        "label": "Real Estate & Property",
+        "support": 39,
+        "f1_text": 0.7837837837837838,
+        "f1_lexicon": 0.625,
+        "f1_fusion": 0.7605633802816901,
+        "f1_fair_tfidf": 0.7567567567567568,
+        "f1_cnn": 0.3404255319148936,
+        "f1_minilm": 0.7,
+        "delta_fusion_minus_text": -0.023220403502093645,
+        "ci95_employer_bootstrap": [
+          -0.08760473546127426,
+          0.036387371682312396
+        ],
+        "interval_excludes_zero": false
+      },
+      {
+        "label": "Retail & Consumer Products",
+        "support": 217,
+        "f1_text": 0.7942583732057417,
+        "f1_lexicon": 0.7045454545454546,
+        "f1_fusion": 0.8076923076923077,
+        "f1_fair_tfidf": 0.7960687960687961,
+        "f1_cnn": 0.6802443991853361,
+        "f1_minilm": 0.7259953161592506,
+        "delta_fusion_minus_text": 0.013433934486566046,
+        "ci95_employer_bootstrap": [
+          -0.012534147585847177,
+          0.04223262308978472
+        ],
+        "interval_excludes_zero": false
+      },
+      {
+        "label": "Sales",
+        "support": 159,
+        "f1_text": 0.6770186335403726,
+        "f1_lexicon": 0.5840220385674931,
+        "f1_fusion": 0.6666666666666666,
+        "f1_fair_tfidf": 0.6809815950920245,
+        "f1_cnn": 0.596401028277635,
+        "f1_minilm": 0.5968253968253968,
+        "delta_fusion_minus_text": -0.010351966873705987,
+        "ci95_employer_bootstrap": [
+          -0.03929295603127672,
+          0.02014870980433489
+        ],
+        "interval_excludes_zero": false
+      },
+      {
+        "label": "Trades & Services",
+        "support": 172,
+        "f1_text": 0.7730061349693251,
+        "f1_lexicon": 0.5207100591715976,
+        "f1_fusion": 0.7624633431085044,
+        "f1_fair_tfidf": 0.7477203647416414,
+        "f1_cnn": 0.2445414847161572,
+        "f1_minilm": 0.6845238095238095,
+        "delta_fusion_minus_text": -0.010542791860820744,
+        "ci95_employer_bootstrap": [
+          -0.04495497451633031,
+          0.025382556499703363
+        ],
+        "interval_excludes_zero": false
+      }
+    ],
+    "per_class_intervals_excluding_zero": 0,
+    "employer_size": [
+      {
+        "bucket": "1 posting",
+        "postings": 958,
+        "employers": 958,
+        "accuracy_text": 0.7839248434237995,
+        "accuracy_lexicon": 0.545929018789144,
+        "accuracy_fusion": 0.7849686847599165,
+        "accuracy_fair_tfidf": 0.7713987473903967,
+        "accuracy_cnn": 0.545929018789144,
+        "accuracy_minilm": 0.7108559498956158
+      },
+      {
+        "bucket": "2-4",
+        "postings": 714,
+        "employers": 280,
+        "accuracy_text": 0.7492997198879552,
+        "accuracy_lexicon": 0.5504201680672269,
+        "accuracy_fusion": 0.7380952380952381,
+        "accuracy_fair_tfidf": 0.7352941176470589,
+        "accuracy_cnn": 0.5224089635854342,
+        "accuracy_minilm": 0.65406162464986
+      },
+      {
+        "bucket": "5-19",
+        "postings": 951,
+        "employers": 117,
+        "accuracy_text": 0.750788643533123,
+        "accuracy_lexicon": 0.5562565720294427,
+        "accuracy_fusion": 0.750788643533123,
+        "accuracy_fair_tfidf": 0.7434279705573081,
+        "accuracy_cnn": 0.5278654048370137,
+        "accuracy_minilm": 0.6792849631966351
+      },
+      {
+        "bucket": "20+",
+        "postings": 321,
+        "employers": 9,
+        "accuracy_text": 0.7165109034267912,
+        "accuracy_lexicon": 0.5202492211838006,
+        "accuracy_fusion": 0.6915887850467289,
+        "accuracy_fair_tfidf": 0.7040498442367601,
+        "accuracy_cnn": 0.5171339563862928,
+        "accuracy_minilm": 0.6542056074766355
+      }
+    ],
+    "text_errors": 714,
+    "text_errors_top10_employer_share": 0.16246498599439776,
+    "top_text_confusions": [
+      {
+        "true": "Call Centre & Customer Service",
+        "predicted": "Administration & Office Support",
+        "text_count": 23,
+        "fusion_count": 21
+      },
+      {
+        "true": "Call Centre & Customer Service",
+        "predicted": "Sales",
+        "text_count": 19,
+        "fusion_count": 19
+      },
+      {
+        "true": "Trades & Services",
+        "predicted": "Manufacturing, Transport & Logistics",
+        "text_count": 17,
+        "fusion_count": 16
+      },
+      {
+        "true": "Administration & Office Support",
+        "predicted": "Manufacturing, Transport & Logistics",
+        "text_count": 15,
+        "fusion_count": 15
+      },
+      {
+        "true": "Retail & Consumer Products",
+        "predicted": "Manufacturing, Transport & Logistics",
+        "text_count": 15,
+        "fusion_count": 12
+      },
+      {
+        "true": "Sales",
+        "predicted": "Call Centre & Customer Service",
+        "text_count": 15,
+        "fusion_count": 18
+      },
+      {
+        "true": "Education & Training",
+        "predicted": "Administration & Office Support",
+        "text_count": 13,
+        "fusion_count": 11
+      },
+      {
+        "true": "Government & Defence",
+        "predicted": "Administration & Office Support",
+        "text_count": 13,
+        "fusion_count": 15
+      },
+      {
+        "true": "Administration & Office Support",
+        "predicted": "Accounting",
+        "text_count": 12,
+        "fusion_count": 10
+      },
+      {
+        "true": "Administration & Office Support",
+        "predicted": "Healthcare & Medical",
+        "text_count": 12,
+        "fusion_count": 13
+      }
+    ],
+    "agreement": {
+      "text+lexicon+fusion": {
+        "all_correct": 0.49966032608695654,
+        "all_wrong": 0.18851902173913043,
+        "oracle_any_correct": 0.8114809782608695,
+        "pairwise_kappa": {
+          "text|lexicon": 0.5712116857820468,
+          "text|fusion": 0.9114238599470017,
+          "lexicon|fusion": 0.6195307616399326
+        },
+        "majority_vote": {
+          "accuracy": 0.7557744565217391,
+          "macro_f1": 0.741008892767155,
+          "rule": "plurality vote; ties go to text; fixed rule, no tuning"
+        }
+      },
+      "fair_tfidf+cnn+minilm": {
+        "all_correct": 0.40998641304347827,
+        "all_wrong": 0.1480978260869565,
+        "oracle_any_correct": 0.8519021739130435,
+        "pairwise_kappa": {
+          "fair_tfidf|cnn": 0.5312508773546918,
+          "fair_tfidf|minilm": 0.7068191681801594,
+          "cnn|minilm": 0.48220850822688244
+        },
+        "majority_vote": {
+          "accuracy": 0.7387907608695652,
+          "macro_f1": 0.717722787491246,
+          "rule": "plurality vote; ties go to fair_tfidf; fixed rule, no tuning"
+        }
+      }
+    },
+    "validation_to_test": [
+      {
+        "model": "fair_tfidf",
+        "validation_source": "validation_c2.csv",
+        "validation_rows": 2000,
+        "validation_macro_f1": 0.7658979166423381,
+        "test_macro_f1": 0.7271703776328328,
+        "test_minus_validation": -0.03872753900950532,
+        "per_class_f1_spearman": 0.6481203007518795
+      },
+      {
+        "model": "cnn",
+        "validation_source": "validation_epoch3.csv",
+        "validation_rows": 2000,
+        "validation_macro_f1": 0.3749380179808191,
+        "test_macro_f1": 0.3679247264931383,
+        "test_minus_validation": -0.007013291487680817,
+        "per_class_f1_spearman": 0.9545454545454547
+      },
+      {
+        "model": "minilm",
+        "validation_source": "validation_c2.csv",
+        "validation_rows": 2000,
+        "validation_macro_f1": 0.6637681273672836,
+        "test_macro_f1": 0.6704900650282706,
+        "test_minus_validation": 0.006721937660986943,
+        "per_class_f1_spearman": 0.7172932330827068
+      },
+      {
+        "model": "text",
+        "validation_source": "classification/summary.json validation_grid",
+        "validation_rows": 3052,
+        "validation_macro_f1": 0.7540346579984492,
+        "test_macro_f1": 0.7406329276415013,
+        "test_minus_validation": -0.013401730356947805,
+        "per_class_f1_spearman": null
+      },
+      {
+        "model": "lexicon",
+        "validation_source": "classification/summary.json validation_grid",
+        "validation_rows": 3052,
+        "validation_macro_f1": 0.510907713387707,
+        "test_macro_f1": 0.5003175597229429,
+        "test_minus_validation": -0.010590153664764124,
+        "per_class_f1_spearman": null
+      },
+      {
+        "model": "fusion",
+        "validation_source": "classification/summary.json validation_grid",
+        "validation_rows": 3052,
+        "validation_macro_f1": 0.7339272365577609,
+        "test_macro_f1": 0.734782917324294,
+        "test_minus_validation": 0.0008556807665330846,
+        "per_class_f1_spearman": null
+      }
+    ],
+    "inputs_sha256": {
+      "results/classification/text_predictions.jsonl": "e30ee1f3e6037b0e9d32b5288a15d11db2c217935005b28a9e4105aa74725397",
+      "results/classification/lexicon_predictions.jsonl": "6172ab10dab0d51716ae430420053864b159abf481dce74e264768754a803ae0",
+      "results/classification/fusion_predictions.jsonl": "d08b8a97a3b5456a786c36161a44b01465efc64f066149da529f903cd7788df3",
+      "results/comparison/fair_tfidf/predictions.csv": "a75d11105cdb7855e606df4adf0b04292e9aaf69aa5f877982afec2913bd0753",
+      "results/comparison/cnn/predictions.csv": "36cc3afc3ef09bb1d15c8f9178b872d5d663bae7ac8f81ab4b9bba75c898fb9c",
+      "results/comparison/minilm/predictions.csv": "2270b73841505188ddd8f8fadee9575617ce55f03b20027f46c19f999294a532"
+    }
+  },
+  "extraction": {
+    "evaluations": [
+      {
+        "channel": "skill",
+        "method": "train_lexicon",
+        "gold_spans": 1052,
+        "predicted_spans": 1825,
+        "exact": {
+          "precision": 0.0789041095890411,
+          "recall": 0.13688212927756654,
+          "f1": 0.10010427528675704
+        },
+        "overlap_relaxed": {
+          "precision": 0.31232876712328766,
+          "recall": 0.47338403041825095,
+          "f1": 0.3763498597935684
+        },
+        "predicted_span_outcomes": {
+          "exact": 144,
+          "boundary_too_long": 11,
+          "boundary_too_short": 414,
+          "boundary_shifted": 1,
+          "spurious": 1255
+        },
+        "gold_span_outcomes": {
+          "exact": 144,
+          "partially_found": 354,
+          "missed": 554
+        },
+        "mean_predicted_length": 1.116164383561644,
+        "mean_gold_length": 3.8450570342205324,
+        "sentences_without_gold": 2191,
+        "false_alarm_rate_on_empty_sentences": 0.29119123687813786,
+        "exact_recall_by_gold_length": {
+          "1": {
+            "gold": 199,
+            "recall": 0.4623115577889447
+          },
+          "2": {
+            "gold": 185,
+            "recall": 0.17297297297297298
+          },
+          "3": {
+            "gold": 160,
+            "recall": 0.025
+          },
+          "4+": {
+            "gold": 508,
+            "recall": 0.031496062992125984
+          }
+        },
+        "exact_by_source": {
+          "house": {
+            "gold": 651,
+            "precision": 0.08523290386521308,
+            "recall": 0.13210445468509985,
+            "f1": 0.1036144578313253
+          },
+          "tech": {
+            "gold": 401,
+            "precision": 0.07107843137254902,
+            "recall": 0.14463840399002495,
+            "f1": 0.09531635168447002
+          }
+        }
+      },
+      {
+        "channel": "skill",
+        "method": "context_BIO_LR",
+        "gold_spans": 1052,
+        "predicted_spans": 1057,
+        "exact": {
+          "precision": 0.12582781456953643,
+          "recall": 0.12642585551330798,
+          "f1": 0.12612612612612614
+        },
+        "overlap_relaxed": {
+          "precision": 0.575212866603595,
+          "recall": 0.5285171102661597,
+          "f1": 0.5508772044181248
+        },
+        "predicted_span_outcomes": {
+          "exact": 133,
+          "boundary_too_long": 34,
+          "boundary_too_short": 429,
+          "boundary_shifted": 12,
+          "spurious": 449
+        },
+        "gold_span_outcomes": {
+          "exact": 133,
+          "partially_found": 423,
+          "missed": 496
+        },
+        "mean_predicted_length": 1.93282876064333,
+        "mean_gold_length": 3.8450570342205324,
+        "sentences_without_gold": 2191,
+        "false_alarm_rate_on_empty_sentences": 0.11866727521679599,
+        "exact_recall_by_gold_length": {
+          "1": {
+            "gold": 199,
+            "recall": 0.17587939698492464
+          },
+          "2": {
+            "gold": 185,
+            "recall": 0.1837837837837838
+          },
+          "3": {
+            "gold": 160,
+            "recall": 0.1375
+          },
+          "4+": {
+            "gold": 508,
+            "recall": 0.08267716535433071
+          }
+        },
+        "exact_by_source": {
+          "house": {
+            "gold": 651,
+            "precision": 0.12333333333333334,
+            "recall": 0.11367127496159754,
+            "f1": 0.11830535571542766
+          },
+          "tech": {
+            "gold": 401,
+            "precision": 0.12910284463894967,
+            "recall": 0.14713216957605985,
+            "f1": 0.13752913752913754
+          }
+        }
+      },
+      {
+        "channel": "knowledge",
+        "method": "train_lexicon",
+        "gold_spans": 1112,
+        "predicted_spans": 4455,
+        "exact": {
+          "precision": 0.1324354657687991,
+          "recall": 0.5305755395683454,
+          "f1": 0.21196335548769535
+        },
+        "overlap_relaxed": {
+          "precision": 0.19483726150392816,
+          "recall": 0.72931654676259,
+          "f1": 0.30752032285029485
+        },
+        "predicted_span_outcomes": {
+          "exact": 590,
+          "boundary_too_long": 11,
+          "boundary_too_short": 266,
+          "boundary_shifted": 1,
+          "spurious": 3587
+        },
+        "gold_span_outcomes": {
+          "exact": 590,
+          "partially_found": 221,
+          "missed": 301
+        },
+        "mean_predicted_length": 1.162962962962963,
+        "mean_gold_length": 1.754496402877698,
+        "sentences_without_gold": 2288,
+        "false_alarm_rate_on_empty_sentences": 0.6577797202797203,
+        "exact_recall_by_gold_length": {
+          "1": {
+            "gold": 610,
+            "recall": 0.6901639344262295
+          },
+          "2": {
+            "gold": 349,
+            "recall": 0.4297994269340974
+          },
+          "3": {
+            "gold": 73,
+            "recall": 0.1506849315068493
+          },
+          "4+": {
+            "gold": 80,
+            "recall": 0.1
+          }
+        },
+        "exact_by_source": {
+          "house": {
+            "gold": 367,
+            "precision": 0.056896551724137934,
+            "recall": 0.35967302452316074,
+            "f1": 0.09825083736509119
+          },
+          "tech": {
+            "gold": 745,
+            "precision": 0.21451990632318502,
+            "recall": 0.614765100671141,
+            "f1": 0.31805555555555554
+          }
+        }
+      },
+      {
+        "channel": "knowledge",
+        "method": "context_BIO_LR",
+        "gold_spans": 1112,
+        "predicted_spans": 859,
+        "exact": {
+          "precision": 0.5017462165308498,
+          "recall": 0.38758992805755393,
+          "f1": 0.43734145104008115
+        },
+        "overlap_relaxed": {
+          "precision": 0.7369033760186263,
+          "recall": 0.5584532374100719,
+          "f1": 0.6353865363866698
+        },
+        "predicted_span_outcomes": {
+          "exact": 431,
+          "boundary_too_long": 27,
+          "boundary_too_short": 172,
+          "boundary_shifted": 3,
+          "spurious": 226
+        },
+        "gold_span_outcomes": {
+          "exact": 431,
+          "partially_found": 190,
+          "missed": 491
+        },
+        "mean_predicted_length": 1.420256111757858,
+        "mean_gold_length": 1.754496402877698,
+        "sentences_without_gold": 2288,
+        "false_alarm_rate_on_empty_sentences": 0.059877622377622376,
+        "exact_recall_by_gold_length": {
+          "1": {
+            "gold": 610,
+            "recall": 0.46557377049180326
+          },
+          "2": {
+            "gold": 349,
+            "recall": 0.3638968481375358
+          },
+          "3": {
+            "gold": 73,
+            "recall": 0.1780821917808219
+          },
+          "4+": {
+            "gold": 80,
+            "recall": 0.0875
+          }
+        },
+        "exact_by_source": {
+          "house": {
+            "gold": 367,
+            "precision": 0.41106719367588934,
+            "recall": 0.28337874659400547,
+            "f1": 0.33548387096774196
+          },
+          "tech": {
+            "gold": 745,
+            "precision": 0.5396039603960396,
+            "recall": 0.4389261744966443,
+            "f1": 0.4840858623242043
+          }
+        }
+      }
+    ],
+    "inputs_sha256": {
+      "results/extraction/test_skill_train_lexicon.json": "637c29e1150a8e93e0cb9f309ccc2117d7e350e592d2de9c4c929c6529097d83",
+      "results/extraction/test_skill_context_BIO_LR.json": "02309029e5bbff207efb854a624155bab1ffcbc92d63fb6cf2c85e5f10610217",
+      "results/extraction/test_knowledge_train_lexicon.json": "b3039a0d31790fd7d07a08bcd0835359d0fdbe03414bea00900d5122d7d8482a",
+      "results/extraction/test_knowledge_context_BIO_LR.json": "d327f7a1a526ddc935aa00dbc1f209d7e2e90da1bd05b833037e8133ade08d03"
+    },
+    "definitions": {
+      "overlap_relaxed": "a span counts if it shares at least one token with an opposite-side span",
+      "boundary_too_long": "prediction contains an overlapping gold span",
+      "boundary_too_short": "prediction lies inside an overlapping gold span",
+      "boundary_shifted": "prediction crosses a gold boundary on one side",
+      "spurious": "prediction overlaps no gold span"
+    }
+  }
+}

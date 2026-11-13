@@ -3,94 +3,165 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A Java engineering exercise: product catalog persistence, stale-edit rejection and failure-oriented tests.">
+<meta name="description" content="A Java engineering project: checksummed crash-safe snapshots, optimistic concurrency, HTTP limits, randomized model tests and a measured local benchmark.">
 <title>08 · Product Catalog — Jiayu Yan</title>
 <style>
-:root{color-scheme:light;--ink:#14252c;--accent:#146964;--line:#d2ddd9}
-*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:var(--ink);font:17px/1.7 system-ui,sans-serif}
-main{max-width:1000px;margin:auto;padding:36px 24px 72px}a{color:var(--accent);text-underline-offset:4px}
-a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-h1{font:700 clamp(34px,6vw,60px)/1.12 Georgia,serif;margin:22px 0}
-h2{font:700 28px/1.25 Georgia,serif}h3{font-size:19px}
-.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.08em;font-size:13px}
-.notice{padding:18px 22px;background:#e1efed;border-left:4px solid var(--accent)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-section,.panel{background:white;border:1px solid var(--line);border-radius:10px;padding:24px;margin-top:22px}
-.grid .panel{margin:0}.muted{color:#586c74}.flow{font-family:monospace;background:#edf2ef;padding:16px;overflow-wrap:anywhere}
-table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
-code{background:#edf2ef;padding:2px 4px}footer{margin-top:30px;border-top:1px solid var(--line);padding-top:20px}
-@media(max-width:650px){.grid{grid-template-columns:1fr}main{padding:24px 16px}section{padding:18px}}
+:root{color-scheme:light;--ink:#14252c;--accent:#146964;--soft:#e1efed;--line:#d2ddd9;--muted:#586c74;--paper:#f6f5f0;--warn:#8a4b12}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:break-word}
+main{max-width:1040px;margin:auto;padding:32px 24px 72px}
+a{color:var(--accent);text-underline-offset:4px}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+nav.top{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
+h1{font:700 clamp(32px,6vw,56px)/1.12 Georgia,serif;margin:20px 0 14px}
+h2{font:700 clamp(23px,3.4vw,28px)/1.25 Georgia,serif;margin:0 0 12px}h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px}.lead{font-size:19px;max-width:760px}
+.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.08em;font-size:13px;margin-top:22px}
+.notice{padding:16px 20px;background:var(--soft);border-left:4px solid var(--accent);border-radius:0 8px 8px 0}
+section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px;margin-top:22px}
+.muted{color:var(--muted)}code{background:#edf2ef;padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 0;padding:0;list-style:none}
+.stats li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stats b{display:block;font:700 28px/1.1 Georgia,serif;color:var(--accent)}.stats span{font-size:14px;color:var(--muted)}
+.arch{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:8px}
+.lane{position:relative;background:#f9fbfa;border:1px solid var(--line);border-radius:10px;padding:14px}
+.lane h3{color:var(--accent);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.lane ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.lane li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:6px;padding:7px 10px;margin:7px 0;font-size:15px;line-height:1.45}
+.lane li::before{content:counter(s);display:inline-block;min-width:1.5em;font-weight:700;color:var(--accent)}
+.lane:not(:last-child)::after{content:"\2192";position:absolute;right:-22px;top:46%;font-size:22px;color:var(--accent)}
+.lane .tag{font-size:13px;color:var(--muted);margin:8px 0 0}
+.flowline{margin-top:16px;padding:12px 14px;border:1px dashed var(--accent);border-radius:8px;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:#f9fbfa}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--accent);white-space:nowrap}
+.pill.new{background:#fdf0e3;color:var(--warn)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.two>div{min-width:0}
+details{margin-top:12px}summary{cursor:pointer;color:var(--accent);font-weight:600}
+pre{background:#14252c;color:#e7f0ee;padding:14px;border-radius:8px;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{margin-top:30px;border-top:1px solid var(--line);padding-top:20px;font-size:15px}
+@media(max-width:760px){
+ .arch{grid-template-columns:1fr;gap:26px}.lane:not(:last-child)::after{content:"\2193";right:auto;left:50%;top:auto;bottom:-27px}
+ .two{grid-template-columns:1fr}main{padding:22px 14px 56px}section{padding:18px 16px}
+ table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ table.stack tr{display:block;border:1px solid var(--line);border-radius:8px;margin:0 0 10px;padding:4px 0}
+ table.stack td{display:block;border:0;padding:4px 12px}
+ table.stack td::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+ td.num{white-space:normal}
+}
 </style>
 </head>
 <body><main>
-<nav aria-label="Project navigation"><a href="../../index.html">Portfolio</a> ·
-<a href="https://github.com/jiayuyan117/academic-portfolio/tree/main/projects/08-product-catalog">Code &amp; tests</a> ·
-<a href="#chinese">中文说明</a></nav>
-<p class="eyebrow">08 / ENGINEERING PROJECT / JAVA</p>
-<h1>A small catalog.<br>Changes that can be checked.</h1>
-<p>What happens when two browser tabs edit the same product, or a save fails?
-This Java exercise treats those failures as part of the interface.</p>
-<p class="notice"><strong>Static architecture brief.</strong> GitHub Pages cannot run Java.
-The working application runs locally with a JDK. This page contains illustrated
-scenarios, not a connected catalog or a simulated backend.</p>
-<div class="grid">
-<div class="panel"><h2>Practical scope</h2><p>Create, search, edit and delete products.
-Unique SKU, Unicode names, integer CNY cents and bounded stock. Local file
-persistence restores records after restart.</p></div>
-<div class="panel"><h2>Distinct contribution</h2><p>This exercise covers HTTP validation, persistent state and stale-edit
-rejection. No research novelty or measured business improvement is claimed.</p></div>
+<nav class="top" aria-label="Project navigation"><a href="../../index.html">Portfolio</a>
+<a href="https://github.com/jiayuyan117/academic-portfolio/tree/main/projects/08-product-catalog">Code &amp; tests</a>
+<a href="#tests">Test matrix</a><a href="#benchmark">Benchmark</a><a href="#chinese">中文说明</a></nav>
+<p class="eyebrow">08 / ENGINEERING PROJECT / JAVA 17, JDK ONLY</p>
+<h1>A small catalog whose writes survive crashes, races and bad input.</h1>
+<p class="lead">What happens when eight clients edit the same product, the process is killed mid-save,
+or a snapshot file is truncated? This Java project treats each of those failures as a tested part of the interface.</p>
+<p class="notice"><strong>Static architecture brief.</strong> GitHub Pages cannot run Java. The application
+runs locally with a JDK. Every number below comes from a local run recorded in the project README and
+<a href="results/benchmark.json">results/benchmark.json</a>; nothing on this page is a live backend.</p>
+<ul class="stats" aria-label="Verification summary">
+<li><b>23</b><span>test groups passed, 0 failed</span></li>
+<li><b>228</b><span>truncated or bit-flipped snapshots, all rejected</span></li>
+<li><b>8</b><span>forced kills of a writer JVM, all recovered</span></li>
+<li><b>500</b><span>seeded random operations matched a model</span></li>
+<li><b>3.2 ms</b><span>median durable save (fsync), one machine</span></li>
+</ul><section id="architecture"><h2>Architecture: one write, from request to disk</h2>
+<div class="arch" role="group" aria-label="Write path in three stages">
+<div class="lane"><h3>HTTP boundary · CatalogServer</h3><ol>
+<li>Token bucket: 200 burst, 100 req/s → <code>429</code> + <code>Retry-After</code></li>
+<li>Host = <code>127.0.0.1:port</code>, foreign Origin → <code>403</code></li>
+<li>Form type → <code>415</code>; declared body &gt; 8 KiB → <code>413</code> before reading</li>
+<li>Strict form parse, per-process token, escaped HTML / JSON</li></ol>
+<p class="tag">Routes: <code>/</code> <code>/save</code> <code>/delete</code> <code>/api/products</code></p></div>
+<div class="lane"><h3>Core · Catalog</h3><ol>
+<li>Validate SKU, Unicode name, integer cents, stock</li>
+<li>Optimistic check: expected version or <code>409</code></li>
+<li>Copy map, encode <code>CATALOG-2</code> + SHA-256</li>
+<li>Publish new immutable State only after rename</li></ol>
+<p class="tag">Writers serialized; readers take one volatile snapshot without locking.</p></div>
+<div class="lane"><h3>Storage · same directory</h3><ol>
+<li>Temp file <code>.cat.tsv.*.tmp</code>, then <code>fsync</code></li>
+<li>Atomic rename over <code>cat.tsv</code></li>
+<li>Best-effort directory fsync (POSIX only)</li>
+<li>On open: lock file, delete own orphans, verify checksum</li></ol>
+<p class="tag">Corrupt or torn files fail startup; bytes are kept for inspection.</p></div>
 </div>
-<section><h2>One edit, from form to disk</h2>
-<p class="flow">Browser form → HTTP boundary → record validation + version check → temporary snapshot → atomic replacement → publish memory → redirect</p>
-<p>The server binds to <code>127.0.0.1</code>. A per-process form token, Host/Origin
-checks and escaped HTML protect the local form boundary. A file lock excludes
-another opener. Successful writes receive a monotonically increasing revision.</p>
-<p>If a snapshot cannot be replaced atomically, the new state is not published
-in memory. This design is intentionally small; it is not an ACID database or a
-power-loss recovery guarantee.</p></section>
-<section><h2>Illustrated failure cases</h2><p class="muted">Synthetic examples;
-these are explanatory states, not recorded user activity.</p>
-<table><thead><tr><th>Trigger</th><th>Required behavior</th></tr></thead><tbody>
-<tr><td>Two tabs load version 1. Tab A saves first.</td><td>Tab B receives HTTP 409; it must reload instead of overwriting A.</td></tr>
-<tr><td>A product is deleted and its SKU recreated.</td><td>The global revision prevents an earlier form from matching the new record.</td></tr>
-<tr><td>Price is <code>0.001</code> or stock is negative.</td><td>Reject the input; do not silently round money or change state.</td></tr>
-<tr><td>Disk destination cannot be replaced.</td><td>Return a storage failure; retain the previous in-memory state.</td></tr>
-<tr><td>A stored name includes <code>&lt;script&gt;</code>.</td><td>Render it as text, not executable markup.</td></tr>
-</tbody></table></section>
-<section><h2>Pagination that detects changes</h2>
-<p>Search pages default to 20 products, with a maximum of 100. SKU order or price
-order with a unique SKU tie-breaker makes traversal deterministic. Rows, count
-and revision come from one synchronized read. Navigation preserves the query.</p>
-<p>A successful write invalidates existing page links with HTTP 409. Search again
-to read the new state. No historical snapshots are retained. Queries still scan
-and sort; no index or measured performance gain is claimed.</p></section>
-<section><h2>Verification with stated limits</h2>
-<p><strong>13 test groups passed, 0 failed</strong> on 2026-11-03, Windows with Temurin
-21.0.12.1, compiled using <code>--release 17</code>. Tests execute real loopback
-HTTP requests, storage round trips, competing edits, corrupt snapshots and
-failed-write scenarios. Assertions are explicit and do not depend on
-<code>-ea</code>.</p>
-<p>No JDK 17 runtime, cross-platform, separate-process crash, browser visual or
-production load validation is claimed. No workflow was added or invoked.
-The catalog has no login, audit trail, backup tooling or multi-host storage.</p>
-<p><a href="https://github.com/jiayuyan117/academic-portfolio/blob/main/projects/08-product-catalog/README.md">Commands, complete test output &amp; limitations</a></p></section>
-<section><h2>Source and authorship</h2>
-<p>The topic comes from chapter05 of a supplied Java Web textbook archive;
-chapter13's member-management example was not selected. Redistribution permission
-was not established, so no textbook code, binaries or database configuration is
-published. This new implementation uses JDK HttpServer and a TSV snapshot, not
-the textbook's JSP/Servlet/JDBC stack.</p>
-<p>Designed and completed by Jiayu Yan / 闫佳玉. AI tools were used for coding support and English editing; the author reviewed and verified all code, results and conclusions. No research results,
-real users or production deployment are claimed.</p>
-<p><a href="https://github.com/jiayuyan117/academic-portfolio/blob/main/projects/08-product-catalog/PROVENANCE.md">Full source statement</a></p></section>
-<section id="chinese" lang="zh-CN"><h2>中文说明：小系统，明确的证据边界</h2>
-<p>本项目以教材商品管理为选题背景，新编写本地 Java 应用，侧重持久化、
-金额校验和并发冲突。它与已有员工系统的数据结构内容互补，不包装成研究成果。</p>
-<p>新增版本校验分页、SKU／价格排序与条件保留；写入后旧翻页链接返回 409。
-查询仍采用扫描加排序，不宣称索引或实测性能提升。</p>
-<p>13 组测试在本机实际运行通过，包括 HTTP 请求、重启恢复、旧版本拒绝及写入失败，
-以及分页完整遍历、同价次序和非法分页参数。
-这不代表生产可用或已完成跨平台验证。所有示例数据均为构造数据。
+<p class="flowline"><strong>Read path:</strong> query → one volatile read of {rows, revision} → filter, sort with SKU tie-breaker →
+page of ≤ 100. Page links carry the revision; any later commit turns them into <code>409</code> instead of silently mixing states.</p>
+</section>
+<section id="http"><h2>HTTP contract</h2>
+<table class="stack"><thead><tr><th>Status</th><th>When</th><th>State changed?</th></tr></thead><tbody>
+<tr><td data-label="Status"><code>303</code></td><td data-label="When">Save or delete committed to disk</td><td data-label="State changed?">Yes, revision +1</td></tr>
+<tr><td data-label="Status"><code>400</code></td><td data-label="When">Bad price, stock, SKU, sort, limit, offset, duplicate or unknown API parameter</td><td data-label="State changed?">No</td></tr>
+<tr><td data-label="Status"><code>403</code></td><td data-label="When">Wrong Host, foreign Origin, missing form token</td><td data-label="State changed?">No</td></tr>
+<tr><td data-label="Status"><code>409</code></td><td data-label="When">Stale form version or stale page revision</td><td data-label="State changed?">No</td></tr>
+<tr><td data-label="Status"><code>413 / 414 / 415</code></td><td data-label="When">Body &gt; 8,192 bytes, query &gt; 2,048 chars, non-form body</td><td data-label="State changed?">No</td></tr>
+<tr><td data-label="Status"><code>429</code></td><td data-label="When">Token bucket empty; <code>Retry-After</code> in seconds</td><td data-label="State changed?">No</td></tr>
+<tr><td data-label="Status"><code>503</code></td><td data-label="When">Snapshot could not be written or renamed</td><td data-label="State changed?">No (memory not published)</td></tr>
+</tbody></table>
+<p class="muted">The read-only JSON endpoint returns <code>{"error":…,"status":…}</code> for the same failures.</p>
+</section>
+<section id="tests"><h2>Test matrix</h2>
+<p>Dependency-free runner, explicit assertions (no reliance on <code>-ea</code>), real loopback HTTP and real files in temporary directories.
+<span class="pill new">new</span> marks the groups added in this upgrade.</p>
+<table class="stack"><thead><tr><th>Area</th><th>What is checked</th><th>Method</th></tr></thead><tbody>
+<tr><td data-label="Area">Crash safety <span class="pill new">new</span></td><td data-label="What is checked">Every truncation and every single-bit flip of a 114-byte snapshot is rejected (228 variants); legacy v1 files load and upgrade</td><td data-label="Method">Exhaustive corruption</td></tr>
+<tr><td data-label="Area">Crash safety <span class="pill new">new</span></td><td data-label="What is checked">A separate JVM is force-killed during writes 8 times; reopening gives exactly the acknowledged revision or one more, never a torn row</td><td data-label="Method">Process kill, seed 20261112</td></tr>
+<tr><td data-label="Area">Crash safety <span class="pill new">new</span></td><td data-label="What is checked">Failure injected between fsync and rename keeps disk bytes, memory and directory listing unchanged; orphaned temporaries are cleaned on open</td><td data-label="Method">Fault injection seam</td></tr>
+<tr><td data-label="Area">Concurrency <span class="pill new">new</span></td><td data-label="What is checked">8 writers × 25 optimistic increments with retry: no lost update; 2 readers assert sum(stock) = revision − base on every snapshot</td><td data-label="Method">Stress, invariant check</td></tr>
+<tr><td data-label="Area">Concurrency <span class="pill new">new</span></td><td data-label="What is checked">8 simultaneous HTTP posts of one stale form: exactly one <code>303</code>, seven <code>409</code></td><td data-label="Method">Real HTTP race</td></tr>
+<tr><td data-label="Area">Model-based <span class="pill new">new</span></td><td data-label="What is checked">500 random creates, edits, deletes, invalid inputs, full paged queries and restarts compared with a TreeMap oracle</td><td data-label="Method">Property test, fixed seed</td></tr>
+<tr><td data-label="Area">HTTP limits <span class="pill new">new</span></td><td data-label="What is checked">Token bucket on a fake clock; <code>429</code> with no state change; 8,192-byte body accepted, 8,193 and 200 KB rejected</td><td data-label="Method">Boundary values</td></tr>
+<tr><td data-label="Area">JSON API <span class="pill new">new</span></td><td data-label="What is checked">Exact JSON for quotes, backslash, <code>&lt;</code>, <code>&amp;</code> and CJK; JSON errors; stale revision <code>409</code></td><td data-label="Method">Golden output</td></tr>
+<tr><td data-label="Area">Core &amp; HTTP</td><td data-label="What is checked">Exact cents, CRUD and restart, ABA delete/recreate, two-edit race, file lock, corrupt files, failed rename, CSRF/Origin, XSS escaping, pagination oracle</td><td data-label="Method">13 original groups</td></tr>
+</tbody></table>
+</section><section id="benchmark"><h2>Local benchmark: what a durable save costs</h2>
+<p class="muted">One run on 2026-11-12: Intel Core i5-9400 (6 logical processors), 15.9 GB RAM, Windows 10, Temurin 21.0.12.1,
+temporary directory on the system drive. Other processes were running. These are single-machine measurements, not capacity claims.
+Reproduce with <code>run.ps1 bench</code>.</p>
+<table class="stack"><thead><tr><th>Operation</th><th>n</th><th>p50</th><th>p95</th><th>p99</th></tr></thead><tbody>
+<tr><td data-label="Operation">Durable create, catalog growing 0 → 1,000 rows</td><td class="num" data-label="n">1,000</td><td class="num" data-label="p50">3.18 ms</td><td class="num" data-label="p95">12.13 ms</td><td class="num" data-label="p99">41.87 ms</td></tr>
+<tr><td data-label="Operation">Durable update at 1,000 rows (36,795-byte snapshot)</td><td class="num" data-label="n">200</td><td class="num" data-label="p50">4.24 ms</td><td class="num" data-label="p95">21.37 ms</td><td class="num" data-label="p99">37.49 ms</td></tr>
+<tr><td data-label="Operation">Query all 1,000 rows, price sort, page of 20</td><td class="num" data-label="n">5,000</td><td class="num" data-label="p50">0.154 ms</td><td class="num" data-label="p95">0.258 ms</td><td class="num" data-label="p99">0.953 ms</td></tr>
+<tr><td data-label="Operation">Same query while a writer commits continuously (219 commits)</td><td class="num" data-label="n">5,000</td><td class="num" data-label="p50">0.157 ms</td><td class="num" data-label="p95">0.251 ms</td><td class="num" data-label="p99">0.700 ms</td></tr>
+<tr><td data-label="Operation">HTTP <code>GET /api/products</code>, sequential, keep-alive</td><td class="num" data-label="n">2,000</td><td class="num" data-label="p50">1.39 ms</td><td class="num" data-label="p95">3.35 ms</td><td class="num" data-label="p99">8.31 ms</td></tr>
+</tbody></table>
+<div class="two" style="margin-top:16px"><div><h3>Reader scaling (full scan + sort)</h3>
+<table><thead><tr><th>Threads</th><th>Queries / s</th></tr></thead><tbody>
+<tr><td>1</td><td class="num">7,530</td></tr><tr><td>2</td><td class="num">13,912</td></tr>
+<tr><td>4</td><td class="num">25,199</td></tr><tr><td>6</td><td class="num">28,762</td></tr></tbody></table></div>
+<div><h3>Reading the numbers</h3><p>Saves are dominated by <code>fsync</code> and rewrite the whole snapshot (O(n)), so the tail is
+long. Reads take an immutable snapshot without a lock, so query latency was unchanged while a writer was committing, and
+throughput rose with threads up to the 6 cores. Queries still scan and sort; there is no index.</p></div></div>
+</section>
+<section id="limits"><h2>Stated limits</h2>
+<div class="two"><div><h3>Verified</h3><p>23 test groups on Windows with Temurin 21.0.12.1, compiled with <code>--release 17</code>; three repeated runs also passed.
+Process-kill recovery uses <code>destroyForcibly</code> (TerminateProcess on Windows).</p></div>
+<div><h3>Not claimed</h3><p>Power-loss durability, JDK 17 runtime, Linux/macOS, browser visual testing, production load, authentication,
+TLS, audit trail or multi-host storage. In the 8 kills no in-flight write happened to land after its last acknowledgement, so that branch
+is allowed by the test but was not observed. No workflow was added or invoked.</p></div></div>
+<p><a href="https://github.com/jiayuyan117/academic-portfolio/blob/main/projects/08-product-catalog/README.md">Commands, complete test output &amp; limitations</a></p>
+</section>
+<section id="source"><h2>Source and authorship</h2>
+<p>The topic comes from chapter05 of a supplied Java Web textbook archive; chapter13's member-management example was not selected.
+Redistribution permission was not established, so no textbook code, binaries or database configuration is published. This new
+implementation uses JDK HttpServer and a checksummed TSV snapshot, not the textbook's JSP/Servlet/JDBC stack.</p>
+<p>Designed and completed by Jiayu Yan / 闫佳玉. AI tools were used for coding support and English editing; the author reviewed and
+verified all code, results and conclusions. No research results, real users or production deployment are claimed.</p>
+<p><a href="https://github.com/jiayuyan117/academic-portfolio/blob/main/projects/08-product-catalog/PROVENANCE.md">Full source statement</a></p>
+</section>
+<section id="chinese" lang="zh-CN"><h2>中文说明：小系统，可核验的可靠性</h2>
+<p>本项目以教材商品管理为选题背景，新编写本地 Java 应用（仅用 JDK，无外部依赖），侧重持久化、金额校验、并发冲突与 HTTP 边界，不包装成研究成果。</p>
+<p>本轮升级：快照格式升级为带行数与 SHA-256 校验的 <code>CATALOG-2</code>（兼容读取旧格式并自动升级）；读路径改为无锁不可变快照；
+新增限流（429 + Retry-After）、请求体声明超限提前拒绝（413）和只读 JSON 接口。</p>
+<p>新增 10 组测试，共 23 组在本机实际运行全部通过：228 个截断或单比特翻转的快照全部被拒绝；子进程写入中被强制结束 8 次均恢复到已确认版本；
+8 线程乐观锁并发自增无丢失更新；500 步固定种子随机操作与 TreeMap 模型一致；8 个并发 HTTP 旧表单提交恰好 1 个成功、7 个 409。</p>
+<p>本机基准（i5-9400，Windows 10）：持久化保存中位数 3.18 ms（含 fsync），1000 行查询中位数 0.154 ms，持续写入时查询延迟基本不变。
+这些是单机测量，不代表生产容量；未验证断电持久性、跨平台或生产负载。
 AI 工具用于编程辅助与英文润色；全部代码、结果与结论均经作者本人审核与验证。</p>
 <p>本页仅为静态展示。运行后端需要本地 JDK；GitHub Pages 不能运行 Java。</p></section>
 <footer>Jiayu Yan / 闫佳玉 · Academic portfolio · Engineering project · 2026</footer>

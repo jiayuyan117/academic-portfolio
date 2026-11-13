@@ -69,5 +69,315 @@
     "Cholesky [XGH, SZH]": 0.35,
     "Generalized (order-free)": 24.55
   },
-  "same_day_residual_correlation": 0.568
+  "same_day_residual_correlation": 0.568,
+  "extended": {
+    "seed": 20211231,
+    "bootstrap_reps": 999,
+    "residual_block": 20,
+    "loss_block": 10,
+    "loss_bootstrap_reps": 4999,
+    "models_beating_zero_mse_500": [
+      "ar1 SZH",
+      "mean SZH",
+      "var_bic SZH"
+    ],
+    "holm_significant_500": [],
+    "clark_west_p_below_005_any_window": [],
+    "models_500": {
+      "mean SZH": {
+        "relative_mse": 0.9999,
+        "ci": [
+          0.999,
+          1.0007
+        ],
+        "dm_p": 0.836,
+        "dm_p_holm": 1.0,
+        "cw_p": 0.387
+      },
+      "ar1 SZH": {
+        "relative_mse": 0.9994,
+        "ci": [
+          0.9926,
+          1.0077
+        ],
+        "dm_p": 0.871,
+        "dm_p_holm": 1.0,
+        "cw_p": 0.316
+      },
+      "ar7 SZH": {
+        "relative_mse": 1.0214,
+        "ci": [
+          1.0015,
+          1.0448
+        ],
+        "dm_p": 0.061,
+        "dm_p_holm": 0.769,
+        "cw_p": 0.767
+      },
+      "var1 SZH": {
+        "relative_mse": 1.0016,
+        "ci": [
+          0.9933,
+          1.0121
+        ],
+        "dm_p": 0.749,
+        "dm_p_holm": 1.0,
+        "cw_p": 0.483
+      },
+      "var7 SZH": {
+        "relative_mse": 1.0278,
+        "ci": [
+          1.0021,
+          1.0573
+        ],
+        "dm_p": 0.042,
+        "dm_p_holm": 0.637,
+        "cw_p": 0.656
+      },
+      "var_aic SZH": {
+        "relative_mse": 1.0278,
+        "ci": [
+          1.002,
+          1.0578
+        ],
+        "dm_p": 0.042,
+        "dm_p_holm": 0.637,
+        "cw_p": 0.656
+      },
+      "var_bic SZH": {
+        "relative_mse": 0.9999,
+        "ci": [
+          0.9991,
+          1.0007
+        ],
+        "dm_p": 0.836,
+        "dm_p_holm": 1.0,
+        "cw_p": 0.387
+      },
+      "ridge7 SZH": {
+        "relative_mse": 1.0064,
+        "ci": [
+          0.9973,
+          1.0166
+        ],
+        "dm_p": 0.239,
+        "dm_p_holm": 1.0,
+        "cw_p": 0.735
+      },
+      "var7_roll SZH": {
+        "relative_mse": 1.0393,
+        "ci": [
+          1.0009,
+          1.0875
+        ],
+        "dm_p": 0.059,
+        "dm_p_holm": 0.769,
+        "cw_p": 0.302
+      },
+      "mean XGH": {
+        "relative_mse": 1.0005,
+        "ci": [
+          0.9999,
+          1.0011
+        ],
+        "dm_p": 0.141,
+        "dm_p_holm": 1.0,
+        "cw_p": 0.924
+      },
+      "ar1 XGH": {
+        "relative_mse": 1.0022,
+        "ci": [
+          0.9998,
+          1.0049
+        ],
+        "dm_p": 0.176,
+        "dm_p_holm": 1.0,
+        "cw_p": 0.906
+      },
+      "ar7 XGH": {
+        "relative_mse": 1.0144,
+        "ci": [
+          0.9937,
+          1.037
+        ],
+        "dm_p": 0.142,
+        "dm_p_holm": 1.0,
+        "cw_p": 0.841
+      },
+      "var1 XGH": {
+        "relative_mse": 1.0054,
+        "ci": [
+          0.9988,
+          1.012
+        ],
+        "dm_p": 0.152,
+        "dm_p_holm": 1.0,
+        "cw_p": 0.887
+      },
+      "var7 XGH": {
+        "relative_mse": 1.025,
+        "ci": [
+          1.004,
+          1.0471
+        ],
+        "dm_p": 0.012,
+        "dm_p_holm": 0.196,
+        "cw_p": 0.972
+      },
+      "var_aic XGH": {
+        "relative_mse": 1.025,
+        "ci": [
+          1.0048,
+          1.0477
+        ],
+        "dm_p": 0.012,
+        "dm_p_holm": 0.196,
+        "cw_p": 0.972
+      },
+      "var_bic XGH": {
+        "relative_mse": 1.0005,
+        "ci": [
+          0.9999,
+          1.0011
+        ],
+        "dm_p": 0.141,
+        "dm_p_holm": 1.0,
+        "cw_p": 0.924
+      },
+      "ridge7 XGH": {
+        "relative_mse": 1.0091,
+        "ci": [
+          0.9941,
+          1.0241
+        ],
+        "dm_p": 0.215,
+        "dm_p_holm": 1.0,
+        "cw_p": 0.792
+      },
+      "var7_roll XGH": {
+        "relative_mse": 1.047,
+        "ci": [
+          1.0139,
+          1.0865
+        ],
+        "dm_p": 0.007,
+        "dm_p_holm": 0.134,
+        "cw_p": 0.904
+      }
+    },
+    "ablation_var_vs_ar": {
+      "VAR(1) vs AR(1) SZH": {
+        "relative_mse": 1.0023,
+        "dm_p": 0.251,
+        "cw_p": 0.857
+      },
+      "VAR(1) vs AR(1) XGH": {
+        "relative_mse": 1.0032,
+        "dm_p": 0.269,
+        "cw_p": 0.788
+      },
+      "VAR(7) vs AR(7) SZH": {
+        "relative_mse": 1.0063,
+        "dm_p": 0.486,
+        "cw_p": 0.277
+      },
+      "VAR(7) vs AR(7) XGH": {
+        "relative_mse": 1.0105,
+        "dm_p": 0.007,
+        "cw_p": 0.986
+      }
+    },
+    "var7_error_analysis": {
+      "SZH": {
+        "total_excess": 17.381717944829738,
+        "top5_share": 0.5629634052995423,
+        "top5_dates": [
+          "2020-07-24",
+          "2020-03-10",
+          "2020-02-06",
+          "2020-02-12",
+          "2021-07-29"
+        ],
+        "days_var7_better": 236
+      },
+      "XGH": {
+        "total_excess": 23.631768089850922,
+        "top5_share": 0.3766972471388361,
+        "top5_dates": [
+          "2020-04-07",
+          "2020-07-21",
+          "2020-05-22",
+          "2020-02-06",
+          "2021-03-04"
+        ],
+        "days_var7_better": 224
+      }
+    },
+    "residual_diagnostics": {
+      "SZH": {
+        "arch_lm_p": 1.21e-65,
+        "excess_kurtosis": 6.49
+      },
+      "XGH": {
+        "arch_lm_p": 2.04e-29,
+        "excess_kurtosis": 2.91
+      }
+    },
+    "granger_p": {
+      "SZH -> XGH classical": 0.258,
+      "SZH -> XGH HC3": 0.534,
+      "SZH -> XGH HAC(5)": 0.403,
+      "XGH -> SZH classical": 0.061,
+      "XGH -> SZH HC3": 0.29,
+      "XGH -> SZH HAC(5)": 0.236
+    },
+    "gfevd_h10_ci_pct": {
+      "mbb": [
+        22.6,
+        27.08
+      ],
+      "wild": [
+        24.35,
+        25.09
+      ],
+      "iid": [
+        22.38,
+        26.64
+      ]
+    },
+    "subsample_gfevd_h10_pct": {
+      "Before Stock Connect": {
+        "estimate": 23.98,
+        "ci": [
+          21.78,
+          27.04
+        ],
+        "days": 909
+      },
+      "Stock Connect to 2018": {
+        "estimate": 24.51,
+        "ci": [
+          21.99,
+          28.45
+        ],
+        "days": 978
+      },
+      "2019 to end of training": {
+        "estimate": 29.11,
+        "ci": [
+          24.67,
+          33.52
+        ],
+        "days": 691
+      }
+    },
+    "gfevd_change_2019_minus_pre_connect_ci": [
+      -0.65,
+      9.74
+    ],
+    "rolling_gfevd_range_pct": [
+      21.65,
+      34.12
+    ]
+  }
 }

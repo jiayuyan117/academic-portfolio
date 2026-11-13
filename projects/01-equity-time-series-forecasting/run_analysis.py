@@ -2,6 +2,7 @@
 from pathlib import Path
 import os
 import platform
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
@@ -24,4 +25,7 @@ if __name__ == "__main__":
             "AVX512F,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR"
         ),
     })
+    if not {"-h", "--help", "--check-only"}.intersection(sys.argv[1:]):
+        # Rolling-origin robustness evidence first, so the manifest covers its outputs.
+        subprocess.run([sys.executable, "-B", str(ROOT / "robustness.py")], cwd=ROOT, check=True)
     main(ROOT)

@@ -1,0 +1,29 @@
+﻿effect,riders,rate_ratio,ci_low,ci_high,p_value
+Mist/cloudy vs clear,all,0.946762,0.928818,0.965053,2.09914e-08
+Mist/cloudy vs clear,casual,0.948869,0.914987,0.984005,0.00466756
+Mist/cloudy vs clear,registered,0.946335,0.928255,0.964767,2.08944e-08
+Mist/cloudy vs clear,casual / registered,1.00268,0.96746,1.03918,0.883482
+Rain/snow vs clear,all,0.611502,0.566613,0.659946,1.20827e-36
+Rain/snow vs clear,casual,0.560355,0.489964,0.640858,2.75516e-17
+Rain/snow vs clear,registered,0.619968,0.576245,0.667009,1.39855e-37
+Rain/snow vs clear,casual / registered,0.903845,0.816146,1.00097,0.0522095
++10 pp humidity,all,0.969303,0.959405,0.979304,2.62731e-09
++10 pp humidity,casual,0.937636,0.92206,0.953475,4.91108e-14
++10 pp humidity,registered,0.975872,0.966186,0.985655,1.59424e-06
++10 pp humidity,casual / registered,0.960819,0.946502,0.975351,1.80436e-07
++0.1 normalised wind speed,all,0.978382,0.971078,0.985741,1.08679e-08
++0.1 normalised wind speed,casual,0.966474,0.950921,0.982281,3.79146e-05
++0.1 normalised wind speed,registered,0.983215,0.975985,0.990499,6.96189e-06
++0.1 normalised wind speed,casual / registered,0.982973,0.967521,0.998671,0.033632
+"Holiday vs weekend, same hour",all,0.865078,0.760601,0.983906,0.0273113
+"Holiday vs weekend, same hour",casual,0.826691,0.679914,1.00515,0.0563372
+"Holiday vs weekend, same hour",registered,0.900323,0.772155,1.04977,0.180209
+"Holiday vs weekend, same hour",casual / registered,0.918216,0.715397,1.17854,0.502857
+Temperature 28 C vs 12 C,all,1.7751,1.63592,1.92612,3.61826e-43
+Temperature 28 C vs 12 C,casual,3.35608,2.88531,3.90366,1.48648e-55
+Temperature 28 C vs 12 C,registered,1.5577,1.43815,1.68719,1.46326e-27
+Temperature 28 C vs 12 C,casual / registered,2.15452,1.86808,2.48487,5.31746e-26
+2012 vs 2011,all,1.58607,1.52741,1.64699,3.64488e-127
+2012 vs 2011,casual,1.40894,1.34489,1.47604,2.77798e-47
+2012 vs 2011,registered,1.62757,1.56049,1.69754,6.74715e-114
+2012 vs 2011,casual / registered,0.865668,0.818497,0.915558,4.51296e-07

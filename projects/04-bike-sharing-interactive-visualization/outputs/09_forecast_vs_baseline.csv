@@ -1,0 +1,5 @@
+﻿model,reference,mae_difference,ci_low,ci_high,relative_change
+seasonal_naive,profile28,12.0894,8.08117,16.7003,0.249159
+glm_calendar,profile28,4.82527,1.29424,8.18838,0.0994479
+glm_weather,profile28,-3.69654,-8.30379,0.771338,-0.076185
+profile_weather,profile28,-3.72935,-6.48671,-0.638781,-0.0768611

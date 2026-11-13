@@ -1,0 +1,29 @@
+{
+  "generated_by": [
+    "src/market_backtest.py",
+    "src/forecast_robustness.py"
+  ],
+  "inputs": {
+    "data/01_汽车与新能源汽车产销_2015-2025.csv": "32f26a93c02ede77b92727b19efd0b457147316f5dd74693c3b670dfdb5d835c",
+    "data/06_新能源汽车出口_2020-2025.csv": "a02109ddd2991447de11161e4bf728873ae1a9b1736225a3d5129197883af425"
+  },
+  "results": {
+    "09_forecast_backtest.png": "bbef2b93ca99f07254dc927df66eafaccf464f72a8945a572c4be918e5883cce",
+    "backtest_errors.csv": "ae55e05fc52f8bf6e0f8540b2fa116ffb9e4b684856d5a96ee4f60cd73ecaa78",
+    "backtest_findings.json": "2eabbf1ef65a88901a6c194e86ed93a425e3a78479deffcbcb60f14be065d9e2",
+    "backtest_forecasts.csv": "79ae1a2b3c1168019b0847a59e4c6d40ff2e5c2f976baa1705d8bd3cfe61d06d",
+    "ceiling_fits.csv": "3b68320c631454b2cfad9ab841f8e28834cdb7f4fdace9f3e5f535d2e1344e60",
+    "denominator_sensitivity.csv": "bd9bbccf1e3c7543d8f11c097d269ef1465cf81d3f4a3bbe975b770a62d80365",
+    "robustness/10_ceiling_identification.png": "02200f880e66fd24fceb5eec64567c687b89f406bd670899c54b3fca7e259b2d",
+    "robustness/11_model_comparison.png": "aa13e883c2b31d303f9133f1183be16482ed3d04a42c19b8587ef5e51cbb205e",
+    "robustness/ceiling_jackknife.csv": "e4f872777dc9e1311ddcc8df8eab21d9c267d868fae04b9c5c0adac22b998875",
+    "robustness/ceiling_profile.csv": "b452a8b7a2acc07f730537028daa9332153bdf9030cef0ef0ed964b5dce82698",
+    "robustness/ceiling_sets.csv": "f864703c4ecd5c5d3f23a20982d8e7039e37620add416c3828b450f7c365fdea",
+    "robustness/extended_forecasts.csv": "f04b8dc21ae81cd69b49941ce06738b9f68624e0e411fdabe14e1338de23b328",
+    "robustness/mean_error_by_origin.csv": "1bedf3880ebd849a90abadd04a9b8734eda0914afbf5d8a69364bb09b73b85c8",
+    "robustness/model_summary.csv": "1163f1b064d056f6f4f1e120a8b8190c7a6c581af876060663b2a05e884b79ac",
+    "robustness/robustness_findings.json": "5eb421753724234572c37900b0a48c92dd0663251fa26610f4174828201ae32e",
+    "robustness/scenarios_2026_2028.csv": "596e2de84e7d886be5498d1aac8cc86d8d964f881ff91fa7ef7b72f57cee00f3",
+    "robustness/window_ablation.csv": "df43162738e93362912c2b6732e2276c01fdb753ec3322d4dc9aeba83de35a39"
+  }
+}

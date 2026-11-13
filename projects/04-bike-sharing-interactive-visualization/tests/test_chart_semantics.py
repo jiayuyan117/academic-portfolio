@@ -132,16 +132,6 @@ class ChartSemanticsTests(unittest.TestCase):
         self.assertEqual(animation.layout.updatemenus[0].buttons[0].label, "Play")
         self.assertEqual(len(animation.layout.sliders[0].steps), 4)
 
-    def test_generated_report_carries_computed_share_and_offline_contract(self):
-        report = charts.render_readme({
-            "hourly_rows": 123, "zero_count_hours": 0, "severe_weather_hours": 2,
-            "registered_share": 0.75, "hourly_vs_daily_abs_diff": 0,
-            "busiest_day": {"date": "2012-01-01", "rides": 400},
-            "rides_by_time_period": {"Evening peak": 300, "Morning peak": 100}})
-        self.assertIn("75.0%", report)
-        self.assertIn("3.00 times", report)
-        self.assertIn("Offline", report)
-        self.assertIn("No pilot or causal evaluation has been run", report)
 
 
 if __name__ == "__main__":

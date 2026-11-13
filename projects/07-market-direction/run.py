@@ -165,10 +165,15 @@ def run():
                 "selected": winner, "seed": SEED, "bootstrap_draws": 4000,
                 "python": platform.python_version(), "numpy": np.__version__,
                 "pandas": pd.__version__, "sklearn": sklearn.__version__,
-                "license": "CC BY 4.0", "doi": "10.24432/C54P4J"}
+                "license": "CC BY 4.0", "doi": "10.24432/C54P4J",
+                "extended_outputs": "results/extended", "extended_figures": "results/figures",
+                "extended_candidates": 25, "stationary_bootstrap_draws": 4000,
+                "permutation_draws": 500}
     (out / "manifest.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
     print(metrics.to_string(index=False), flush=True)
     print(pd.DataFrame(intervals).query("model == 'selected'").to_string(index=False))
+    from robustness import run_extended
+    run_extended(s)
     from render import render
     render()
 

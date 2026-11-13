@@ -1,0 +1,338 @@
+{
+  "status": "backtest diagnostics on 11 annual observations; not a general accuracy claim",
+  "reference_model": "Linear trend, last 3 years",
+  "combination_members": [
+    "Linear trend, last 3 years",
+    "Logit trend, last 3 years",
+    "S-curve, fitted ceiling",
+    "Gompertz, fitted ceiling"
+  ],
+  "combination_rule_pre_registered": false,
+  "original_six_models_reproduced": true,
+  "origins": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "forecasts_per_model": 15,
+  "origin_resamples": 3125,
+  "min_attainable_two_sided_signflip_p": 0.0625,
+  "models": {
+    "S-curve, ceiling 50%": {
+      "mae_pp": 10.47,
+      "mae_ci95_pp": [
+        2.09,
+        16.95
+      ],
+      "mae_h1_pp": 4.34,
+      "mean_error_pp": -9.98,
+      "origins_with_negative_mean_error": 4,
+      "bias_signflip_p": 0.125,
+      "mae_minus_reference_ci95_pp": [
+        -4.14,
+        -0.2
+      ],
+      "share_resamples_better_than_reference": 0.987,
+      "signflip_p_vs_reference": 0.4375
+    },
+    "S-curve, ceiling 70%": {
+      "mae_pp": 11.05,
+      "mae_ci95_pp": [
+        5.03,
+        16.68
+      ],
+      "mae_h1_pp": 5.12,
+      "mean_error_pp": -6.34,
+      "origins_with_negative_mean_error": 2,
+      "bias_signflip_p": 0.75,
+      "mae_minus_reference_ci95_pp": [
+        -5.02,
+        2.94
+      ],
+      "share_resamples_better_than_reference": 0.826,
+      "signflip_p_vs_reference": 0.75
+    },
+    "S-curve, ceiling 100%": {
+      "mae_pp": 12.68,
+      "mae_ci95_pp": [
+        5.76,
+        18.02
+      ],
+      "mae_h1_pp": 6.8,
+      "mean_error_pp": -3.05,
+      "origins_with_negative_mean_error": 2,
+      "bias_signflip_p": 0.8125,
+      "mae_minus_reference_ci95_pp": [
+        -6.18,
+        9.36
+      ],
+      "share_resamples_better_than_reference": 0.572,
+      "signflip_p_vs_reference": 0.625
+    },
+    "Linear trend, last 3 years": {
+      "mae_pp": 13.22,
+      "mae_ci95_pp": [
+        2.48,
+        21.09
+      ],
+      "mae_h1_pp": 4.2,
+      "mean_error_pp": -10.73,
+      "origins_with_negative_mean_error": 2,
+      "bias_signflip_p": 0.5,
+      "mae_minus_reference_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "share_resamples_better_than_reference": 0.0,
+      "signflip_p_vs_reference": 1.0
+    },
+    "S-curve, fitted ceiling": {
+      "mae_pp": 13.42,
+      "mae_ci95_pp": [
+        2.71,
+        22.05
+      ],
+      "mae_h1_pp": 5.05,
+      "mean_error_pp": -6.99,
+      "origins_with_negative_mean_error": 4,
+      "bias_signflip_p": 0.5625,
+      "mae_minus_reference_ci95_pp": [
+        -5.64,
+        6.98
+      ],
+      "share_resamples_better_than_reference": 0.407,
+      "signflip_p_vs_reference": 0.625
+    },
+    "Combination of data-fitted models": {
+      "mae_pp": 13.6,
+      "mae_ci95_pp": [
+        4.4,
+        21.46
+      ],
+      "mae_h1_pp": 5.14,
+      "mean_error_pp": -7.51,
+      "origins_with_negative_mean_error": 2,
+      "bias_signflip_p": 0.75,
+      "mae_minus_reference_ci95_pp": [
+        -3.61,
+        5.19
+      ],
+      "share_resamples_better_than_reference": 0.36,
+      "signflip_p_vs_reference": 0.5625
+    },
+    "Gompertz, fitted ceiling": {
+      "mae_pp": 13.74,
+      "mae_ci95_pp": [
+        3.23,
+        21.48
+      ],
+      "mae_h1_pp": 4.88,
+      "mean_error_pp": -10.74,
+      "origins_with_negative_mean_error": 2,
+      "bias_signflip_p": 0.5,
+      "mae_minus_reference_ci95_pp": [
+        0.22,
+        1.1
+      ],
+      "share_resamples_better_than_reference": 0.0,
+      "signflip_p_vs_reference": 0.0625
+    },
+    "Drift (mean annual change)": {
+      "mae_pp": 15.49,
+      "mae_ci95_pp": [
+        6.31,
+        21.32
+      ],
+      "mae_h1_pp": 5.61,
+      "mean_error_pp": -15.49,
+      "origins_with_negative_mean_error": 5,
+      "bias_signflip_p": 0.0625,
+      "mae_minus_reference_ci95_pp": [
+        -0.16,
+        4.74
+      ],
+      "share_resamples_better_than_reference": 0.029,
+      "signflip_p_vs_reference": 0.125
+    },
+    "Logit trend, last 3 years": {
+      "mae_pp": 16.04,
+      "mae_ci95_pp": [
+        4.88,
+        23.91
+      ],
+      "mae_h1_pp": 7.14,
+      "mean_error_pp": -1.59,
+      "origins_with_negative_mean_error": 1,
+      "bias_signflip_p": 0.5625,
+      "mae_minus_reference_ci95_pp": [
+        -4.85,
+        14.31
+      ],
+      "share_resamples_better_than_reference": 0.303,
+      "signflip_p_vs_reference": 0.625
+    },
+    "Naive (last value)": {
+      "mae_pp": 20.08,
+      "mae_ci95_pp": [
+        12.12,
+        24.55
+      ],
+      "mae_h1_pp": 8.51,
+      "mean_error_pp": -20.08,
+      "origins_with_negative_mean_error": 5,
+      "bias_signflip_p": 0.0625,
+      "mae_minus_reference_ci95_pp": [
+        2.89,
+        10.19
+      ],
+      "share_resamples_better_than_reference": 0.0,
+      "signflip_p_vs_reference": 0.0625
+    }
+  },
+  "lowest_mae_model": "S-curve, ceiling 50%",
+  "mean_error_by_origin_pp": {
+    "Naive (last value)": {
+      "2020": -26.49,
+      "2021": -23.11,
+      "2022": -14.5,
+      "2023": -12.88,
+      "2024": -7.01
+    },
+    "Linear trend, last 3 years": {
+      "2020": -25.18,
+      "2021": -13.42,
+      "2022": 5.03,
+      "2023": 1.79,
+      "2024": 0.06
+    },
+    "S-curve, fitted ceiling": {
+      "2020": -26.0,
+      "2021": -4.77,
+      "2022": 16.08,
+      "2023": -1.41,
+      "2024": -1.2
+    },
+    "S-curve, ceiling 50%": {
+      "2020": -20.34,
+      "2021": -10.59,
+      "2022": 0.61,
+      "2023": -2.24,
+      "2024": -2.93
+    },
+    "S-curve, ceiling 70%": {
+      "2020": -20.02,
+      "2021": -7.57,
+      "2022": 8.31,
+      "2023": 3.67,
+      "2024": 3.04
+    },
+    "S-curve, ceiling 100%": {
+      "2020": -19.77,
+      "2021": -4.77,
+      "2022": 16.08,
+      "2023": 8.51,
+      "2024": 6.97
+    }
+  },
+  "ceiling_profile_set_pct": {
+    "2020": [
+      5.5,
+      100.0
+    ],
+    "2021": [
+      13.5,
+      100.0
+    ],
+    "2022": [
+      29.5,
+      100.0
+    ],
+    "2023": [
+      32.0,
+      100.0
+    ],
+    "2024": [
+      41.0,
+      100.0
+    ],
+    "2025": [
+      48.0,
+      81.0
+    ]
+  },
+  "ceiling_free_fit_pct": {
+    "2020": 6.0,
+    "2021": 100.0,
+    "2022": 100.0,
+    "2023": 52.2,
+    "2024": 54.2,
+    "2025": 56.9
+  },
+  "ceiling_jackknife_range_pct": {
+    "2020": [
+      5.6,
+      7.4
+    ],
+    "2021": [
+      6.0,
+      100.0
+    ],
+    "2022": [
+      100.0,
+      100.0
+    ],
+    "2023": [
+      40.1,
+      100.0
+    ],
+    "2024": [
+      49.5,
+      73.6
+    ],
+    "2025": [
+      54.2,
+      61.0
+    ]
+  },
+  "window_ablation_mae_pp": {
+    "linear, 2 years": [
+      11.63,
+      4.73
+    ],
+    "linear, 3 years": [
+      13.22,
+      4.2
+    ],
+    "linear, 4 years": [
+      13.87,
+      4.63
+    ],
+    "linear, 5 years": [
+      15.52,
+      5.99
+    ],
+    "logit, 2 years": [
+      19.54,
+      5.77
+    ],
+    "logit, 3 years": [
+      16.04,
+      7.14
+    ],
+    "logit, 4 years": [
+      15.91,
+      8.5
+    ],
+    "logit, 5 years": [
+      12.69,
+      7.81
+    ]
+  },
+  "scenario_2028_range_pct": [
+    47.7,
+    79.9
+  ],
+  "scenario_status": "unvalidated projections from the 2015-2025 fit; not forecasts of record"
+}
