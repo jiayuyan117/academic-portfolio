@@ -1,11 +1,11 @@
-# 闫佳玉 — 数据分析作品集
+# 闫佳玉 — 商业分析作品集
 
 **作者：闫佳玉 / Jiayu Yan**
 
 广东工业大学 **大数据管理与应用** 本科
 · 申请方向：商业分析 / 数据科学硕士（美国 · 新加坡 · 香港）
 
-**[→ 浏览中文作品集网页](https://jiayuyan117.github.io/academic-portfolio/index.zh-CN.html)**
+**[浏览中文作品集](https://jiayuyan117.github.io/academic-portfolio/index.zh-CN.html)**
 
 [English website](https://jiayuyan117.github.io/academic-portfolio/)
 
@@ -31,12 +31,12 @@ Java 工程实践及一个离线应用 AI 原型。报告链接到方法、来�
 ## 30 秒导读
 
 **商业分析路线：05 → 03 → 06 → 04。数据科学路线：06 → 07 → 02 → 05。**
-可先选一篇简报阅读，再通过预测文件和校验程序深入检查。
+可先在[首页交互案例](https://jiayuyan117.github.io/academic-portfolio/index.zh-CN.html#decision-title)比较五种漏报与误报成本比，再阅读三个精选案例。
 
 | 精选 | 筛选理由 | 证据入口 |
 | --- | --- | --- |
-| [05 · 次日预警决策](projects/05-beijing-air-quality-seaborn/FIRST_READ.html) | 2013 年按成本选阈值、2014 年一次性测试；每日成本比持续性规则低 0.126，95% CI [0.066, 0.195] | [测试日预测](projects/05-beijing-air-quality-seaborn/outputs/08_alert_test_predictions.csv) |
-| [03 · 提前测算市场规模](projects/03-china-nev-industry-analytics/FIRST_READ.html) | 滚动起点回测：所有测算模型平均都低估；S 曲线拟合上限从 6% 到 100% 再到 54% | [回测预测](projects/03-china-nev-industry-analytics/results/backtest_forecasts.csv) |
+| [05 · 次日预警决策](projects/05-beijing-air-quality-seaborn/FIRST_READ.html) | 1,037 个滚动留出测试日，成本比为 3:1 时，日均成本比延续基线低 0.125（95% CI 0.083–0.165） | [成本敏感性数据](projects/05-beijing-air-quality-seaborn/outputs/15_pooled_cost_sensitivity.csv) |
+| [03 · 提前测算市场规模](projects/03-china-nev-industry-analytics/FIRST_READ.html) | 用截至 2025 年的数据拟合，渗透率上限的近似 95% 置信集合为 48%–81% | [上限估计数据](projects/03-china-nev-industry-analytics/results/robustness/ceiling_sets.csv) |
 | [06 · NLP 评估](projects/06-nlp-job-postings/report.html) | 雇主隔离的特征比较，分类与抽取独立评估 | [预测与校验说明](projects/06-nlp-job-postings/README.md#what-is-independently-checkable) |
 | [07 · 时序机器学习](projects/07-market-direction/report.html) | 模型选择包含基准，后续测试区间报告不确定性 | [验证程序](projects/07-market-direction/verify.py) |
 | [02 · 预测检验与识别假设](projects/02-shanghai-hongkong-market-linkages/FIRST_READ.html) | 500 个起点的 Diebold–Mariano 检验；不依赖变量排序的方差分解 | [稳健性结果](projects/02-shanghai-hongkong-market-linkages/results/robustness_summary.json) |

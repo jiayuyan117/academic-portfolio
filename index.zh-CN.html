@@ -1,172 +1,271 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>闫佳玉 — 数据分析作品集</title>
-<meta name="description" content="闫佳玉的商业分析与数据科学申请作品集：从研究问题、样本外评估到决策边界，阅读四项精选研究及九个项目的可核验证据。">
-<meta name="author" content="Jiayu Yan / 闫佳玉">
-<meta name="theme-color" content="#f6f5f0">
-<meta property="og:type" content="website">
-<meta property="og:title" content="闫佳玉 — 数据分析作品集">
-<meta property="og:description" content="决策分析、市场测算、NLP 与时序建模：呈现研究发现，也说明证据边界。">
-<meta property="og:url" content="https://jiayuyan117.github.io/academic-portfolio/index.zh-CN.html">
-<link rel="canonical" href="https://jiayuyan117.github.io/academic-portfolio/index.zh-CN.html">
-<link rel="alternate" hreflang="en" href="https://jiayuyan117.github.io/academic-portfolio/">
-<link rel="alternate" hreflang="zh-CN" href="https://jiayuyan117.github.io/academic-portfolio/index.zh-CN.html">
-<style>
-:root{color-scheme:light;--ink:#14252c;--body:#3d5058;--accent:#146964;--line:#d2ddd9;--bg:#f6f5f0}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--body);font:16px/1.85 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
-a{color:var(--accent);text-underline-offset:4px}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
-.wrap{max-width:1100px;margin:auto;padding:0 32px}
-.skip{position:absolute;top:-80px;left:16px;background:white;padding:10px;z-index:2}
-.skip:focus{top:12px}
-header{padding:32px 0 40px;border-bottom:1px solid var(--line)}
-nav,.identity,.actions{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
-.identity{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:20px}
-.identity strong{color:var(--ink)}
-nav{font-size:14px}
-.eyebrow,.label{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.06em}
-.eyebrow{margin-top:36px}
-h1,h2,h3{color:var(--ink);line-height:1.45}
-h1{font-size:clamp(32px,5vw,52px);letter-spacing:.02em;margin:14px 0 20px}
-h1 span{color:var(--accent)}
-h2{font-size:26px;margin:0 0 14px}
-h3{font-size:21px;margin:8px 0 14px}
-p{margin:10px 0 18px}
-.intro{max-width:48em}
-.muted{font-size:14px;color:#586c74}
-.actions{margin-top:24px}
-.button{display:inline-block;padding:9px 18px;border:1px solid var(--accent);border-radius:6px;text-decoration:none;font-weight:600}
-.primary{background:var(--accent);color:white}
-main{padding-top:36px!important;padding-bottom:40px!important}
-section{margin-bottom:40px;scroll-margin-top:24px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-article{background:white;border:1px solid var(--line);border-radius:10px;padding:26px;min-width:0}
-article p:last-child{margin-bottom:0}
-.limit{font-size:14px;border-top:1px solid var(--line);padding-top:14px}
-.route{background:#e1efed;padding:20px 24px;border-radius:8px;margin-bottom:28px}
-.route p{margin:4px 0}
-details{border:1px solid var(--line);border-radius:8px;background:white;padding:20px 24px}
-summary{cursor:pointer;color:var(--ink);font-weight:700}
-.directory{padding-left:24px}
-.directory li{padding:12px 0;border-bottom:1px solid var(--line);scroll-margin-top:20px}
-.directory li:last-child{border:0}
-.directory p{font-size:14px;margin:4px 0}
-.evidence{padding-left:22px}
-.evidence li{margin:8px 0}
-footer{border-top:1px solid var(--line);padding:24px 0 36px;font-size:14px}
-@media(max-width:640px){.wrap{padding:0 20px}.grid{grid-template-columns:1fr}article{padding:22px}.identity{align-items:flex-start}h2{font-size:23px}details{padding:18px}.route{padding:18px}}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>闫佳玉｜商业分析作品集</title>
+  <meta name="description" content="闫佳玉的商业分析作品集，涵盖成本敏感决策、新能源汽车市场测算与招聘文本分析，附研究方法、数据和可复现材料。">
+  <meta name="author" content="Jiayu Yan">
+  <meta name="theme-color" content="#f7f7f0">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="闫佳玉｜商业分析作品集">
+  <meta property="og:description" content="闫佳玉的商业分析作品集，涵盖成本敏感决策、新能源汽车市场测算与招聘文本分析，附研究方法、数据和可复现材料。">
+  <meta property="og:url" content="https://jiayuyan117.github.io/academic-portfolio/index.zh-CN.html">
+  <meta property="og:image" content="https://jiayuyan117.github.io/academic-portfolio/assets/portfolio/share-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="闫佳玉商业分析作品集及三个精选研究的结果">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://jiayuyan117.github.io/academic-portfolio/index.zh-CN.html">
+  <link rel="alternate" hreflang="en" href="https://jiayuyan117.github.io/academic-portfolio/">
+  <link rel="alternate" hreflang="zh-CN" href="https://jiayuyan117.github.io/academic-portfolio/index.zh-CN.html">
+  <link rel="alternate" hreflang="x-default" href="https://jiayuyan117.github.io/academic-portfolio/">
+  <link rel="icon" href="assets/portfolio/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/portfolio/portfolio.css">
+  <script src="assets/portfolio/alert-comparison.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">跳至主要内容</a>
-<header>
-  <div class="wrap">
-    <div class="identity">
-      <strong>闫佳玉 / Jiayu Yan</strong>
-      <nav aria-label="主要导航">
-        <a href="#selected-studies">精选研究</a><a href="#projects">全部项目</a>
-        <a href="#integrity">作者与 AI 声明</a>
-        <a href="index.html" lang="en" hreflang="en">English</a>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.zh-CN.html"><span class="brand-mark" aria-hidden="true">JY</span>闫佳玉</a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#projects">项目</a>
+        <a href="#evidence-matrix">核验</a>
+        <a href="#integrity">关于</a>
+      </nav>
+      <nav class="header-links" aria-label="语言和源码">
+        <a href="index.html" hreflang="en" lang="en">English</a>
+        <a class="repo-link" href="https://github.com/jiayuyan117/academic-portfolio">GitHub</a>
       </nav>
     </div>
-    <p class="eyebrow">商业分析 · 数据科学 · 学术申请作品集</p>
-    <h1>用数据理解问题，<br><span>用证据支持决策。</span></h1>
-    <p>广东工业大学 · 大数据管理与应用本科<br>申请方向：商业分析 / 数据科学硕士</p>
-    <p class="intro">我关注模型在什么条件下能为决策提供有用的信息。这九个项目由本科课程与自主学习深化而成，围绕预测评估、数据质量与工程实现展开：与简单基准比较，保留否证结果，并明确从研究结论到实际应用之间仍需验证的环节。</p>
-    <div class="actions"><a class="button primary" href="#selected-studies">开始阅读</a><a class="button" href="https://github.com/jiayuyan117/academic-portfolio">代码与复现材料</a></div>
-    <p class="muted">本页提供中文研究导读；下方研究简报主要为英文，数据和代码沿用同一份项目证据。</p>
-  </div>
-</header>
-<main id="main" class="wrap">
-  <div class="route" aria-label="建议阅读路线">
-    <p><strong>商业分析：</strong><a href="#study-05">05 预警决策</a> → <a href="#study-03">03 市场测算</a> → <a href="#study-06">06 NLP</a> → <a href="#project-04">04 数据对账</a></p>
-    <p><strong>数据科学：</strong><a href="#study-06">06 NLP</a> → <a href="#study-07">07 时序建模</a> → <a href="#project-02">02 预测检验</a> → <a href="#study-05">05 预警决策</a></p>
-  </div>
-  <section aria-labelledby="selected-title">
-    <h2 id="selected-title">精选研究</h2>
-    <p>从一个决策问题出发，阅读方法、结果与限制，再检查对应的预测或验证文件。</p>
-    <div class="grid" id="selected-studies">
-      <article id="study-05">
-        <span class="label">05 · 决策分析</span>
-        <h3><a href="projects/05-beijing-air-quality-seaborn/FIRST_READ.html">今晚是否应发出明日污染预警？</a></h3>
-        <p>2010–2012 年拟合，2013 年选择阈值，2014 年一次性测试。相较持续性规则，每日成本降低 <strong>0.126</strong>，95% 分块 bootstrap 置信区间为 [0.066, 0.195]。</p>
-        <p><a href="projects/05-beijing-air-quality-seaborn/outputs/08_alert_test_predictions.csv">查看测试日预测 CSV</a></p>
-        <p class="limit">漏报与误报成本比 3:1 是研究假设；部署前需确认实际成本与天气预报数据条件，不能将历史结果视为已实现收益。</p>
-      </article>
-      <article id="study-03">
-        <span class="label">03 · 市场规模测算</span>
-        <h3><a href="projects/03-china-nev-industry-analytics/FIRST_READ.html">能否提前预测新能源市场规模？</a></h3>
-        <p>在 2020–2024 年滚动起点回测中，各模型<strong>平均都低估</strong>新能源份额；随着数据到来，S 曲线拟合上限从 6% 变为 100%，再变为 54%。</p>
-        <p><a href="projects/03-china-nev-industry-analytics/results/backtest_forecasts.csv">查看回测预测 CSV</a></p>
-        <p class="limit">拟合曲线不等于稳定的市场上限。含出口与国内销量口径分开，未核实来源及充电统计口径断点保留披露；减碳计算是情景估算。</p>
-      </article>
-      <article id="study-06">
-        <span class="label">06 · NLP 评估</span>
-        <h3><a href="projects/06-nlp-job-postings/report.html">技能特征真的带来增益吗？</a></h3>
-        <p>21,663 条招聘记录采用雇主不交叉划分。纯文本测试 Macro-F1 为 <strong>0.7406</strong>，加入技能特征后的等权融合为 0.7348，未达到研究设定的改善标准。</p>
-        <p><a href="projects/06-nlp-job-postings/README.md#what-is-independently-checkable">查看预测与校验说明</a></p>
-        <p class="limit">岗位分类与技能跨度抽取分别评估。+0.02 是研究记录中的阈值，未提供可独立核验时间戳的预注册；运营价值尚未测量。</p>
-      </article>
-      <article id="study-07">
-        <span class="label">07 · 时序机器学习</span>
-        <h3><a href="projects/07-market-direction/report.html">当简单基准胜出时</a></h3>
-        <p>开发期选择保留历史上涨频率。后续五段测试共 <strong>216 个日期</strong>，基准 Brier 为 0.245605，逻辑回归为 0.246611；特征比较未建立可靠预测优势。</p>
-        <p><a href="projects/07-market-direction/verify.py">查看指标与区间验证程序</a></p>
-        <p class="limit">逻辑回归减基准的配对差值区间为 [−0.002279, +0.004296]，包含零。结果来自单市场历史数据，不证明可盈利，也不证明模型永远无效。</p>
-      </article>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="intro-title">
+      <div>
+        <p class="kicker">商业分析作品集</p>
+        <h1 id="intro-title">什么时候<br><em>值得用模型？</em></h1>
+        <p class="lede">我是闫佳玉。我研究预测误差、数据质量和判断失误的成本，如何影响运营和市场规划中的决策。</p>
+        <p class="education"><strong>广东工业大学</strong><br>大数据管理与应用 · 管理学学士项目</p>
+        <div class="actions">
+          <a class="button" href="#projects">阅读案例</a>
+          <a class="text-link" href="#project-archive">浏览其余项目</a>
+        </div>
+      </div>
+
+      <section class="decision-panel" aria-labelledby="decision-title">
+        <div class="panel-header">
+          <p class="panel-label">交互案例</p>
+          <p>北京 PM2.5</p>
+        </div>
+        <h2 id="decision-title">一次漏报值多少成本？</h2>
+        <p class="panel-note">2012–2014 年，1,037 个测试日的日均成本。</p>
+        <fieldset class="ratio-controls" hidden>
+          <legend>漏报与误报成本比</legend>
+          <div class="ratio-options">
+            <label><input type="radio" name="cost-ratio" value="1"><span>1:1</span></label>
+            <label><input type="radio" name="cost-ratio" value="2"><span>2:1</span></label>
+            <label><input type="radio" name="cost-ratio" value="3" checked><span>3:1</span></label>
+            <label><input type="radio" name="cost-ratio" value="5"><span>5:1</span></label>
+            <label><input type="radio" name="cost-ratio" value="10"><span>10:1</span></label>
+          </div>
+        </fieldset>
+        <noscript><p class="panel-note">当前显示研究采用的 3:1 成本假设。</p></noscript>
+        <dl class="policy-chart" aria-label="测试日平均成本">
+          <div class="policy-row">
+            <dt class="bar-label"><span>延续基线</span><span class="bar-value">0.488</span></dt>
+            <dd aria-hidden="true"><div class="bar-track"><span class="bar-fill" style="--bar: 97.5892%"></span></div></dd>
+          </div>
+          <div class="policy-row">
+            <dt class="bar-label"><span>仅 PM2.5 模型</span><span class="bar-value">0.435</span></dt>
+            <dd aria-hidden="true"><div class="bar-track"><span class="bar-fill" style="--bar: 86.9817%"></span></div></dd>
+          </div>
+          <div class="policy-row is-model">
+            <dt class="bar-label"><span>当天数据模型</span><span class="bar-value">0.363</span></dt>
+            <dd aria-hidden="true"><div class="bar-track"><span class="bar-fill" style="--bar: 72.5169%"></span></div></dd>
+          </div>
+        </dl>
+        <div class="chart-axis" aria-hidden="true"><span>0</span><span>0.25</span><span>0.50</span></div>
+        <div class="panel-result" aria-live="polite" aria-atomic="true">
+          成本比为 <span data-current-ratio>3:1</span> 时，当天数据模型比延续基线低 <strong data-cost-reduction>26%</strong>。
+        </div>
+        <p class="panel-note"><a href="projects/05-beijing-air-quality-seaborn/outputs/15_pooled_cost_sensitivity.csv">成本敏感性数据</a> · <a href="projects/05-beijing-air-quality-seaborn/FIRST_READ.html">方法与局限</a></p>
+      </section>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="work-title">
+      <div class="section-heading" id="reading-routes">
+        <h2 class="section-title" id="work-title">精选案例</h2>
+        <p>三个研究案例，分别检验预警策略、市场规模预测和新增特征的价值。</p>
+      </div>
+      <div class="case-grid" id="selected-studies">
+        <article class="case-card" id="project-05">
+          <figure class="case-figure alerts">
+            <figcaption class="case-caption">2012–2014 年测试日 · 成本比 3:1</figcaption>
+            <div class="case-data">
+              <div><strong class="stat">217</strong><small>减少误报</small></div>
+              <div class="stat-side"><strong>29</strong><small>增加漏报</small></div>
+            </div>
+          </figure>
+          <div class="case-body">
+            <div class="kicker">成本敏感决策</div>
+            <h3>明天要提前预警吗？</h3>
+            <p>在 1,037 个留出测试日中，按 3:1 的漏报与误报成本比，当天数据模型比延续基线每天少付出 0.125 个成本单位（95% 置信区间 0.083–0.165）。</p>
+            <p class="case-decision"><strong>决策含义。</strong> 先小范围试点，与运营团队确认成本比，并用后续年份和其他站点的数据复测。</p>
+            <div class="case-links">
+              <a href="projects/05-beijing-air-quality-seaborn/FIRST_READ.html">阅读案例</a>
+              <a href="projects/05-beijing-air-quality-seaborn/outputs/16_rolling_origin_predictions.csv">测试预测明细</a>
+            </div>
+          </div>
+        </article>
+        <article class="case-card" id="project-03">
+          <figure class="case-figure market">
+            <figcaption class="case-caption">2025 年拟合 · 上限的近似 95% 置信集合</figcaption>
+            <div class="case-data">
+              <div><strong class="stat">48–81%</strong></div>
+              <span class="ceiling-graphic" aria-hidden="true"></span>
+            </div>
+          </figure>
+          <div class="case-body">
+            <div class="kicker">市场规模测算</div>
+            <h3>中国新能源汽车渗透率能到多高？</h3>
+            <p>五个历史预测起点表明，预测高度依赖渗透率上限的设定。在研究的拟合假设下，截至 2024 年的数据仍无法排除 100% 的上限。</p>
+            <p class="case-decision"><strong>决策含义。</strong> 用情景区间做规划，评估充电站选址时补充本地利用率、功率和成本数据。</p>
+            <div class="case-links">
+              <a href="projects/03-china-nev-industry-analytics/FIRST_READ.html">阅读案例</a>
+              <a href="projects/03-china-nev-industry-analytics/results/robustness/ceiling_sets.csv">上限估计数据</a>
+            </div>
+          </div>
+        </article>
+        <article class="case-card" id="project-06">
+          <figure class="case-figure nlp">
+            <figcaption class="case-caption">按雇主隔离的留出测试 · Macro-F1</figcaption>
+            <div class="case-data">
+              <div><strong class="stat">0.7406</strong><small>纯文本</small></div>
+              <div class="stat-side"><strong>0.7348</strong><small>文本 + 技能词表</small></div>
+            </div>
+          </figure>
+          <div class="case-body">
+            <div class="kicker">自然语言处理评估</div>
+            <h3>招聘文本值得加入技能特征吗？</h3>
+            <p>研究包含 21,663 条职位信息，并按雇主留出测试集。融合技能词表的测试得分为 0.7348 Macro-F1，纯文本为 0.7406，未达到研究设定的 +0.02 改善门槛。</p>
+            <p class="case-decision"><strong>决策含义。</strong> 职位大类路由保留纯文本基线，单独评估技能短语的精确抽取表现。</p>
+            <div class="case-links">
+              <a href="projects/06-nlp-job-postings/report.html">阅读案例</a>
+              <a href="projects/06-nlp-job-postings/results/metrics.json">生成的评估指标</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="project-archive" aria-labelledby="archive-title">
+      <div class="section-heading">
+        <h2 class="section-title" id="archive-title">更多项目</h2>
+      </div>
+      <ul class="project-list">
+        <li class="project-row" id="project-04">
+          <h3><a href="projects/04-bike-sharing-interactive-visualization/FIRST_READ.html">共享单车需求</a></h3>
+          <p>统一日期格式后，小时表与日表的 731 天合计完全一致。</p>
+          <a class="project-evidence" href="projects/04-bike-sharing-interactive-visualization/charts/03_calendar_heatmap.html">交互图表</a>
+        </li>
+        <li class="project-row" id="project-02">
+          <h3><a href="projects/02-shanghai-hongkong-market-linkages/FIRST_READ.html">沪港市场联动</a></h3>
+          <p>500 个滚动预测起点中，VAR(7) 在两地市场均输给零收益预测。</p>
+          <a class="project-evidence" href="projects/02-shanghai-hongkong-market-linkages/results/robustness_summary.json">稳健性结果</a>
+        </li>
+        <li class="project-row" id="project-07">
+          <h3><a href="projects/07-market-direction/report.html">当基线胜出</a></h3>
+          <p>在后续 216 个测试交易日中，历史上涨比例基线的表现有竞争力。</p>
+          <a class="project-evidence" href="projects/07-market-direction/results/predictions.csv">预测明细</a>
+        </li>
+        <li class="project-row" id="project-01">
+          <h3><a href="projects/01-equity-time-series-forecasting/FIRST_READ.html">股票收益时间序列预测</a></h3>
+          <p>一个留出窗口的 RMSE 改善为 0.29%，残差诊断未通过。</p>
+          <a class="project-evidence" href="projects/01-equity-time-series-forecasting/results/verification.json">数值核验</a>
+        </li>
+        <li class="project-row" id="project-08">
+          <h3><a href="projects/08-product-catalog/PROJECT.html">商品目录的并发编辑</a></h3>
+          <p>使用版本校验拒绝过期编辑，使用原子快照保护持久化记录。</p>
+          <a class="project-evidence" href="https://github.com/jiayuyan117/academic-portfolio/tree/main/projects/08-product-catalog">代码与测试</a>
+        </li>
+        <li class="project-row" id="project-09">
+          <h3><a href="projects/09-english-speaking-coach/PROJECT.html">离线英语口语助手</a></h3>
+          <p>为规则驱动的原型评估检索错误，并模拟复习调度。</p>
+          <a class="project-evidence" href="projects/09-english-speaking-coach/app/english-coach.html">离线演示</a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" id="evidence-matrix" aria-labelledby="evidence-title">
+      <div class="evidence-layout">
+        <div class="evidence-intro">
+          <h2 class="section-title" id="evidence-title">查看核验材料</h2>
+          <p>每个项目都链接到支持结论的原始材料。复现指南列明各项自动化检查的范围。</p>
+          <p><a class="text-link" href="https://github.com/jiayuyan117/academic-portfolio/blob/main/REPRODUCING.md">复现指南</a></p>
+        </div>
+        <dl class="evidence-list">
+          <div>
+            <dt>评估设计</dt>
+            <dd>用后续日期评估预测，用独立留出的雇主评估职位分类。</dd>
+          </div>
+          <div>
+            <dt>对照基线</dt>
+            <dd>先与团队已有能力采用的规则比较，再判断改善是否具有实际意义。</dd>
+          </div>
+          <div>
+            <dt>来源可追溯</dt>
+            <dd>保留来源行记录、口径变化与核验材料。</dd>
+          </div>
+          <div>
+            <dt>决策边界</dt>
+            <dd>报告不确定性，并说明实际决策还需要补充哪些证据。</dd>
+          </div>
+        </dl>
+      </div>
+      <details class="verification">
+        <summary>按项目查看核验范围</summary>
+        <div class="table-container">
+          <table class="evidence-table">
+            <thead><tr><th scope="col">项目</th><th scope="col">可核验的内容</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="#project-05">空气质量预警</a></th><td>滚动起点评估、预测明细、校准及成本敏感性检查。 <a href="projects/05-beijing-air-quality-seaborn/outputs/alert_validation.json">核验材料<span class="visually-hidden"> · 空气质量预警</span></a></td></tr>
+              <tr><th scope="row"><a href="#project-03">新能源汽车市场测算</a></th><td>五个回测起点、统计口径与源数据审计、上限敏感性分析。 <a href="https://github.com/jiayuyan117/academic-portfolio/blob/main/docs/NEV_SOURCE_AUDIT.md">核验材料<span class="visually-hidden"> · 新能源汽车市场测算</span></a></td></tr>
+              <tr><th scope="row"><a href="#project-06">招聘文本分析</a></th><td>固定来源的样本核验、按雇主隔离划分、基于已保存预测重算指标。 <a href="projects/06-nlp-job-postings/results/source_audit.json">核验材料<span class="visually-hidden"> · 招聘文本分析</span></a></td></tr>
+              <tr><th scope="row"><a href="#project-04">共享单车</a></th><td>日表和小时表的核对检查，以及四张离线图表。 <a href="projects/04-bike-sharing-interactive-visualization/outputs/findings.json">核验材料<span class="visually-hidden"> · 共享单车</span></a></td></tr>
+              <tr><th scope="row"><a href="#project-02">沪港市场联动</a></th><td>334 个数值参考点，并涵盖滚动预测和识别敏感性。 <a href="projects/02-shanghai-hongkong-market-linkages/results/verification.json">核验材料<span class="visually-hidden"> · 沪港市场联动</span></a></td></tr>
+              <tr><th scope="row"><a href="#project-07">时间序列机器学习</a></th><td>复算结果表、数据划分边界检查及配对区块自助法区间。 <a href="https://github.com/jiayuyan117/academic-portfolio/blob/main/projects/07-market-direction/verify.py">核验材料<span class="visually-hidden"> · 时间序列机器学习</span></a></td></tr>
+              <tr><th scope="row"><a href="#project-01">股票预测</a></th><td>252 个数值参考点、来源哈希与环境核验。 <a href="projects/01-equity-time-series-forecasting/results/verification.json">核验材料<span class="visually-hidden"> · 股票预测</span></a></td></tr>
+              <tr><th scope="row"><a href="#project-08">商品目录</a></th><td>本地 HTTP、并发编辑、重启恢复及存储故障测试。 <a href="https://github.com/jiayuyan117/academic-portfolio/blob/main/projects/08-product-catalog/README.md">核验材料<span class="visually-hidden"> · 商品目录</span></a></td></tr>
+              <tr><th scope="row"><a href="#project-09">英语口语助手</a></th><td>Node 测试、可复现的评估输出及产物哈希清单。 <a href="projects/09-english-speaking-coach/results/manifest.json">核验材料<span class="visually-hidden"> · 英语口语助手</span></a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section class="section" id="integrity" aria-labelledby="about-title">
+      <div class="about">
+        <h2 id="about-title">关于佳玉</h2>
+        <div>
+          <p>我在广东工业大学学习大数据管理与应用。我关注的是，在数据不完整、不同类型错误的成本不同时，团队怎样把预测转化为实际决策。</p>
+          <p class="scope"><strong>作者与研究范围。</strong>
+            作品来自本科课程和独立学习。AI 工具辅助了编程、编辑和双语呈现。决策建议来自回顾性研究，属于拟议行动。各项目记录了数据使用条款、课程资料和核验范围。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>闫佳玉 · Jiayu Yan</p>
+      <nav class="footer-links" aria-label="项目来源">
+        <a href="https://github.com/jiayuyan117">GitHub 个人主页</a>
+        <a href="https://github.com/jiayuyan117/academic-portfolio/actions">自动化核验记录</a>
+      </nav>
     </div>
-  </section>
-  <section id="projects" aria-labelledby="projects-title">
-    <h2 id="projects-title">全部九个项目</h2>
-    <details id="project-archive">
-      <summary>展开项目目录与补充研究</summary>
-      <ol class="directory">
-        <li id="project-01"><a href="projects/01-equity-time-series-forecasting/FIRST_READ.html">01 · 股票时间序列预测</a><p>20 天留出窗口中，MA(2) 的 RMSE 比零收益率基准低 0.29%；残差诊断不充分，单个窗口的微小优势不足以证明实用价值。</p></li>
-        <li id="project-02"><a href="projects/02-shanghai-hongkong-market-linkages/FIRST_READ.html">02 · 沪港市场联动</a><p>500 个滚动起点中，VAR(7) 的预测劣于零收益率基准；方差分解对变量排序敏感，同期相关不能解释为因果溢出。</p></li>
-        <li id="project-03"><a href="projects/03-china-nev-industry-analytics/FIRST_READ.html">03 · 中国新能源汽车转型</a><p>滚动回测、销量分母口径及来源追溯；2025 年含出口份额 47.9%，国内口径 50.8%，两者不混用。</p></li>
-        <li id="project-04"><a href="projects/04-bike-sharing-interactive-visualization/FIRST_READ.html">04 · 共享单车需求与交互可视化</a><p>日期格式未经归一化时，731 天无一匹配；正确解析后小时与日汇总完全一致。提供四张可离线交互图；站点调度仍需本地供需数据。</p></li>
-        <li id="project-05"><a href="projects/05-beijing-air-quality-seaborn/FIRST_READ.html">05 · 北京 PM2.5 与次日预警</a><p>先审计 2,067 个缺失小时，再评估成本敏感的预警规则；相关性、历史测试效果与部署条件分开呈现。</p></li>
-        <li id="project-06"><a href="projects/06-nlp-job-postings/report.html">06 · 招聘文本中的技能信号</a><p>20 类岗位的文本、词典与融合对照；保存预测，分别核验分类指标与抽取表现。</p></li>
-        <li id="project-07"><a href="projects/07-market-direction/report.html">07 · 市场方向与简单基准</a><p>使用 UCI 公开数据重新实现课程研究问题；严格时序划分、包含基准的选择及分块不确定性分析。</p></li>
-        <li id="project-08"><a href="projects/08-product-catalog/PROJECT.html">08 · 商品目录：可核验的数据修改</a><p>Java 工程实践：整数分金额、原子文件快照、旧版本冲突和分页校验。已有本地 13 组测试记录；静态网页不运行后端，后端需本地 JDK，不宣称已部署业务系统。</p></li>
-        <li id="project-09"><a href="projects/09-english-speaking-coach/PROJECT.html">09 · 离线英语口语教练（应用 AI 原型）</a><p>由课程作业扩展：规则式教练、发音评分、训练状态图、间隔复习与稀疏向量检索均在浏览器本地运行，不调用大模型。49 项 Node 测试；作者构造的查询集上与 BM25 的 nDCG@5 差 +0.019（95% CI [−0.011, +0.049]），同义改写查询各方法约 0.30；复习模拟基于假设模型，不代表学习效果。</p></li>
-      </ol>
-    </details>
-  </section>
-  <section id="evidence" aria-labelledby="evidence-title">
-    <h2 id="evidence-title">如何核查证据</h2>
-    <ul class="evidence">
-      <li>01–02 保留输入哈希、数值参考及验证记录，共 586 个参考数值；01 的严格数值基准限定于已记录的 Windows 环境。</li>
-      <li>03–05 提供数据审计、图表与对应检查；06 保留来源重建与预测级校验，常规 CI 不等于全量模型重训。</li>
-      <li>07 提供时序测试与预测、区间校验；08 的本地测试记录与研究项目的 CI 覆盖范围分别说明；09 的测试、单文件构建与评估结果可逐字节复现。</li>
-    </ul>
-    <p><a href="index.html#evidence-matrix">英文验证矩阵</a> · <a href="REPRODUCING.md">复现环境与限制</a> · <a href="https://github.com/jiayuyan117/academic-portfolio/actions">GitHub Actions 运行记录</a></p>
-    <p class="muted">已保存结果、历史 CI 记录和当前环境重跑是不同层次的证据。请结合各项目的验证范围阅读，不将统计关联当作因果效果。</p>
-  </section>
-  <section id="integrity" aria-labelledby="integrity-title">
-    <h2 id="integrity-title">作者、来源与 AI 辅助</h2>
-    <p>作者：<strong>闫佳玉 / Jiayu Yan</strong>。作品由本科课程与自主学习深化而成。AI 工具参与编程辅助、文案编辑及双语网页呈现。验证范围以各项目链接的证据为准；自动检查不证明独立作者身份，也不代表全部结论均获验证。</p>
-    <p>01、02、05 的来源目录保留原始课程材料。07 未转载课程数据或代码，采用全新实现和 CC BY 4.0 公开数据；08 未转载教材代码。09 原样保留课程提供的两份短语数据（未说明转载许可），未收录课程讲义与 PPT。第三方数据遵循各自许可，详见项目来源说明。</p>
-    <p>决策建议描述证据含义和未来验证步骤；估算、假设的成本比与情景均不冒充实测收益。尚未完成的来源核验保留披露。</p>
-  </section>
-</main>
-<footer><div class="wrap">闫佳玉 / Jiayu Yan · <a href="https://github.com/jiayuyan117">GitHub</a> · <a href="index.html" lang="en" hreflang="en">English website</a> · <a href="README.zh-CN.md">中文仓库说明</a></div></footer>
-<script>
-function revealProject() {
-  const id = location.hash.slice(1);
-  if (/^project-0[1-9]$/.test(id)) {
-    document.getElementById('project-archive').open = true;
-    document.getElementById(id).scrollIntoView();
-  }
-}
-window.addEventListener('hashchange', revealProject);
-revealProject();
-</script>
+  </footer>
 </body>
 </html>

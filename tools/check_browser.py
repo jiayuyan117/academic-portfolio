@@ -2,22 +2,94 @@
 from __future__ import annotations
 
 from pathlib import Path
+from urllib.parse import urljoin
 import argparse
+import csv
 import re
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / ".runtime" / "browser-checks"
 CHARTS = ROOT / "projects" / "04-bike-sharing-interactive-visualization" / "charts"
 
 
+HOMEPAGES = {
+    "en": ("index.html", "Jiayu Yan | Business Analytics Portfolio"),
+    "zh-CN": ("index.zh-CN.html", "闫佳玉｜商业分析作品集"),
+}
+VIEWPORTS = (1280, 768, 375, 320)
+POLICIES = ("Persistence (baseline)", "Logistic, PM level only", "Logistic, today's data")
+
+
+def alert_costs() -> dict[int, dict[str, float]]:
+    """Load the committed rolling-origin cost sensitivity table as the reference."""
+    table = next((ROOT / "projects").glob("05-*/outputs/15_pooled_cost_sensitivity.csv"))
+    by_ratio: dict[int, dict[str, float]] = {}
+    with table.open(encoding="utf-8", newline="") as stream:
+        for row in csv.DictReader(stream):
+            by_ratio.setdefault(int(row["ratio"]), {})[row["rule"]] = float(row["cost_per_day"])
+    return by_ratio
+
+
+def check_homepage(page, language: str, label: str) -> None:
+    """Check bilingual layout, all project targets and the data-backed decision panel."""
+    assert page.title() == HOMEPAGES[language][1]
+    assert page.locator("html").get_attribute("lang") == language
+    assert page.locator("#selected-studies article").evaluate_all(
+        "(items) => items.map(item => item.id)"
+    ) == ["project-05", "project-03", "project-06"]
+    expected = [f"project-{number:02d}" for number in range(1, 10)]
+    assert sorted(page.locator('[id^="project-"]').evaluate_all(
+        "(items) => items.map(item => item.id).filter(id => id !== 'project-archive')"
+    )) == expected
+    assert page.locator("#project-archive .project-row").count() == 6
+    assert not page.locator(".verification").evaluate("(details) => details.open")
+    page.locator(".verification summary").focus()
+    page.keyboard.press("Enter")
+    assert page.locator(".evidence-table tbody tr").count() == 9
+    assert page.locator(".evidence-table").is_visible()
+    for width in VIEWPORTS:
+        page.set_viewport_size({"width": width, "height": 900})
+        assert page.evaluate(
+            "document.documentElement.scrollWidth <= innerWidth"
+        ), f"{language} homepage overflows at {width}px with verification open"
+    page.locator(".verification summary").click()
+
+    radios = page.get_by_role("radio")
+    assert radios.count() == 5
+    assert radios.nth(2).is_checked()
+    radios.nth(2).focus()
+    page.keyboard.press("ArrowRight")
+    assert radios.nth(3).is_checked()
+    for ratio, reference in alert_costs().items():
+        page.locator(f'input[name="cost-ratio"][value="{ratio}"]').check()
+        costs = [reference[rule] for rule in POLICIES]
+        assert page.locator(".bar-value").all_text_contents() == [f"{cost:.3f}" for cost in costs]
+        reduction = round(100 * (costs[0] - costs[2]) / costs[0])
+        assert page.locator("[data-cost-reduction]").inner_text() == f"{reduction}%"
+        assert page.locator("[data-current-ratio]").inner_text() == f"{ratio}:1"
+    radios.nth(2).check()
+    for width in VIEWPORTS:
+        page.set_viewport_size({"width": width, "height": 900})
+        page.evaluate("window.scrollTo(0, 0)")
+        page.screenshot(path=str(OUTPUT / f"{label}-{width}.png"), full_page=True)
+        if width in (1280, 375):
+            page.screenshot(path=str(OUTPUT / f"{label}-{width}-viewport.png"))
+
+
 def main() -> None:
     """Check desktop/mobile and offline rendering; save screenshots or raise on failure."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--browser", help="Optional installed Chromium/Chrome executable")
+    parser.add_argument("--local-url", help="Serve the checkout over HTTP when file URLs are unavailable")
     parser.add_argument("--live-url", help="Also verify the deployed homepage and its same-site links")
     args = parser.parse_args()
+    local_url = args.local_url.rstrip("/") + "/" if args.local_url else None
+
+    def local_page(path: Path) -> str:
+        return urljoin(local_url, path.relative_to(ROOT).as_posix()) if local_url else path.as_uri()
+
     OUTPUT.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=args.browser)
@@ -25,6 +97,9 @@ def main() -> None:
         blocked: list[str] = []
 
         def block_network(route):
+            if local_url and route.request.url.startswith(local_url):
+                route.continue_()
+                return
             blocked.append(route.request.url)
             route.abort()
 
@@ -32,89 +107,33 @@ def main() -> None:
         page = context.new_page()
         errors: list[str] = []
         page.on("pageerror", lambda error: errors.append(str(error)))
-        page.goto((ROOT / "index.html").as_uri())
-        assert page.locator("#selected-studies article").count() == 4
-        assert not page.locator("#project-archive").evaluate("(el) => el.open")
-        for width in (1280, 375, 320):
-            page.set_viewport_size({"width": width, "height": 900})
-            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-            page.screenshot(path=str(OUTPUT / f"selected-{width}.png"), full_page=True)
-        page.evaluate("location.hash = 'project-06'")
-        page.wait_for_function("document.getElementById('project-archive').open")
-        assert page.locator("#project-06").is_visible()
-        page.locator("#project-archive").evaluate("(el) => el.open = false")
-        page.locator("#project-archive > summary").click()
-        expected = [f"{number:02d}" for number in range(1, 10)]
-        assert page.locator("section.card").count() == len(expected)
-        assert page.locator("section.card h3 .num").all_text_contents() == expected
-        assert page.locator(".project-index a").evaluate_all(
-            "(links) => links.map(a => a.hash)"
-        ) == [f"#project-{number}" for number in expected]
-        assert page.title() == "Jiayu Yan — Data Analytics Portfolio"
-        for width in (1280, 375, 320):
-            page.set_viewport_size({"width": width, "height": 900})
-            assert page.evaluate(
-                "document.documentElement.scrollWidth <= window.innerWidth"
-            ), f"Homepage overflows at {width}px"
-            for image in page.locator(".research-image img").all():
-                image.scroll_into_view_if_needed()
-                page.wait_for_function(
-                    "(img) => img.complete && img.naturalWidth > 0",
-                    arg=image.element_handle(),
-                )
-                assert image.evaluate("(img) => img.complete && img.naturalWidth > 0")
-            assert page.locator(".research-image img").count() >= 3
-            page.screenshot(path=str(OUTPUT / f"homepage-{width}.png"), full_page=True)
-            page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
-            page.screenshot(path=str(OUTPUT / f"homepage-{width}-viewport.png"))
-        assert not errors, errors
-        page.locator("#reading-routes > summary").click()
-        buttons = page.locator(".route-btn")
-        for index, track in enumerate(("all", "ba", "ds", "eng")):
-            buttons.nth(index).click()
-            assert buttons.nth(index).get_attribute("aria-pressed") == "true"
-            assert page.locator('.route-btn[aria-pressed="true"]').count() == 1
-            for card in page.locator("section.card").all():
-                assert card.evaluate("(el) => getComputedStyle(el).opacity") == "1"
-                selected = track != "all" and track in card.get_attribute("data-tracks").split()
-                assert ("highlighted" in (card.get_attribute("class") or "")) == selected
-        page.goto((ROOT / "index.html").as_uri())
-        page.locator('a[hreflang="zh-CN"]').click()
-        assert page.title() == "闫佳玉 — 数据分析作品集"
-        assert page.locator("html").get_attribute("lang") == "zh-CN"
-        assert page.locator("#selected-studies article").count() == 4
-        assert not page.locator("#project-archive").evaluate("(el) => el.open")
-        for width in (1280, 375, 320):
-            page.set_viewport_size({"width": width, "height": 900})
-            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-            page.screenshot(path=str(OUTPUT / f"chinese-{width}.png"), full_page=True)
-        page.locator('a[href="#project-04"]').click()
-        assert page.locator("#project-archive").evaluate("(el) => el.open")
-        assert page.locator("#project-04").is_visible()
-        page.reload()
-        assert page.locator("#project-archive").evaluate("(el) => el.open")
-        page.locator("#project-archive > summary").click()
-        assert not page.locator("#project-archive").evaluate("(el) => el.open")
-        page.locator("#project-archive > summary").focus()
-        page.keyboard.press("Enter")
-        assert page.locator("#project-archive").evaluate("(el) => el.open")
+        page.goto(local_page(ROOT / "index.html"))
+        check_homepage(page, "en", "homepage-en")
+        page.locator('nav a[hreflang="zh-CN"]').click()
+        check_homepage(page, "zh-CN", "homepage-zh")
         page.locator('nav a[hreflang="en"]').click()
-        assert page.title() == "Jiayu Yan — Data Analytics Portfolio"
+        assert page.title() == HOMEPAGES["en"][1]
+        page.goto(local_page(ROOT / "index.html") + "#project-04")
+        expect(page.locator("#project-04")).to_be_in_viewport()
         assert not errors, errors
-        # The translated content and directory remain readable without JavaScript.
+
         no_script = browser.new_context(java_script_enabled=False)
         no_script.route(re.compile(r"^https?://"), block_network)
         static_page = no_script.new_page()
-        static_page.goto((ROOT / "index.zh-CN.html").as_uri())
-        assert static_page.locator("#selected-studies article").count() == 4
-        static_page.locator("#project-archive > summary").click()
-        assert static_page.locator("#project-08").is_visible()
+        for filename, _ in HOMEPAGES.values():
+            static_page.goto(local_page(ROOT / filename))
+            assert static_page.locator("#selected-studies article").count() == 3
+            assert static_page.locator("#project-08").is_visible()
+            assert static_page.locator(".ratio-controls").is_hidden()
+            assert static_page.locator(".bar-value").all_text_contents() == ["0.488", "0.435", "0.363"]
+            static_page.locator(".verification summary").click()
+            assert static_page.locator(".evidence-table").is_visible()
         no_script.close()
-        print("Chinese homepage: three widths, language switches, deep link, keyboard and no-JS reading passed")
+        print("Bilingual homepages: four widths, cost-ratio controls against the source CSV, keyboard, and no-JS reading passed")
         for number in range(3, 6):
             folder = next((ROOT / "projects").glob(f"{number:02d}-*"))
             brief = folder / "FIRST_READ.html"
-            page.goto(brief.as_uri())
+            page.goto(local_page(brief))
             for width in (1280, 375, 320):
                 page.set_viewport_size({"width": width, "height": 900})
                 assert page.evaluate(
@@ -128,7 +147,7 @@ def main() -> None:
                     )
                 page.screenshot(path=str(OUTPUT / f"brief-{number:02d}-{width}.png"), full_page=True)
             assert not errors, errors
-        page.goto((ROOT / "projects/06-nlp-job-postings/report.html").as_uri())
+        page.goto(local_page(ROOT / "projects/06-nlp-job-postings/report.html"))
         assert page.title() == "Does the Skill Signal Help? | Jiayu Yan"
         assert page.locator("figure img").count() == 3
         page.wait_for_function(
@@ -146,7 +165,7 @@ def main() -> None:
             assert button.get_attribute("aria-pressed") == "true"
             assert page.locator('.sim-btn[aria-pressed="true"]').count() == 1
             assert page.locator("#case-body").inner_text()
-        page.goto((ROOT / "projects/07-market-direction/report.html").as_uri())
+        page.goto(local_page(ROOT / "projects/07-market-direction/report.html"))
         assert page.title() == "When the baseline wins | Jiayu Yan"
         for width in (1280, 375, 320):
             page.set_viewport_size({"width": width, "height": 900})
@@ -155,7 +174,7 @@ def main() -> None:
                 assert image.evaluate("(img) => img.complete && img.naturalWidth > 0")
         assert not errors, errors
         coach = ROOT / "projects/09-english-speaking-coach"
-        page.goto((coach / "PROJECT.html").as_uri())
+        page.goto(local_page(coach / "PROJECT.html"))
         assert page.title() == "09 · English Speaking Coach — Jiayu Yan"
         assert page.locator("figure img").count() == 4
         page.wait_for_function(
@@ -166,7 +185,7 @@ def main() -> None:
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"Coach brief overflows at {width}px"
             page.screenshot(path=str(OUTPUT / f"coach-brief-{width}.png"), full_page=True)
         page.set_viewport_size({"width": 1280, "height": 900})
-        page.goto((coach / "app/english-coach.html").as_uri())
+        page.goto(local_page(coach / "app/english-coach.html"))
         page.on("dialog", lambda dialog: dialog.accept())
         assert page.title() == "英语口语小助手 · 离线演示"
         assert page.locator("#storage-note").is_hidden()
@@ -221,7 +240,7 @@ def main() -> None:
         assert len(paths) == 4, f"Expected four charts, found {len(paths)}"
         for path in paths:
             errors.clear()
-            page.goto(path.as_uri(), wait_until="load")
+            page.goto(local_page(path), wait_until="load")
             page.wait_for_function("""() => {
                 const plot = document.querySelector('.js-plotly-plot');
                 if (plot && plot._fullLayout && plot.data && plot.data.length) {
@@ -248,33 +267,28 @@ def main() -> None:
         if args.live_url:
             live = browser.new_context()
             page = live.new_page()
-            response = page.goto(args.live_url, wait_until="networkidle")
+            live_errors: list[str] = []
+            page.on("pageerror", lambda error: live_errors.append(str(error)))
+            response = page.goto(args.live_url, wait_until="load")
             assert response and response.status == 200
-            assert page.locator("h1").inner_text() == "Data analytics.\nEvidence for decisions."
-            assert page.locator("section.card h3 .num").all_text_contents() == expected
-            page.locator("#project-archive").evaluate("(el) => el.open = true")
-            for width in (1280, 375, 320):
-                page.set_viewport_size({"width": width, "height": 900})
-                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-                for image in page.locator(".research-image img").all():
-                    image.scroll_into_view_if_needed()
-                    page.wait_for_function(
-                        "(img) => img.complete && img.naturalWidth > 0",
-                        arg=image.element_handle(),
-                    )
-                    assert image.evaluate("(img) => img.complete && img.naturalWidth > 0")
-                page.screenshot(path=str(OUTPUT / f"live-homepage-{width}.png"), full_page=True)
-            links = page.locator("a").evaluate_all(
-                "(links) => [...new Set(links.map(a => a.href).filter("
-                "url => url.startsWith(location.origin) && !url.includes('#')))]"
-            )
-            for url in links:
+            check_homepage(page, "en", "live-homepage-en")
+            links = set()
+            for language in HOMEPAGES:
+                if language == "zh-CN":
+                    page.locator('nav a[hreflang="zh-CN"]').click()
+                    check_homepage(page, "zh-CN", "live-homepage-zh")
+                links.update(page.locator("a").evaluate_all(
+                    "(links) => links.map(a => a.href).filter("
+                    "url => new URL(url).origin === location.origin && !url.includes('#'))"
+                ))
+            for url in sorted(links):
                 result = live.request.get(url)
                 assert result.status == 200, f"{url}: HTTP {result.status}"
-            print(f"Live homepage: three viewport widths, images, order and {len(links)} same-site links passed.")
+            assert not live_errors, live_errors
+            print(f"Live homepages: both languages, four widths, cost comparisons and {len(links)} same-site links passed.")
             live.close()
         browser.close()
-    print("Homepage, briefs 03–05, NLP, market and coach reports, the coach demo, route controls and four offline charts passed.")
+    print("Homepage, briefs 03–05, NLP, market and coach reports, the coach demo, cost controls and four offline charts passed.")
 
 
 if __name__ == "__main__":

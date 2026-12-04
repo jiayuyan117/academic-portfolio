@@ -1,11 +1,11 @@
-# Jiayu Yan — Data Analytics Portfolio
+# Jiayu Yan — Business Analytics Portfolio
 
 **Author: 闫佳玉 / Jiayu Yan**
 
 B.Mgmt. in **Big Data Management and Applications**, Guangdong University of Technology
 · Applying for MS programmes in Business Analytics / Data Science (US · Singapore · Hong Kong)
 
-**[→ Browse the portfolio site](https://jiayuyan117.github.io/academic-portfolio/)**
+**[Browse the English portfolio](https://jiayuyan117.github.io/academic-portfolio/)**
 
 [中文网页](https://jiayuyan117.github.io/academic-portfolio/index.zh-CN.html)
 
@@ -37,12 +37,12 @@ reconstructed source cohort and prediction-level metric verification.
 
 **Business Analytics route: 05 → 03 → 06 → 04.**
 **Data Science route: 06 → 07 → 02 → 05.**
-Start with one brief below; use the linked predictions and checks for a closer look.
+Start with the [interactive alert comparison](https://jiayuyan117.github.io/academic-portfolio/#decision-title) or one of the three featured briefs below.
 
 | Selection | Why read it | Evidence entry |
 | --- | --- | --- |
-| [05 · Next-day alert decision](projects/05-beijing-air-quality-seaborn/FIRST_READ.html) | Cost-based alert rule tested once on 2014 after tuning on 2013; cost per day 0.126 below persistence, 95% CI [0.066, 0.195] | [Test-day predictions](projects/05-beijing-air-quality-seaborn/outputs/08_alert_test_predictions.csv) |
-| [03 · Market sizing in advance](projects/03-china-nev-industry-analytics/FIRST_READ.html) | Rolling-origin backtest: every sizing model under-forecast; fitted S-curve ceiling moved 6% → 100% → 54% | [Backtest forecasts](projects/03-china-nev-industry-analytics/results/backtest_forecasts.csv) |
+| [05 · Next-day alert decision](projects/05-beijing-air-quality-seaborn/FIRST_READ.html) | Across 1,037 rolling-origin test days, alert cost per day was 0.125 lower than persistence at 3:1 (95% CI 0.083–0.165) | [Cost sensitivity data](projects/05-beijing-air-quality-seaborn/outputs/15_pooled_cost_sensitivity.csv) |
+| [03 · Market sizing in advance](projects/03-china-nev-industry-analytics/FIRST_READ.html) | With data through 2025, the approximate 95% set for the S-curve ceiling was 48%–81% | [Ceiling estimates](projects/03-china-nev-industry-analytics/results/robustness/ceiling_sets.csv) |
 | [06 · NLP evaluation](projects/06-nlp-job-postings/report.html) | Employer-disjoint feature comparison; separate extraction evaluation | [Saved predictions and checks](projects/06-nlp-job-postings/README.md#what-is-independently-checkable) |
 | [07 · Temporal ML](projects/07-market-direction/report.html) | Baseline-inclusive selection and uncertainty across later test blocks | [Verification](projects/07-market-direction/verify.py) |
 | [02 · Forecast tests and identification](projects/02-shanghai-hongkong-market-linkages/FIRST_READ.html) | 500-origin Diebold–Mariano tests; order-free variance decomposition | [Robustness summary](projects/02-shanghai-hongkong-market-linkages/results/robustness_summary.json) |
