@@ -6,8 +6,8 @@
 table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #e3e9e7;vertical-align:top}th{font-size:13px;color:#4a5e66;font-weight:600}td.n{text-align:right;white-space:nowrap}
 .note{border-left:4px solid #e8a33d;background:#fdf8ef;padding:10px 14px;border-radius:0 8px 8px 0;font-size:15px}
 @media (max-width:600px){body{font-size:16px}main{padding:20px 14px 48px}section{padding:16px}table,thead,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:1px solid #d2ddd9;padding:8px 0}td{border:0;padding:2px 0}td.n{text-align:left;white-space:normal}td[data-label]::before{content:attr(data-label) ": ";font-weight:600;color:#4a5e66}}
-</style><link rel="stylesheet" href="../../assets/portfolio/research.css"></head><body class="research-brief"><main>
-<nav aria-label="Project navigation"><a href="../../index.html#project-03">Jiayu Yan · Portfolio</a> <a href="README.md">Full project report</a> <a href="../../docs/NEV_SOURCE_AUDIT.md">Source audit</a></nav>
+</style><link rel="stylesheet" href="../../assets/portfolio/research.css"><script src="../../assets/portfolio/market-scenarios.js" defer></script></head><body class="research-brief"><main>
+<nav aria-label="Project navigation"><a href="../../index.html#project-03">Jiayu Yan · Portfolio</a> <a href="README.md">Full project report</a> <a href="../../docs/NEV_SOURCE_AUDIT.md">Source audit</a> <a href="#scenarios">Compare scenarios</a> <a href="SCENARIOS.zh-CN.html" hreflang="zh-CN" lang="zh-CN">中文情景图</a></nav>
 <p class="kicker">Market sizing · Jiayu Yan</p><h1>How big could China’s NEV market get?</h1>
 <p class="lede">What do national statistics establish about China's NEV transition, and can they justify a charging-investment decision?</p>
 <div class="stats" aria-label="Key figures">
@@ -17,6 +17,60 @@ table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}th,td{
 <div class="stat"><b>p ≥ 0.0625</b><span>smallest exact p-value five origins allow</span></div>
 </div>
 <section class="case-summary"><h2>Decision</h2><p>Plan against multiple adoption ceilings. Five forecast origins provide limited evidence for choosing a growth curve, and the 2025 market share moves from 47.9% to 50.8% when the denominator changes from all-vehicle sales including exports to domestic sales. Charging-site decisions need local utilization and costs.</p></section>
+<section class="scenario-panel" id="scenarios" aria-labelledby="scenario-title">
+  <h2 id="scenario-title">What changes when the ceiling changes?</h2>
+  <p class="scenario-intro">The same S-curve was refit to 2015–2025 data under five long-run ceilings. The two outer scenarios are 32.2 percentage points apart in 2028.</p>
+  <div class="scenario-controls" hidden>
+    <label for="scenario-ceiling">Assumed long-run ceiling</label>
+    <select id="scenario-ceiling">
+      <option value="48">48% · Lower profile bound</option>
+      <option value="50">50% · Low-adoption scenario</option>
+      <option value="70" selected>70% · Mid-range scenario</option>
+      <option value="81">81% · Upper profile bound</option>
+      <option value="100">100% · Stress case</option>
+    </select>
+  </div>
+  <noscript><p>Showing the 70% ceiling scenario. The table contains all five paths.</p></noscript>
+  <div class="scenario-layout">
+    <dl class="scenario-chart" aria-label="Scenario share by year">
+      <div class="scenario-line">
+        <dt>2026</dt>
+        <dd class="scenario-track" aria-hidden="true"><span class="scenario-bar" style="--share: 56.6%"></span></dd>
+        <dd class="scenario-value">56.6%</dd>
+      </div>
+      <div class="scenario-line">
+        <dt>2027</dt>
+        <dd class="scenario-track" aria-hidden="true"><span class="scenario-bar" style="--share: 61.7%"></span></dd>
+        <dd class="scenario-value">61.7%</dd>
+      </div>
+      <div class="scenario-line">
+        <dt>2028</dt>
+        <dd class="scenario-track" aria-hidden="true"><span class="scenario-bar" style="--share: 65.0%"></span></dd>
+        <dd class="scenario-value">65.0%</dd>
+      </div>
+    </dl>
+    <div class="scenario-endpoint">
+      <label for="scenario-share">2028 share</label>
+      <output class="scenario-output" id="scenario-share" for="scenario-ceiling">65.0%</output>
+    </div>
+  </div>
+  <p class="scenario-reference">Bars use a 0–100% scale. The marker is the 2025 observed share (47.9% of all-vehicle sales including exports).</p>
+  <p class="scenario-limit">48% and 81% are the approximate 95% profile-set bounds under the study’s fitting assumptions. The 100% ceiling is a stress case. These paths are unvalidated scenarios and carry no probability weights.</p>
+  <details class="scenario-table">
+    <summary>View all five scenarios</summary>
+    <table aria-label="Projected NEV sales share by assumed ceiling">
+      <thead><tr><th scope="col">Ceiling</th><th scope="col">2026</th><th scope="col">2027</th><th scope="col">2028</th></tr></thead>
+      <tbody>
+          <tr data-ceiling="48"><th scope="row">48%</th><td>46.5%</td><td>47.4%</td><td>47.7%</td></tr>
+          <tr data-ceiling="50"><th scope="row">50%</th><td>47.9%</td><td>49.1%</td><td>49.6%</td></tr>
+          <tr data-ceiling="70"><th scope="row">70%</th><td>56.6%</td><td>61.7%</td><td>65.0%</td></tr>
+          <tr data-ceiling="81"><th scope="row">81%</th><td>59.1%</td><td>66.2%</td><td>71.3%</td></tr>
+          <tr data-ceiling="100"><th scope="row">100%</th><td>61.9%</td><td>71.8%</td><td>79.9%</td></tr>
+      </tbody>
+    </table>
+  </details>
+  <p class="scenario-source"><a href="results/robustness/scenarios_2026_2028.csv">Full scenario CSV</a></p>
+</section>
 <section><span class="tag base">Data</span><h2>Data and approach</h2><p>Seven compiled tables cover 2015–2025. Source dates, denominator reconciliation and bilingual figures make the calculation inspectable. The provenance audit separates externally verified values from coursework compilations, unresolved inputs and assumptions.</p></section>
 <section><span class="tag base">Descriptive</span><h2>What the compilation shows</h2><p>NEVs account for <strong>47.9% of CAAM all-vehicle sales in 2025, including exports</strong>. This is not domestic registration share. LFP accounts for about 81% of the LFP + ternary installed-capacity subtotal, not necessarily all chemistry types.</p><p>The 2025 NEA charging snapshot has a different reporting scope from historical EVCIPA counts. Cross-break ratios cannot establish continuous growth or public accessibility.</p></section>
 <figure><img src="charts_en/08_dashboard.png" alt="Industry dashboard with market, battery and charging series"><figcaption>Existing dashboard retained; source qualifications remain part of the analysis.</figcaption></figure>

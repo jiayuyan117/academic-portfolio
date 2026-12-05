@@ -78,6 +78,40 @@ def check_homepage(page, language: str, label: str) -> None:
             page.screenshot(path=str(OUTPUT / f"{label}-{width}-viewport.png"))
 
 
+MARKET = ROOT / "projects/03-china-nev-industry-analytics"
+CEILING_SCENARIOS = {
+    "48": "S-curve, ceiling 48% (profile-set low)",
+    "50": "S-curve, ceiling 50%",
+    "70": "S-curve, ceiling 70%",
+    "81": "S-curve, ceiling 81% (profile-set high)",
+    "100": "S-curve, ceiling 100%",
+}
+
+
+def check_market_scenarios(page) -> None:
+    """Check the selector, visible table and announcement against the study CSV."""
+    with (MARKET / "results/robustness/scenarios_2026_2028.csv").open(
+        encoding="utf-8", newline=""
+    ) as stream:
+        by_model = {row["model"]: row for row in csv.DictReader(stream)}
+    chooser = page.locator("#scenario-ceiling")
+    assert chooser.input_value() == "70"
+    for ceiling, model in CEILING_SCENARIOS.items():
+        chooser.select_option(ceiling)
+        expected = [f"{float(by_model[model][year]):.1f}%" for year in ("2026", "2027", "2028")]
+        assert page.locator(".scenario-value").all_text_contents() == expected
+        assert page.locator(".scenario-output").inner_text() == expected[-1]
+        row = page.locator(f'tr[data-ceiling="{ceiling}"]')
+        assert row.locator("td").all_text_contents() == expected
+    chooser.select_option("70")
+    page.locator(".scenario-table summary").click()
+    assert page.locator(".scenario-table table").is_visible()
+    for width in VIEWPORTS:
+        page.set_viewport_size({"width": width, "height": 900})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+    page.locator(".scenario-table summary").click()
+
+
 def main() -> None:
     """Check desktop/mobile and offline rendering; save screenshots or raise on failure."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -128,8 +162,29 @@ def main() -> None:
             assert static_page.locator(".bar-value").all_text_contents() == ["0.488", "0.435", "0.363"]
             static_page.locator(".verification summary").click()
             assert static_page.locator(".evidence-table").is_visible()
+        static_page.goto(local_page(MARKET / "SCENARIOS.zh-CN.html"))
+        assert static_page.locator(".scenario-controls").is_hidden()
+        assert static_page.locator(".scenario-output").inner_text() == "65.0%"
+        static_page.locator(".scenario-table summary").click()
+        assert static_page.locator(".scenario-table tbody tr").count() == 5
+        assert static_page.locator(".scenario-table table").is_visible()
         no_script.close()
         print("Bilingual homepages: four widths, cost-ratio controls against the source CSV, keyboard, and no-JS reading passed")
+        for filename in ("FIRST_READ.html", "SCENARIOS.zh-CN.html"):
+            page.goto(local_page(MARKET / filename) + "#scenarios")
+            check_market_scenarios(page)
+            page.set_viewport_size({"width": 1280, "height": 900})
+            page.locator("#scenarios").screenshot(path=str(OUTPUT / f"scenarios-{filename}.png"))
+        print("Market scenarios: both languages, five ceilings and no-JS table passed")
+
+        page.goto(local_page(ROOT / "brief.html"))
+        assert page.title() == "Jiayu Yan | One-page Business Analytics Brief"
+        assert page.locator(".brief-cases article").count() == 3
+        assert page.locator("a[download]").get_attribute("href").endswith("jiayu-yan-portfolio-brief.pdf")
+        for width in VIEWPORTS:
+            page.set_viewport_size({"width": width, "height": 900})
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+        assert not errors, errors
         for number in range(3, 6):
             folder = next((ROOT / "projects").glob(f"{number:02d}-*"))
             brief = folder / "FIRST_READ.html"
@@ -279,11 +334,19 @@ def main() -> None:
                     check_homepage(page, "zh-CN", "live-homepage-zh")
                 links.update(page.locator("a").evaluate_all(
                     "(links) => links.map(a => a.href).filter("
-                    "url => new URL(url).origin === location.origin && !url.includes('#'))"
+                    "url => new URL(url).origin === location.origin).map(url => url.split('#')[0])"
                 ))
             for url in sorted(links):
                 result = live.request.get(url)
                 assert result.status == 200, f"{url}: HTTP {result.status}"
+            site_url = response.url
+            for filename in ("FIRST_READ.html", "SCENARIOS.zh-CN.html"):
+                scenario_url = urljoin(site_url, (MARKET / filename).relative_to(ROOT).as_posix())
+                result = page.goto(scenario_url)
+                assert result and result.status == 200
+                check_market_scenarios(page)
+            pdf = live.request.get(urljoin(site_url, "assets/portfolio/jiayu-yan-portfolio-brief.pdf"))
+            assert pdf.status == 200 and pdf.body().startswith(b"%PDF")
             assert not live_errors, live_errors
             print(f"Live homepages: both languages, four widths, cost comparisons and {len(links)} same-site links passed.")
             live.close()

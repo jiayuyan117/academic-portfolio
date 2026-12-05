@@ -1,0 +1,82 @@
+.brief-nav, .brief-sheet {
+  width: min(100% - 2rem, 47rem);
+  margin-inline: auto;
+}
+.brief-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem 1rem;
+  padding-block: 1rem;
+}
+.brief-sheet {
+  padding: clamp(1.1rem, 5vw, 2.7rem);
+  margin-bottom: 2rem;
+  border: 1px solid var(--line);
+  border-top: .32rem solid var(--green);
+  border-radius: .3rem;
+  background: var(--white);
+  color: var(--body);
+}
+.brief-header p + p { margin-top: .4rem; }
+.brief-header h1 {
+  color: var(--ink);
+  font: 400 clamp(3.25rem, 7vw, 5.2rem)/.95 var(--display);
+}
+.brief-header .brief-subtitle {
+  margin-top: .35rem;
+  color: var(--green);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+.brief-header .brief-statement { margin-top: .85rem; }
+.brief-cases { margin-top: 1.1rem; }
+.brief-cases article {
+  padding-block: .86rem;
+  border-top: 1px solid var(--line);
+  break-inside: avoid;
+}
+.brief-category {
+  color: var(--green);
+  font-weight: 700;
+  font-size: .83rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.brief-cases h2 {
+  margin-block: .16rem .2rem;
+  color: var(--ink);
+  font: 400 clamp(1.8rem, 4vw, 2.4rem)/1.05 var(--display);
+}
+.brief-finding { margin-bottom: .35rem; color: var(--ink); font-weight: 700; }
+.brief-finding span { color: var(--body); font-weight: 400; }
+.brief-sources { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; margin-top: .35rem; }
+.brief-sources a { font-weight: 600; }
+.brief-footer {
+  padding-top: .85rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .9rem;
+}
+@page { size: A4; margin: 14mm 16mm; }
+@media print {
+  .brief-nav, .brief-page .skip-link { display: none; }
+  .brief-page { color: #18251f; font-size: 10.4pt; line-height: 1.42; }
+  .brief-sheet {
+    width: 100%;
+    padding: 6mm 0 0;
+    margin: 0;
+    border: 0;
+    border-top: 2pt solid var(--green);
+    border-radius: 0;
+    background: white;
+  }
+  .brief-header h1 { font-size: 45pt; }
+  .brief-header .brief-subtitle { font-size: 15pt; }
+  .brief-header .brief-statement { margin-top: 3mm; }
+  .brief-cases { margin-top: 5mm; }
+  .brief-cases article { padding-block: 4mm; }
+  .brief-cases h2 { font-size: 23pt; }
+  .brief-category, .brief-footer { font-size: 9pt; }
+  .brief-footer { padding-top: 4mm; }
+}

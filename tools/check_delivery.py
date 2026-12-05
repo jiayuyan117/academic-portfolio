@@ -124,9 +124,11 @@ def check_project(number: str) -> None:
         return
     folder = ROOT / "projects" / PROJECTS[number][0]
     if number in {"03", "04", "05"}:
-        brief = Page(folder / "FIRST_READ.html")
-        for link in brief.links + brief.resources:
-            check_local_link(brief, link)
+        names = ("FIRST_READ.html", "SCENARIOS.zh-CN.html") if number == "03" else ("FIRST_READ.html",)
+        for name in names:
+            brief = Page(folder / name)
+            for link in brief.links + brief.resources:
+                check_local_link(brief, link)
     if number in {"01", "02"}:
         result = json.loads((folder / "results/verification.json").read_text(encoding="utf-8"))
         tables, values = {"01": (11, 252), "02": (8, 334)}[number]
@@ -216,6 +218,11 @@ def main() -> None:
         for link in chinese.links + chinese.resources:
             check_local_link(chinese, link)
         print("Chinese homepage: nine anchors, language switch and all local links checked")
+        brief = Page(ROOT / "brief.html")
+        for link in brief.links + brief.resources:
+            check_local_link(brief, link)
+        pdf = ROOT / "assets/portfolio/jiayu-yan-portfolio-brief.pdf"
+        assert pdf.read_bytes().startswith(b"%PDF"), pdf
         for name in ("README.md", "README.zh-CN.md"):
             text = (ROOT / name).read_text(encoding="utf-8")
             for value in re.findall(r"\[[^\]]+\]\(([^)\s]+)\)", text):

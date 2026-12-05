@@ -9,6 +9,8 @@ B.Mgmt. in **Big Data Management and Applications**, Guangdong University of Tec
 
 [中文网页](https://jiayuyan117.github.io/academic-portfolio/index.zh-CN.html)
 
+[One-page application brief (PDF)](https://jiayuyan117.github.io/academic-portfolio/assets/portfolio/jiayu-yan-portfolio-brief.pdf)
+
 ---
 
 ## Research focus

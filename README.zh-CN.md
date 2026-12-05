@@ -11,6 +11,8 @@
 
 English version: [README.md](README.md)
 
+[一页英文申请摘要（PDF）](https://jiayuyan117.github.io/academic-portfolio/assets/portfolio/jiayu-yan-portfolio-brief.pdf)
+
 ---
 
 ## 研究重点

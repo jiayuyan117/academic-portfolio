@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jiayu Yan | One-page Business Analytics Brief</title>
+  <meta name="description" content="A one-page overview of Jiayu Yan’s selected analytics projects, findings and reproducible evidence.">
+  <meta name="author" content="Jiayu Yan">
+  <link rel="canonical" href="https://jiayuyan117.github.io/academic-portfolio/brief.html">
+  <link rel="icon" href="assets/portfolio/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/portfolio/portfolio.css">
+  <link rel="stylesheet" href="assets/portfolio/brief.css">
+</head>
+<body class="brief-page">
+  <a class="skip-link" href="#brief">Skip to the brief</a>
+  <nav class="brief-nav" aria-label="Portfolio brief navigation">
+    <a href="index.html">Back to portfolio</a>
+    <a class="button" href="assets/portfolio/jiayu-yan-portfolio-brief.pdf" download>Download PDF</a>
+  </nav>
+  <main id="brief" class="brief-sheet">
+    <header class="brief-header">
+      <h1>Jiayu Yan</h1>
+      <p class="brief-subtitle">Selected work in business analytics</p>
+      <p>Guangdong University of Technology · Big Data Management and Applications</p>
+      <p class="brief-statement">I compare decision rules on held-out data and examine whether a model’s gain justifies the cost or complexity of using it.</p>
+    </header>
+
+    <section aria-label="Selected case studies" class="brief-cases">
+      <article>
+        <p class="brief-category">Decision analysis</p>
+        <h2>Next-day air-quality alerts</h2>
+        <p class="brief-finding">0.125 lower cost per day <span>· 95% CI 0.083–0.165 · assumed 3:1 cost ratio</span></p>
+        <p>On 1,037 rolling-origin test days, a same-day model issued 217 fewer false alarms than persistence and missed 29 additional alert days. Before piloting it, confirm the miss-to-false-alarm cost with operators and test on later years and other stations.</p>
+        <p class="brief-sources">
+          <a href="https://jiayuyan117.github.io/academic-portfolio/projects/05-beijing-air-quality-seaborn/FIRST_READ.html">Story and methods</a>
+          <a href="https://jiayuyan117.github.io/academic-portfolio/projects/05-beijing-air-quality-seaborn/outputs/15_pooled_cost_sensitivity.csv">Cost sensitivity data</a>
+        </p>
+      </article>
+      <article>
+        <p class="brief-category">Market sizing</p>
+        <h2>China’s new energy vehicle transition</h2>
+        <p class="brief-finding">48%–81% <span>· approximate 95% S-curve ceiling set using data through 2025</span></p>
+        <p>Backtests at five forecast origins exposed how strongly estimates depend on the ceiling. The 2025 NEV share also changes from 47.9% including exports to 50.8% on a domestic basis. Use multiple adoption scenarios and local operating data for charging-site decisions.</p>
+        <p class="brief-sources">
+          <a href="https://jiayuyan117.github.io/academic-portfolio/projects/03-china-nev-industry-analytics/FIRST_READ.html#scenarios">Scenario comparison</a>
+          <a href="https://github.com/jiayuyan117/academic-portfolio/blob/main/docs/NEV_SOURCE_AUDIT.md">Source audit</a>
+        </p>
+      </article>
+      <article>
+        <p class="brief-category">Natural language processing</p>
+        <h2>Skill features for routing job postings</h2>
+        <p class="brief-finding">0.7406 vs 0.7348 <span>· Macro-F1 for text alone vs text plus skills</span></p>
+        <p>On held-out employers from a 21,663-posting study, adding a skills lexicon fell short of the +0.02 gain criterion. Keep the text classifier as the routing baseline and evaluate exact skill extraction as a separate task.</p>
+        <p class="brief-sources">
+          <a href="https://jiayuyan117.github.io/academic-portfolio/projects/06-nlp-job-postings/report.html">Evaluation and limitations</a>
+          <a href="https://jiayuyan117.github.io/academic-portfolio/projects/06-nlp-job-postings/results/metrics.json">Generated metrics</a>
+        </p>
+      </article>
+    </section>
+
+    <footer class="brief-footer">
+      <p>Projects from undergraduate coursework and independent study. AI tools assisted with coding, editing and bilingual presentation.</p>
+      <p class="brief-sources">
+        <a href="https://jiayuyan117.github.io/academic-portfolio/">Portfolio and project library</a>
+        <a href="https://github.com/jiayuyan117/academic-portfolio/blob/main/REPRODUCING.md">Code and reproduction guide</a>
+      </p>
+    </footer>
+  </main>
+</body>
+</html>
